@@ -31,7 +31,7 @@ interface Props {
 }
 
 const CARD_BASE =
-  'h-full flex flex-col justify-between p-5 bg-white border border-slate-200/80 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-300 hover:shadow-xs transition-all duration-150';
+  'h-full flex flex-col justify-between p-5 sm:p-6 bg-white border border-[#E5E7DF] rounded-[20px] shadow-[0_2px_12px_rgba(20,23,20,0.03)] hover:border-[#D2D6C8] transition-all duration-200';
 
 export default function Dashboard({ orders, brands, getTarget }: Props) {
   const inRouter = useInRouterContext();
@@ -204,8 +204,8 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
         href: '/orders?delayed=1',
         iconBadgeClass:
           delayedOrders > 0
-            ? 'bg-amber-100/80 text-amber-700 border border-amber-200/80'
-            : 'bg-amber-50/70 text-amber-700 border border-amber-200',
+            ? 'bg-[#FEF7E6] text-[#9A5B04] border border-[#F5D08A]'
+            : 'bg-[#F3F5EE] text-[#9A5B04]',
       },
       {
         key: 'missed-revenue',
@@ -218,7 +218,7 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
         icon: CircleDollarSign,
         urgent: false,
         href: '/orders?status=cancelled',
-        iconBadgeClass: 'bg-rose-50 text-rose-600 border border-rose-200/60',
+        iconBadgeClass: 'bg-[#FDF0EF] text-[#B42318] border border-[#F5C2BE]',
       },
       {
         key: 'recovery',
@@ -231,7 +231,7 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
         icon: Repeat,
         urgent: false,
         href: '/customers?segment=at_risk',
-        iconBadgeClass: 'bg-sky-50 text-sky-600 border border-sky-200/60',
+        iconBadgeClass: 'bg-[#EEF4FF] text-[#1D4ED8] border border-[#C7DBFE]',
       },
       {
         key: 'best-source',
@@ -243,7 +243,7 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
         icon: Sparkles,
         urgent: false,
         href: '/orders?preset=all',
-        iconBadgeClass: 'bg-emerald-50 text-emerald-600 border border-emerald-200/60',
+        iconBadgeClass: 'bg-[#EDF7DC] text-[#3F6610] border border-[#CBE59E]',
       },
     ];
   }, [now, orders, sourceBreakdown, stats.cancelledToday]);
@@ -340,7 +340,7 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
       highlighted: false,
       href: '/orders',
       footer: (
-        <span className="text-[11px] text-slate-500 tabular-nums tracking-tight">
+        <span className="text-[11px] text-[#5C635A] tabular-nums tracking-tight">
           تم تسليم {stats.deliveredToday.length.toLocaleString('en-US')} طلب اليوم
         </span>
       ),
@@ -353,11 +353,11 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
       href: '/orders?status=active',
       footer:
         stats.activeOrders > 0 ? (
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50/70 text-amber-700 border border-amber-200">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF7E6] text-[#9A5B04] border border-[#F5D08A]">
             قيد التشغيل والمتابعة
           </span>
         ) : (
-          <span className="text-[11px] text-slate-500">لا توجد طلبات معلقة</span>
+          <span className="text-[11px] text-[#5C635A]">لا توجد طلبات معلقة</span>
         ),
     },
     {
@@ -367,7 +367,7 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
       highlighted: false,
       href: '/orders',
       footer: (
-        <span className="text-[11px] text-slate-500 tabular-nums tracking-tight">
+        <span className="text-[11px] text-[#5C635A] tabular-nums tracking-tight">
           {dailySalesPct.toFixed(0)}% من الهدف اليومي
         </span>
       ),
@@ -379,7 +379,7 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
       highlighted: true,
       href: '/orders?preset=all',
       footer: (
-        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/60 tabular-nums tracking-tight">
+        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#1F241F] text-[#96D43B] border border-[#4E7D1E] tabular-nums tracking-tight">
           {stats.monthOrderCount.toLocaleString('en-US')} طلب هذا الشهر
         </span>
       ),
@@ -395,46 +395,52 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
   return (
     <div className="space-y-5" data-tier={currentTier?.badge ?? 'none'}>
       {inRouter && <RouterBridge navRef={navRef} />}
-      {/* ROW 1: Executive Focus & Daily Momentum */}
+      {/* ROW 1: Executive Focus (Deep Obsidian Hero Card) & Daily Momentum */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        {/* 1. Daily Mission Card */}
-        <div className={cn(CARD_BASE, 'lg:col-span-7')}>
+        {/* 1. Daily Mission Hero Card */}
+        <div className="lg:col-span-7 h-full flex flex-col justify-between p-6 bg-[#141714] border border-[#303730] rounded-[20px] text-white shadow-[0_12px_32px_rgba(20,23,20,0.14)] relative overflow-hidden">
           <div className="flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-1 bg-orange-50 text-orange-700 border border-orange-200/60 px-2.5 py-0.5 rounded-full text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 bg-[#1B2E16] text-[#96D43B] border border-[#4E7D1E] px-3 py-1 rounded-full text-xs font-bold">
               مهمة اليوم 🔥
             </span>
-            <span className="text-sm font-bold text-slate-900 tabular-nums tracking-tight">
+            <span className="text-2xl font-extrabold text-[#96D43B] tabular-nums tracking-tight">
               {missionProgress.toFixed(0)}%
             </span>
           </div>
 
-          <div>
-            <h2 className="text-base font-bold text-slate-900 mt-2">{missionLabel}</h2>
-            <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+          <div className="mt-3">
+            <h2 className="text-lg font-extrabold text-white">{missionLabel}</h2>
+            <p className="text-xs text-[#A7B0A4] mt-1.5 leading-relaxed">
               كل زيادة في متوسط الطلب وتقليل الإلغاء ترفع الربح أسرع من مجرد زيادة عدد الأوردرات.
             </p>
           </div>
 
-          <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-4">
-            <div
-              className="bg-emerald-600 h-full rounded-full transition-all"
-              style={{ width: `${missionProgress}%` }}
-            />
+          <div className="mt-5 space-y-2">
+            <div className="w-full h-2.5 bg-[#1F241F] border border-[#303730] rounded-full overflow-hidden">
+              <div
+                className="bg-[#82BD2F] h-full rounded-full transition-all shadow-[0_0_16px_rgba(130,189,47,0.55)]"
+                style={{ width: `${missionProgress}%` }}
+              />
+            </div>
+            <div className="flex items-center justify-between text-[11px] text-[#A7B0A4] tabular-nums">
+              <span>إيراد اليوم: <strong className="text-white">{formatEGPCurrency(stats.todaySales)}</strong></span>
+              <span>طلبات اليوم: <strong className="text-[#96D43B]">{stats.todayOrderCount.toLocaleString('en-US')}</strong></span>
+            </div>
           </div>
         </div>
 
         {/* 2. Quick Efficiency Snapshot */}
-        <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+        <div className="lg:col-span-5 grid grid-cols-2 gap-3.5">
           {efficiencySnapshot.map((item) => (
             <div
               key={item.label}
-              className="h-full bg-white border border-slate-200/80 rounded-xl p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-slate-300 hover:shadow-xs transition-all duration-150 flex flex-col justify-between"
+              className="h-full bg-white border border-[#E5E7DF] rounded-[20px] p-4 shadow-[0_2px_12px_rgba(20,23,20,0.03)] hover:border-[#CBE59E] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between"
             >
-              <div className="text-[11px] font-medium text-slate-500">{item.label}</div>
-              <div className="text-lg font-bold text-slate-900 tabular-nums tracking-tight mt-1">
+              <div className="text-[13px] font-semibold text-[#5C635A]">{item.label}</div>
+              <div className="text-2xl font-extrabold text-[#141714] tabular-nums tracking-tight mt-1.5">
                 {item.value}
               </div>
-              <div className="text-[11px] text-slate-400 line-clamp-1 mt-1">{item.caption}</div>
+              <div className="text-[11px] text-[#8A9287] line-clamp-1 mt-1">{item.caption}</div>
             </div>
           ))}
         </div>
@@ -447,24 +453,44 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
             key={label}
             onClick={() => goTo(href)}
             className={cn(
-              CARD_BASE,
-              inRouter && 'cursor-pointer group',
-              highlighted && 'border-t-2 border-t-emerald-500',
+              inRouter && 'cursor-pointer group hover:-translate-y-0.5',
+              highlighted
+                ? 'h-full flex flex-col justify-between p-5 sm:p-6 bg-[#1B2E16] border border-[#4E7D1E] rounded-[20px] text-white shadow-[0_10px_28px_rgba(27,46,22,0.18)] transition-all duration-200'
+                : cn(CARD_BASE, inRouter && 'hover:border-[#CBE59E] hover:shadow-[0_8px_24px_rgba(20,23,20,0.06)]'),
             )}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-slate-500">{label}</span>
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-50 text-slate-600 border border-slate-200/60 shrink-0 group-hover:border-slate-300 transition-colors">
+              <span className={cn('text-[13px] font-semibold', highlighted ? 'text-[#A7B0A4]' : 'text-[#5C635A]')}>
+                {label}
+              </span>
+              <div
+                className={cn(
+                  'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors',
+                  highlighted
+                    ? 'bg-[#141714]/60 text-[#96D43B] border border-[#4E7D1E]'
+                    : 'bg-[#F3F5EE] text-[#6FA524] group-hover:bg-[#EDF7DC]',
+                )}
+              >
                 <Icon className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold text-slate-900 tabular-nums tracking-tight my-2">
+            <div
+              className={cn(
+                'text-[28px] leading-tight font-extrabold tabular-nums tracking-tight my-3',
+                highlighted ? 'text-[#96D43B]' : 'text-[#141714]',
+              )}
+            >
               {value}
             </div>
             <div className="flex items-center justify-between gap-2">
               {footer}
               {inRouter && (
-                <ArrowUpLeft className="w-3.5 h-3.5 text-slate-300 group-hover:text-emerald-600 transition-colors shrink-0" />
+                <ArrowUpLeft
+                  className={cn(
+                    'w-4 h-4 transition-colors shrink-0',
+                    highlighted ? 'text-[#96D43B]' : 'text-[#8A9287] group-hover:text-[#6FA524]',
+                  )}
+                />
               )}
             </div>
           </div>
@@ -478,25 +504,25 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
             key={key}
             onClick={() => goTo(href)}
             className={cn(
-              'h-full flex flex-col justify-between p-5 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all duration-150',
-              inRouter && 'cursor-pointer group',
+              'h-full flex flex-col justify-between p-5 sm:p-6 rounded-[20px] shadow-[0_2px_12px_rgba(20,23,20,0.03)] transition-all duration-200',
+              inRouter && 'cursor-pointer group hover:-translate-y-0.5',
               urgent
-                ? 'bg-amber-50/40 border border-amber-200/90 border-r-4 border-r-amber-500 hover:shadow-xs'
-                : 'bg-white border border-slate-200/80 hover:border-slate-300 hover:shadow-xs',
+                ? 'bg-[#FEF7E6] border border-[#F5D08A] border-r-[3px] border-r-[#D97706]'
+                : 'bg-white border border-[#E5E7DF] hover:border-[#CBE59E] hover:shadow-[0_8px_24px_rgba(20,23,20,0.06)]',
             )}
           >
             <div className="flex items-center justify-between gap-2">
               <span
                 className={cn(
-                  'text-xs font-semibold',
-                  urgent ? 'text-amber-900' : 'text-slate-600',
+                  'text-[13px] font-semibold',
+                  urgent ? 'text-[#9A5B04]' : 'text-[#5C635A]',
                 )}
               >
                 {title}
               </span>
               <div
                 className={cn(
-                  'w-8 h-8 rounded-lg flex items-center justify-center shrink-0',
+                  'w-10 h-10 rounded-xl flex items-center justify-center shrink-0',
                   iconBadgeClass,
                 )}
               >
@@ -506,8 +532,8 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
 
             <div
               className={cn(
-                'text-2xl font-bold tabular-nums tracking-tight my-2',
-                urgent ? 'text-amber-950' : 'text-slate-900',
+                'text-[28px] leading-tight font-extrabold tabular-nums tracking-tight my-3',
+                urgent ? 'text-[#9A5B04]' : 'text-[#141714]',
               )}
             >
               {value}
@@ -517,7 +543,7 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
               <p
                 className={cn(
                   'text-xs leading-relaxed',
-                  urgent ? 'text-amber-800/90' : 'text-slate-500',
+                  urgent ? 'text-[#9A5B04]/90' : 'text-[#5C635A]',
                 )}
               >
                 {hint}
@@ -525,10 +551,10 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
               {inRouter && (
                 <ArrowUpLeft
                   className={cn(
-                    'w-3.5 h-3.5 shrink-0 transition-colors',
+                    'w-4 h-4 shrink-0 transition-colors',
                     urgent
-                      ? 'text-amber-600 group-hover:text-amber-900'
-                      : 'text-slate-300 group-hover:text-emerald-600',
+                      ? 'text-[#9A5B04]'
+                      : 'text-[#8A9287] group-hover:text-[#6FA524]',
                   )}
                 />
               )}
@@ -540,27 +566,30 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
       {/* Interactive 14-Day Revenue & Order Volume Trend */}
       <div className={CARD_BASE}>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/60 flex items-center justify-center shrink-0">
-              <BarChart3 className="w-4 h-4" />
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#F3F5EE] text-[#6FA524] flex items-center justify-center shrink-0">
+              <BarChart3 className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-slate-900">اتجاه الأداء خلال آخر 14 يوماً</h2>
-              <p className="text-[11px] text-slate-500 tabular-nums tracking-tight">
-                {activeTrendPoint
-                  ? `${activeTrendPoint.label}: ${formatEGPCurrency(activeTrendPoint.sales)} · ${activeTrendPoint.orders.toLocaleString('en-US')} طلب`
-                  : ''}
-              </p>
+              <h2 className="text-sm font-bold text-[#141714]">اتجاه الأداء خلال آخر 14 يوماً</h2>
+              {activeTrendPoint ? (
+                <div className="mt-1 inline-flex items-center gap-2 rounded-lg bg-[#141714] px-2.5 py-0.5 text-[11px] font-semibold text-white tabular-nums tracking-tight">
+                  <span className="text-[#A7B0A4]">{activeTrendPoint.label}</span>
+                  <span className="text-[#96D43B] font-bold">{formatEGPCurrency(activeTrendPoint.sales)}</span>
+                  <span className="text-[#A7B0A4]">·</span>
+                  <span className="text-white">{activeTrendPoint.orders.toLocaleString('en-US')} طلب</span>
+                </div>
+              ) : null}
             </div>
           </div>
 
-          <div className="inline-flex items-center rounded-lg border border-slate-200/80 bg-slate-50 p-0.5">
+          <div className="inline-flex items-center rounded-xl bg-[#EAECE4] p-1 gap-1">
             <button
               type="button"
               onClick={() => setChartMetric('sales')}
               className={cn(
-                'px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer',
-                chartMetric === 'sales' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800',
+                'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer',
+                chartMetric === 'sales' ? 'bg-[#141714] text-white shadow-xs' : 'text-[#5C635A] hover:text-[#141714]',
               )}
             >
               الإيراد اليومي
@@ -569,8 +598,8 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
               type="button"
               onClick={() => setChartMetric('orders')}
               className={cn(
-                'px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer',
-                chartMetric === 'orders' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800',
+                'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer',
+                chartMetric === 'orders' ? 'bg-[#141714] text-white shadow-xs' : 'text-[#5C635A] hover:text-[#141714]',
               )}
             >
               عدد الطلبات
@@ -578,10 +607,10 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
           </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-14 gap-1.5 items-end h-32 pt-2" style={{ gridTemplateColumns: 'repeat(14, minmax(0, 1fr))' }}>
+        <div className="mt-6 grid grid-cols-14 gap-2 items-end h-36 pt-2 border-b border-[#ECEEE7] pb-2" style={{ gridTemplateColumns: 'repeat(14, minmax(0, 1fr))' }}>
           {trend14Days.map((day, idx) => {
             const val = chartMetric === 'sales' ? day.sales : day.orders;
-            const heightPct = val > 0 ? Math.max(10, Math.round((val / maxChartVal) * 100)) : 4;
+            const heightPct = val > 0 ? Math.max(10, Math.round((val / maxChartVal) * 100)) : 5;
             const isHovered = hoveredDayIdx === idx;
             return (
               <div
@@ -593,18 +622,18 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
                 <div className="w-full flex-1 flex items-end">
                   <div
                     className={cn(
-                      'w-full rounded-t-md transition-all duration-150',
+                      'w-full rounded-t-lg transition-all duration-200',
                       val === 0
-                        ? 'bg-slate-100'
+                        ? 'bg-[#ECEEE7]'
                         : isHovered
-                          ? 'bg-emerald-700'
-                          : 'bg-emerald-500/85 group-hover:bg-emerald-600',
+                          ? 'bg-[#141714]'
+                          : 'bg-[#82BD2F] group-hover:bg-[#6FA524]',
                     )}
                     style={{ height: `${heightPct}%` }}
                     title={`${day.label}: ${chartMetric === 'sales' ? formatEGPCurrency(day.sales) : `${day.orders} طلب`}`}
                   />
                 </div>
-                <span className="text-[10px] text-slate-400 tabular-nums tracking-tight hidden sm:block">
+                <span className="text-[10px] text-[#8A9287] tabular-nums tracking-tight hidden sm:block">
                   {day.label}
                 </span>
               </div>
@@ -618,13 +647,13 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
         {/* Daily Targets */}
         <div className={CARD_BASE}>
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-emerald-50 text-emerald-700 border border-emerald-200/60 shrink-0">
-                <Target className="w-4 h-4" />
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#F3F5EE] text-[#6FA524] shrink-0">
+                <Target className="w-5 h-5" />
               </div>
-              <h2 className="text-sm font-bold text-slate-900">الأهداف اليومية</h2>
+              <h2 className="text-sm font-bold text-[#141714]">الأهداف اليومية</h2>
             </div>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/60 tabular-nums tracking-tight">
+            <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-[#EDF7DC] text-[#3F6610] border border-[#CBE59E] tabular-nums tracking-tight">
               {dailyOverallPct}%
             </span>
           </div>
@@ -632,19 +661,19 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
           <div className="space-y-4 mt-4">
             <div>
               <div className="flex items-center justify-between text-xs mb-1.5">
-                <span className="font-medium text-slate-500">
+                <span className="font-medium text-[#5C635A]">
                   الطلبات:{' '}
-                  <span className="font-semibold text-slate-800 tabular-nums tracking-tight">
+                  <span className="font-bold text-[#141714] tabular-nums tracking-tight">
                     {stats.todayOrderCount.toLocaleString('en-US')} / {targets.dailyOrders.toLocaleString('en-US')}
                   </span>
                 </span>
-                <span className="font-semibold text-slate-900 tabular-nums tracking-tight">
+                <span className="font-bold text-[#141714] tabular-nums tracking-tight">
                   {dailyOrdersPct.toFixed(0)}%
                 </span>
               </div>
-              <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div className="w-full h-2.5 bg-[#EAECE4] rounded-full overflow-hidden">
                 <div
-                  className="bg-emerald-600 h-full rounded-full transition-all"
+                  className="bg-[#82BD2F] h-full rounded-full transition-all"
                   style={{ width: `${dailyOrdersPct}%` }}
                 />
               </div>
@@ -652,19 +681,19 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
 
             <div>
               <div className="flex items-center justify-between text-xs mb-1.5">
-                <span className="font-medium text-slate-500">
+                <span className="font-medium text-[#5C635A]">
                   المبيعات:{' '}
-                  <span className="font-semibold text-slate-800 tabular-nums tracking-tight">
+                  <span className="font-bold text-[#141714] tabular-nums tracking-tight">
                     {formatEGPCurrency(stats.todaySales)} / {formatEGPCurrency(targets.dailySales)}
                   </span>
                 </span>
-                <span className="font-semibold text-slate-900 tabular-nums tracking-tight">
+                <span className="font-bold text-[#141714] tabular-nums tracking-tight">
                   {dailySalesPct.toFixed(0)}%
                 </span>
               </div>
-              <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div className="w-full h-2.5 bg-[#EAECE4] rounded-full overflow-hidden">
                 <div
-                  className="bg-emerald-600 h-full rounded-full transition-all"
+                  className="bg-[#82BD2F] h-full rounded-full transition-all"
                   style={{ width: `${dailySalesPct}%` }}
                 />
               </div>
@@ -675,13 +704,13 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
         {/* Monthly Targets */}
         <div className={CARD_BASE}>
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-50 text-slate-700 border border-slate-200/60 shrink-0">
-                <Target className="w-4 h-4" />
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#F3F5EE] text-[#141714] shrink-0">
+                <Target className="w-5 h-5" />
               </div>
-              <h2 className="text-sm font-bold text-slate-900">الأهداف الشهرية</h2>
+              <h2 className="text-sm font-bold text-[#141714]">الأهداف الشهرية</h2>
             </div>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/60 tabular-nums tracking-tight">
+            <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-[#EDF7DC] text-[#3F6610] border border-[#CBE59E] tabular-nums tracking-tight">
               {monthlyOverallPct}%
             </span>
           </div>
@@ -689,19 +718,19 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
           <div className="space-y-4 mt-4">
             <div>
               <div className="flex items-center justify-between text-xs mb-1.5">
-                <span className="font-medium text-slate-500">
+                <span className="font-medium text-[#5C635A]">
                   الطلبات:{' '}
-                  <span className="font-semibold text-slate-800 tabular-nums tracking-tight">
+                  <span className="font-bold text-[#141714] tabular-nums tracking-tight">
                     {stats.monthOrderCount.toLocaleString('en-US')} / {targets.monthlyOrders.toLocaleString('en-US')}
                   </span>
                 </span>
-                <span className="font-semibold text-slate-900 tabular-nums tracking-tight">
+                <span className="font-bold text-[#141714] tabular-nums tracking-tight">
                   {monthlyOrdersPct.toFixed(0)}%
                 </span>
               </div>
-              <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div className="w-full h-2.5 bg-[#EAECE4] rounded-full overflow-hidden">
                 <div
-                  className="bg-emerald-600 h-full rounded-full transition-all"
+                  className="bg-[#82BD2F] h-full rounded-full transition-all"
                   style={{ width: `${monthlyOrdersPct}%` }}
                 />
               </div>
@@ -709,19 +738,19 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
 
             <div>
               <div className="flex items-center justify-between text-xs mb-1.5">
-                <span className="font-medium text-slate-500">
+                <span className="font-medium text-[#5C635A]">
                   المبيعات:{' '}
-                  <span className="font-semibold text-slate-800 tabular-nums tracking-tight">
+                  <span className="font-bold text-[#141714] tabular-nums tracking-tight">
                     {formatEGPCurrency(stats.monthSales)} / {formatEGPCurrency(targets.monthlySales)}
                   </span>
                 </span>
-                <span className="font-semibold text-slate-900 tabular-nums tracking-tight">
+                <span className="font-bold text-[#141714] tabular-nums tracking-tight">
                   {monthlySalesPct.toFixed(0)}%
                 </span>
               </div>
-              <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div className="w-full h-2.5 bg-[#EAECE4] rounded-full overflow-hidden">
                 <div
-                  className="bg-emerald-600 h-full rounded-full transition-all"
+                  className="bg-[#141714] h-full rounded-full transition-all"
                   style={{ width: `${monthlySalesPct}%` }}
                 />
               </div>
@@ -734,31 +763,31 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
       {nextTier && (
         <div className={CARD_BASE}>
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-amber-50 text-amber-700 border border-amber-200/80 shrink-0">
-                <Award className="w-4 h-4" />
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#FEF7E6] text-[#9A5B04] border border-[#F5D08A] shrink-0">
+                <Award className="w-5 h-5" />
               </div>
-              <h2 className="text-sm font-bold text-slate-900">
+              <h2 className="text-sm font-bold text-[#141714]">
                 الإنجاز التالي: {nextTier.emoji} {nextTier.label}
               </h2>
             </div>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200/80 tabular-nums tracking-tight">
+            <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-[#FEF7E6] text-[#9A5B04] border border-[#F5D08A] tabular-nums tracking-tight">
               {pct(stats.monthOrderCount, nextTier.threshold).toFixed(0)}%
             </span>
           </div>
 
           <div className="mt-4">
             <div className="flex justify-between text-xs mb-1.5">
-              <span className="text-slate-500 tabular-nums tracking-tight">
+              <span className="text-[#5C635A] tabular-nums tracking-tight">
                 {stats.monthOrderCount.toLocaleString('en-US')} / {nextTier.threshold.toLocaleString('en-US')} طلب هذا الشهر
               </span>
-              <span className="font-semibold text-slate-900 tabular-nums tracking-tight">
+              <span className="font-bold text-[#141714] tabular-nums tracking-tight">
                 {pct(stats.monthOrderCount, nextTier.threshold).toFixed(0)}%
               </span>
             </div>
-            <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div className="w-full h-2.5 bg-[#EAECE4] rounded-full overflow-hidden">
               <div
-                className="bg-emerald-600 h-full rounded-full transition-all"
+                className="bg-[#82BD2F] h-full rounded-full transition-all"
                 style={{ width: `${pct(stats.monthOrderCount, nextTier.threshold)}%` }}
               />
             </div>
@@ -770,26 +799,26 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
       {brandBreakdown.length > 0 && (
         <div className={CARD_BASE}>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-bold text-slate-900">أداء العلامات التجارية هذا الشهر</h2>
-            <span className="text-xs text-slate-400 tabular-nums tracking-tight">
+            <h2 className="text-sm font-bold text-[#141714]">أداء العلامات التجارية هذا الشهر</h2>
+            <span className="text-xs text-[#8A9287] tabular-nums tracking-tight">
               {brandBreakdown.length.toLocaleString('en-US')} علامة
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             {brandBreakdown.map((b) => (
               <div
                 key={b.id}
-                className="h-full flex flex-col justify-between rounded-xl p-3.5 bg-slate-50/60 border border-slate-200/80 hover:border-slate-300 transition-colors"
+                className="h-full flex flex-col justify-between rounded-2xl p-4 bg-[#FAFAF7] border border-[#E5E7DF] hover:border-[#CBE59E] transition-colors"
               >
                 <div className="flex items-center gap-2 mb-2.5">
                   <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: b.color }} />
-                  <span className="text-xs font-semibold text-slate-800 truncate">{b.name}</span>
+                  <span className="text-xs font-bold text-[#141714] truncate">{b.name}</span>
                 </div>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-500 tabular-nums tracking-tight">
+                  <span className="text-[#5C635A] tabular-nums tracking-tight">
                     {b.orders.toLocaleString('en-US')} طلب
                   </span>
-                  <span className="font-bold text-slate-900 tabular-nums tracking-tight">
+                  <span className="font-extrabold text-[#141714] tabular-nums tracking-tight">
                     {formatEGPCurrency(b.sales)}
                   </span>
                 </div>
@@ -802,24 +831,24 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
       {/* Source breakdown + Status breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
         <div className={CARD_BASE}>
-          <h2 className="text-sm font-bold text-slate-900 mb-4">مصادر الطلبات هذا الشهر</h2>
-          <div className="space-y-2.5 flex-1 flex flex-col justify-between">
+          <h2 className="text-sm font-bold text-[#141714] mb-4">مصادر الطلبات هذا الشهر</h2>
+          <div className="space-y-3 flex-1 flex flex-col justify-between">
             {(Object.entries(SOURCE_LABELS) as [OrderSource, string][]).map(([key, label]) => {
               const count = sourceBreakdown[key] || 0;
               const total = Object.values(sourceBreakdown).reduce((s, v) => s + (v || 0), 0);
               const share = total > 0 ? Math.round((count / total) * 100) : 0;
               return (
-                <div key={key} className="space-y-1">
+                <div key={key} className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-slate-600">{label}</span>
+                    <span className="font-medium text-[#5C635A]">{label}</span>
                     <div className="flex items-center gap-2 tabular-nums tracking-tight">
-                      <span className="font-semibold text-slate-900">{count.toLocaleString('en-US')}</span>
-                      <span className="text-slate-400">({share}%)</span>
+                      <span className="font-bold text-[#141714]">{count.toLocaleString('en-US')}</span>
+                      <span className="text-[#8A9287]">({share}%)</span>
                     </div>
                   </div>
-                  <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-[#EAECE4] rounded-full overflow-hidden">
                     <div
-                      className="bg-emerald-600 h-full rounded-full transition-all"
+                      className="bg-[#82BD2F] h-full rounded-full transition-all"
                       style={{ width: `${share}%` }}
                     />
                   </div>
@@ -830,19 +859,19 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
         </div>
 
         <div className={CARD_BASE}>
-          <h2 className="text-sm font-bold text-slate-900 mb-4">توزيع الحالات</h2>
+          <h2 className="text-sm font-bold text-[#141714] mb-4">توزيع الحالات</h2>
           <div className="grid grid-cols-2 gap-2.5 flex-1">
             {(Object.entries(STATUS_LABELS) as [OrderStatus, string][]).map(([key, label]) => (
               <div
                 key={key}
                 onClick={() => goTo(`/orders?status=${key}`)}
                 className={cn(
-                  'flex items-center justify-between rounded-lg bg-slate-50 border border-slate-200/60 px-3 py-2.5 transition-colors',
-                  inRouter && 'cursor-pointer hover:bg-emerald-50/50 hover:border-emerald-200',
+                  'flex items-center justify-between rounded-xl bg-[#FAFAF7] border border-[#E5E7DF] px-3.5 py-3 transition-all',
+                  inRouter && 'cursor-pointer hover:bg-[#EDF7DC]/60 hover:border-[#CBE59E] hover:-translate-y-0.5',
                 )}
               >
-                <span className="text-xs font-medium text-slate-600">{label}</span>
-                <span className="font-bold text-slate-900 text-sm tabular-nums tracking-tight">
+                <span className="text-xs font-semibold text-[#5C635A]">{label}</span>
+                <span className="font-extrabold text-[#141714] text-sm tabular-nums tracking-tight">
                   {(statusBreakdown[key] || 0).toLocaleString('en-US')}
                 </span>
               </div>

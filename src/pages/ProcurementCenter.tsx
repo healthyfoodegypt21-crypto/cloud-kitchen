@@ -1506,17 +1506,17 @@ export default function ProcurementCenter({
         <div className="flex flex-wrap gap-2 print:hidden">
           <Button
             size="sm"
-            variant="outline"
-            className="h-9 text-xs font-semibold gap-1.5 rounded-lg"
+            variant="dark"
+            className="text-xs font-semibold gap-1.5"
             onClick={() => setPrintOrderOpen(true)}
           >
-            <Printer className="h-3.5 w-3.5" />
+            <Printer className="h-3.5 w-3.5 text-[#96D43B]" />
             <span>طباعة طلب مشتريات</span>
           </Button>
           <Button
             size="sm"
             variant="outline"
-            className="h-9 text-xs font-semibold gap-1.5 rounded-lg"
+            className="text-xs font-semibold gap-1.5"
             onClick={() => void exportHistoryExcelOrCsv()}
             disabled={!filteredRequests.length}
           >
@@ -1525,7 +1525,7 @@ export default function ProcurementCenter({
           </Button>
           <Button
             size="sm"
-            className="h-9 text-xs font-semibold gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs"
+            className="text-xs font-bold gap-1.5"
             onClick={() => setDirectOpen(true)}
             disabled={!brandId}
           >
@@ -1535,8 +1535,8 @@ export default function ProcurementCenter({
         </div>
       </AppLayoutHeaderPortal>
 
-      {/* Unified Clean 5-Card Interactive Bento KPI Strip (Replaces duplicated 9 cards) */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 items-stretch">
+      {/* Unified Clean 5-Card Interactive Bento KPI Strip */}
+      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5 items-stretch">
         <button
           type="button"
           onClick={() => {
@@ -1544,21 +1544,21 @@ export default function ProcurementCenter({
             setDatePreset(unifiedKpis.todayCount > 0 ? 'today' : 'yesterday');
             setPage(0);
           }}
-          className="group rounded-2xl border border-emerald-200/80 bg-gradient-to-b from-emerald-50/60 to-white p-4 text-right shadow-2xs transition-all hover:border-emerald-400 hover:shadow-sm cursor-pointer flex flex-col justify-between"
+          className="group rounded-[20px] border border-[#4E7D1E] bg-[#1B2E16] p-5 text-right text-white shadow-[0_10px_28px_rgba(27,46,22,0.16)] transition-all hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-emerald-900">مشتريات اليوم</span>
-            <div className="h-8 w-8 rounded-xl bg-emerald-100/80 text-emerald-700 flex items-center justify-center">
+            <span className="text-[13px] font-semibold text-[#A7B0A4]">مشتريات اليوم</span>
+            <div className="h-10 w-10 rounded-xl bg-[#141714]/60 border border-[#4E7D1E] text-[#96D43B] flex items-center justify-center">
               <Calendar className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-2">
-            <p className="text-xl font-extrabold text-slate-900 tabular-nums tracking-tight">
+          <div className="mt-3">
+            <p className="text-2xl font-extrabold text-[#96D43B] tabular-nums tracking-tight">
               {money(unifiedKpis.todaySpend)}
             </p>
-            <p className="mt-1 text-[11px] font-medium text-slate-500 tabular-nums flex items-center justify-between">
+            <p className="mt-1.5 text-[11px] font-medium text-[#A7B0A4] tabular-nums flex items-center justify-between">
               <span>إمبارح: {money(unifiedKpis.yesterdaySpend)}</span>
-              <span className="text-emerald-700 font-bold group-hover:underline">مراجعة ←</span>
+              <span className="text-[#96D43B] font-bold group-hover:underline">مراجعة ←</span>
             </p>
           </div>
         </button>
@@ -1570,19 +1570,19 @@ export default function ProcurementCenter({
             setDatePreset('this_month');
             setPage(0);
           }}
-          className="group rounded-2xl border border-slate-200/90 bg-white p-4 text-right shadow-2xs transition-all hover:border-slate-300 hover:shadow-sm cursor-pointer flex flex-col justify-between"
+          className="group rounded-[20px] border border-[#E5E7DF] bg-white p-5 text-right shadow-[0_2px_12px_rgba(20,23,20,0.03)] transition-all hover:-translate-y-0.5 hover:border-[#CBE59E] cursor-pointer flex flex-col justify-between"
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-600">مشتريات الشهر الحالي</span>
-            <div className="h-8 w-8 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+            <span className="text-[13px] font-semibold text-[#5C635A]">مشتريات الشهر الحالي</span>
+            <div className="h-10 w-10 rounded-xl bg-[#F3F5EE] text-[#141714] flex items-center justify-center">
               <Wallet className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-2">
-            <p className="text-xl font-extrabold text-slate-900 tabular-nums tracking-tight">
+          <div className="mt-3">
+            <p className="text-2xl font-extrabold text-[#141714] tabular-nums tracking-tight">
               {money(unifiedKpis.monthSpend)}
             </p>
-            <p className="mt-1 text-[11px] text-slate-500 tabular-nums">
+            <p className="mt-1.5 text-[11px] text-[#5C635A] tabular-nums">
               {unifiedKpis.monthCount} فاتورة منفذة هذا الشهر
             </p>
           </div>
@@ -1597,23 +1597,23 @@ export default function ProcurementCenter({
             setPage(0);
           }}
           className={cn(
-            'group rounded-2xl border p-4 text-right shadow-2xs transition-all hover:shadow-sm cursor-pointer flex flex-col justify-between',
+            'group rounded-[20px] border p-5 text-right shadow-[0_2px_12px_rgba(20,23,20,0.03)] transition-all hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between',
             unifiedKpis.pendingReceiptCount > 0
-              ? 'border-sky-300 bg-sky-50/40 hover:border-sky-400'
-              : 'border-slate-200/90 bg-white hover:border-slate-300',
+              ? 'border-[#C7DBFE] bg-[#EEF4FF]'
+              : 'border-[#E5E7DF] bg-white hover:border-[#CBE59E]',
           )}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-sky-900">بانتظار استلام المخزن</span>
-            <div className="h-8 w-8 rounded-xl bg-sky-100/80 text-sky-700 flex items-center justify-center">
+            <span className="text-[13px] font-semibold text-[#1D4ED8]">بانتظار استلام المخزن</span>
+            <div className="h-10 w-10 rounded-xl bg-white border border-[#C7DBFE] text-[#1D4ED8] flex items-center justify-center">
               <PackageCheck className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-2">
-            <p className="text-xl font-extrabold text-slate-900 tabular-nums tracking-tight">
+          <div className="mt-3">
+            <p className="text-2xl font-extrabold text-[#141714] tabular-nums tracking-tight">
               {unifiedKpis.pendingReceiptCount} شحنة
             </p>
-            <p className="mt-1 text-[11px] text-sky-800/80 tabular-nums">
+            <p className="mt-1.5 text-[11px] text-[#1D4ED8] tabular-nums">
               بقيمة {money(unifiedKpis.pendingReceiptValue)}
             </p>
           </div>
@@ -1623,23 +1623,23 @@ export default function ProcurementCenter({
           type="button"
           onClick={() => setActiveTab('invoices')}
           className={cn(
-            'group rounded-2xl border p-4 text-right shadow-2xs transition-all hover:shadow-sm cursor-pointer flex flex-col justify-between',
+            'group rounded-[20px] border p-5 text-right shadow-[0_2px_12px_rgba(20,23,20,0.03)] transition-all hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between',
             unifiedKpis.unpaidTotal > 0
-              ? 'border-rose-200 bg-rose-50/30 hover:border-rose-300'
-              : 'border-slate-200/90 bg-white hover:border-slate-300',
+              ? 'border-[#F5C2BE] bg-[#FDF0EF]'
+              : 'border-[#E5E7DF] bg-white hover:border-[#CBE59E]',
           )}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-rose-900">مديونيات الموردين (الآجل)</span>
-            <div className="h-8 w-8 rounded-xl bg-rose-100/70 text-rose-700 flex items-center justify-center">
+            <span className="text-[13px] font-semibold text-[#B42318]">مديونيات الموردين (الآجل)</span>
+            <div className="h-10 w-10 rounded-xl bg-white border border-[#F5C2BE] text-[#B42318] flex items-center justify-center">
               <CreditCard className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-2">
-            <p className="text-xl font-extrabold text-slate-900 tabular-nums tracking-tight">
+          <div className="mt-3">
+            <p className="text-2xl font-extrabold text-[#141714] tabular-nums tracking-tight">
               {money(unifiedKpis.unpaidTotal)}
             </p>
-            <p className="mt-1 text-[11px] text-slate-500 tabular-nums">
+            <p className="mt-1.5 text-[11px] text-[#5C635A] tabular-nums">
               {unifiedKpis.dueSoonCount > 0
                 ? `${unifiedKpis.dueSoonCount} فاتورة تستحق خلال 3 أيام`
                 : 'لا توجد متأخرات قريبة'}
@@ -1651,23 +1651,23 @@ export default function ProcurementCenter({
           type="button"
           onClick={() => setActiveTab('shortages')}
           className={cn(
-            'group rounded-2xl border p-4 text-right shadow-2xs transition-all hover:shadow-sm cursor-pointer flex flex-col justify-between',
+            'group rounded-[20px] border p-5 text-right shadow-[0_2px_12px_rgba(20,23,20,0.03)] transition-all hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between',
             unifiedKpis.shortagesCount > 0
-              ? 'border-amber-300 bg-amber-50/40 hover:border-amber-400'
-              : 'border-slate-200/90 bg-white hover:border-slate-300',
+              ? 'border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6]'
+              : 'border-[#E5E7DF] bg-white hover:border-[#CBE59E]',
           )}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-amber-950">نواقص المخزن الحرجة</span>
-            <div className="h-8 w-8 rounded-xl bg-amber-100/80 text-amber-700 flex items-center justify-center">
+            <span className="text-[13px] font-semibold text-[#9A5B04]">نواقص المخزن الحرجة</span>
+            <div className="h-10 w-10 rounded-xl bg-white border border-[#F5D08A] text-[#D97706] flex items-center justify-center">
               <ShoppingBasket className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-2">
-            <p className="text-xl font-extrabold text-slate-900 tabular-nums tracking-tight">
+          <div className="mt-3">
+            <p className="text-2xl font-extrabold text-[#9A5B04] tabular-nums tracking-tight">
               {unifiedKpis.shortagesCount} صنف
             </p>
-            <p className="mt-1 text-[11px] text-amber-800/90 tabular-nums">
+            <p className="mt-1.5 text-[11px] text-[#9A5B04]/90 tabular-nums">
               {pending.length > 0 ? `${pending.length} طلب شراء بانتظار التنفيذ` : 'جاهز لإنشاء طلب توريد'}
             </p>
           </div>
@@ -1675,13 +1675,13 @@ export default function ProcurementCenter({
       </div>
 
       {pendingApprovals.length > 0 && (
-        <Card className="border-amber-300 bg-amber-50/30">
+        <Card className="border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6]/60">
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2 text-base">
-              <CheckCircle2 className="h-5 w-5 text-amber-600" />
+            <CardTitle className="flex items-center gap-2 text-base text-[#9A5B04]">
+              <CheckCircle2 className="h-5 w-5 text-[#D97706]" />
               طلبات شراء بانتظار الاعتماد الإداري ({pendingApprovals.length})
             </CardTitle>
-            <CardDescription className="text-xs">
+            <CardDescription className="text-xs text-[#9A5B04]/85">
               تتجاوز هذه الطلبات حد الاعتماد التلقائي وتحتاج مراجعة مدير مختلف عن مُنشئ الطلب.
             </CardDescription>
           </CardHeader>
@@ -1691,14 +1691,14 @@ export default function ProcurementCenter({
               return (
                 <div
                   key={approval.id}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-white p-3"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F5D08A] bg-white p-3.5"
                 >
                   <div>
-                    <strong className="text-sm">{money(approval.totalAmount)}</strong>
-                    <span className="mx-2 text-xs text-slate-500">
+                    <strong className="text-sm text-[#141714]">{money(approval.totalAmount)}</strong>
+                    <span className="mx-2 text-xs text-[#5C635A]">
                       (حد الاعتماد: {money(approval.approvalLimit)}) · طلب بواسطة: {requester.displayName}
                     </span>
-                    <p className="text-[11px] text-slate-500 tabular-nums mt-0.5">
+                    <p className="text-[11px] text-[#5C635A] tabular-nums mt-0.5">
                       {formatCairoDateTime(approval.createdAt)}
                       {approval.notes ? ` — ${approval.notes}` : ''}
                     </p>
@@ -1706,7 +1706,6 @@ export default function ProcurementCenter({
                   <div className="flex gap-2">
                     <Button
                       size="sm"
-                      className="bg-emerald-600 hover:bg-emerald-700 text-white"
                       disabled={savingId === approval.id}
                       onClick={() => void reviewApproval(approval.id, true)}
                     >
@@ -1714,8 +1713,7 @@ export default function ProcurementCenter({
                     </Button>
                     <Button
                       size="sm"
-                      variant="outline"
-                      className="text-destructive"
+                      variant="destructive"
                       disabled={savingId === approval.id}
                       onClick={() => void reviewApproval(approval.id, false)}
                     >
@@ -1730,36 +1728,36 @@ export default function ProcurementCenter({
       )}
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
-        <TabsList className="flex h-auto flex-wrap justify-start gap-1.5 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-2xs">
-          <TabsTrigger value="history" className="rounded-xl px-3.5 py-2 text-xs font-bold gap-1.5">
+        <TabsList className="flex h-auto flex-wrap justify-start gap-1 rounded-xl bg-[#EAECE4] p-1">
+          <TabsTrigger value="history" className="rounded-lg px-3.5 py-2 text-xs font-bold gap-1.5">
             <span>سجل المشتريات والمتابعة</span>
-            <Badge variant="secondary" className="text-[10px] px-1.5 py-0 tabular-nums">
+            <span className="rounded-full bg-white/80 text-[#141714] text-[10px] font-bold px-2 py-0.2 tabular-nums">
               {allRequests.length}
-            </Badge>
+            </span>
           </TabsTrigger>
-          <TabsTrigger value="shortages" className="rounded-xl px-3.5 py-2 text-xs font-bold gap-1.5">
+          <TabsTrigger value="shortages" className="rounded-lg px-3.5 py-2 text-xs font-bold gap-1.5">
             <span>النواقص وطلبات الشراء</span>
             {shortages.length > 0 && (
-              <Badge className="bg-amber-500 text-white text-[10px] px-1.5 py-0 tabular-nums">
+              <span className="rounded-full bg-[#FEF7E6] border border-[#F5D08A] text-[#9A5B04] text-[10px] font-bold px-2 py-0.2 tabular-nums">
                 {shortages.length}
-              </Badge>
+              </span>
             )}
           </TabsTrigger>
-          <TabsTrigger value="execution" className="rounded-xl px-3.5 py-2 text-xs font-bold gap-1.5">
+          <TabsTrigger value="execution" className="rounded-lg px-3.5 py-2 text-xs font-bold gap-1.5">
             <span>تنفيذ أوامر الشراء</span>
             {pending.length > 0 && (
-              <Badge className="bg-sky-600 text-white text-[10px] px-1.5 py-0 tabular-nums">
+              <span className="rounded-full bg-[#82BD2F] text-[#141714] text-[10px] font-extrabold px-2 py-0.2 tabular-nums">
                 {pending.length}
-              </Badge>
+              </span>
             )}
           </TabsTrigger>
-          <TabsTrigger value="invoices" className="rounded-xl px-3.5 py-2 text-xs font-bold">
+          <TabsTrigger value="invoices" className="rounded-lg px-3.5 py-2 text-xs font-bold">
             كشف حساب الموردين والفواتير
           </TabsTrigger>
-          <TabsTrigger value="prices" className="rounded-xl px-3.5 py-2 text-xs font-bold">
+          <TabsTrigger value="prices" className="rounded-lg px-3.5 py-2 text-xs font-bold">
             تحليل ومقارنة الأسعار
           </TabsTrigger>
-          <TabsTrigger value="suppliers" className="rounded-xl px-3.5 py-2 text-xs font-bold">
+          <TabsTrigger value="suppliers" className="rounded-lg px-3.5 py-2 text-xs font-bold">
             دليل الموردين ({suppliers.length})
           </TabsTrigger>
         </TabsList>
@@ -1769,11 +1767,11 @@ export default function ProcurementCenter({
         {/* ================================================================ */}
         <TabsContent value="history" className="space-y-4">
           {/* Quick Date Presets ("مشتريات إمبارح" / "اليوم" / ...) + Filters */}
-          <Card className="p-4 space-y-3.5 border-slate-200/90">
+          <Card className="p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-xs font-bold text-slate-600 flex items-center gap-1 ml-1">
-                  <CalendarDays className="h-3.5 w-3.5 text-emerald-600" />
+                <span className="text-xs font-bold text-[#5C635A] flex items-center gap-1 ml-1">
+                  <CalendarDays className="h-3.5 w-3.5 text-[#6FA524]" />
                   مراجعة سريعة:
                 </span>
                 {(['all', 'today', 'yesterday', 'last_7_days', 'this_month', 'custom'] as ProcurementDatePreset[]).map(
@@ -1786,10 +1784,10 @@ export default function ProcurementCenter({
                         setPage(0);
                       }}
                       className={cn(
-                        'rounded-full border px-3 py-1 text-xs font-bold transition-all cursor-pointer',
+                        'rounded-full border px-3.5 py-1 text-xs font-bold transition-all cursor-pointer',
                         datePreset === preset
-                          ? 'border-emerald-600 bg-emerald-600 text-white shadow-2xs'
-                          : 'border-slate-200 bg-slate-50/70 text-slate-700 hover:bg-slate-100',
+                          ? 'border-[#82BD2F] bg-[#82BD2F] text-white shadow-xs'
+                          : 'border-[#DCE0D5] bg-[#FAFAF7] text-[#5C635A] hover:bg-[#F5F6F1] hover:border-[#82BD2F] hover:text-[#141714]',
                       )}
                     >
                       {DATE_PRESET_LABELS[preset]}
@@ -1803,7 +1801,7 @@ export default function ProcurementCenter({
                   type="button"
                   variant="ghost"
                   size="sm"
-                  className="h-7 text-xs text-slate-500 hover:text-slate-900"
+                  className="h-8 text-xs"
                   onClick={() => {
                     setDatePreset('all');
                     setStatusFilter('all');
@@ -1820,12 +1818,12 @@ export default function ProcurementCenter({
             </div>
 
             {datePreset === 'custom' && (
-              <div className="grid gap-3 sm:grid-cols-2 pt-1 border-t border-slate-100">
+              <div className="grid gap-3 sm:grid-cols-2 pt-2 border-t border-[#EFF1EB]">
                 <div className="space-y-1">
                   <Label className="text-xs">من تاريخ</Label>
                   <Input
                     type="date"
-                    className="h-9 text-xs tabular-nums"
+                    className="h-10 text-xs tabular-nums"
                     value={customFromDate}
                     onChange={(e) => {
                       setCustomFromDate(e.target.value);
@@ -1837,7 +1835,7 @@ export default function ProcurementCenter({
                   <Label className="text-xs">إلى تاريخ</Label>
                   <Input
                     type="date"
-                    className="h-9 text-xs tabular-nums"
+                    className="h-10 text-xs tabular-nums"
                     value={customToDate}
                     onChange={(e) => {
                       setCustomToDate(e.target.value);
@@ -1850,9 +1848,9 @@ export default function ProcurementCenter({
 
             <div className="grid gap-3 md:grid-cols-3 pt-1">
               <div className="relative">
-                <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A9287]" />
                 <Input
-                  className="h-9 pr-9 text-xs"
+                  className="h-11 pr-10 text-xs"
                   placeholder="ابحث باسم صنف، مورد، رقم فاتورة، أو موظف..."
                   value={searchText}
                   onChange={(e) => {
@@ -1864,7 +1862,7 @@ export default function ProcurementCenter({
 
               <select
                 aria-label="فلترة حسب الموظف المسجل"
-                className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold"
+                className="h-11 rounded-xl border border-[#DCE0D5] bg-white px-3.5 text-xs font-semibold text-[#141714]"
                 value={actorFilter}
                 onChange={(e) => {
                   setActorFilter(e.target.value);
@@ -1881,7 +1879,7 @@ export default function ProcurementCenter({
 
               <select
                 aria-label="تصفية حسب الحالة"
-                className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold"
+                className="h-11 rounded-xl border border-[#DCE0D5] bg-white px-3.5 text-xs font-semibold text-[#141714]"
                 value={statusFilter}
                 onChange={(e) => {
                   setStatusFilter(e.target.value);
@@ -1897,26 +1895,26 @@ export default function ProcurementCenter({
             </div>
 
             {/* Filtered Period Live Totals Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 border border-slate-200/70 px-3.5 py-2 text-xs tabular-nums">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#FAFAF7] border border-[#E5E7DF] px-4 py-2.5 text-xs tabular-nums">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="font-bold text-slate-700">
+                <span className="font-bold text-[#5C635A]">
                   نتائج ({DATE_PRESET_LABELS[datePreset]}): {filteredPeriodTotals.count} عملية
                 </span>
-                <span className="text-slate-900 font-extrabold">
+                <span className="text-[#141714] font-extrabold">
                   إجمالي المشتريات: {money(filteredPeriodTotals.total)}
                 </span>
-                <span className="text-emerald-700 font-bold">
+                <span className="text-[#3B630E] font-bold">
                   المدفوع: {money(filteredPeriodTotals.paid)}
                 </span>
                 {filteredPeriodTotals.remaining > 0 && (
-                  <span className="text-rose-700 font-bold">
+                  <span className="text-[#B42318] font-bold">
                     آجل متبقي: {money(filteredPeriodTotals.remaining)}
                   </span>
                 )}
               </div>
               {filteredPeriodTotals.spikeCount > 0 && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 border border-amber-300 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
-                  <AlertTriangle className="h-3 w-3 text-amber-700" />
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF7E6] border border-[#F5D08A] px-2.5 py-0.5 text-[11px] font-bold text-[#9A5B04]">
+                  <AlertTriangle className="h-3 w-3 text-[#D97706]" />
                   {filteredPeriodTotals.spikeCount} بند بسعر أعلى من المعتاد
                 </span>
               )}
@@ -1924,18 +1922,18 @@ export default function ProcurementCenter({
           </Card>
 
           {/* Expandable Rich Purchase History Cards/Table */}
-          <Card className="overflow-hidden border-slate-200/90">
+          <Card className="overflow-hidden">
             <CardContent className="p-0">
               {loading ? (
                 <div className="grid min-h-40 place-items-center">
-                  <Loader2 className="h-7 w-7 animate-spin text-emerald-600" />
+                  <Loader2 className="h-7 w-7 animate-spin text-[#82BD2F]" />
                 </div>
               ) : paginatedRequests.length === 0 ? (
                 <div className="py-12 text-center space-y-1">
-                  <p className="text-sm font-bold text-slate-800">
+                  <p className="text-sm font-bold text-[#141714]">
                     لا توجد مشتريات مسجلة في هذه الفترة ({DATE_PRESET_LABELS[datePreset]})
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#5C635A]">
                     جرّب اختيار «كل الفترات» أو «إمبارح» أو سجل فاتورة جديدة من الأعلى.
                   </p>
                 </div>
@@ -1943,14 +1941,14 @@ export default function ProcurementCenter({
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[860px] text-right text-sm border-collapse">
                     <thead>
-                      <tr className="border-b border-slate-200 bg-slate-50/90 text-xs text-slate-600">
-                        <th className="px-3.5 py-3 font-bold">التاريخ والوقت</th>
-                        <th className="px-3.5 py-3 font-bold">رقم العملية والمصدر</th>
-                        <th className="px-3.5 py-3 font-bold">المورد والأصناف</th>
-                        <th className="px-3.5 py-3 font-bold">سجّله بالحساب (تلقائي)</th>
-                        <th className="px-3.5 py-3 text-center font-bold">الإجمالي والسداد</th>
-                        <th className="px-3.5 py-3 text-center font-bold">حالة المخزن</th>
-                        <th className="px-3.5 py-3 text-center font-bold">تفاصيل وإجراءات</th>
+                      <tr className="border-b border-[#E5E7DF] bg-[#F7F8F4] text-[12px] font-bold text-[#5C635A]">
+                        <th className="px-4 py-3.5">التاريخ والوقت</th>
+                        <th className="px-4 py-3.5">رقم العملية والمصدر</th>
+                        <th className="px-4 py-3.5">المورد والأصناف</th>
+                        <th className="px-4 py-3.5">سجّله بالحساب (تلقائي)</th>
+                        <th className="px-4 py-3.5 text-center">الإجمالي والسداد</th>
+                        <th className="px-4 py-3.5 text-center">حالة المخزن</th>
+                        <th className="px-4 py-3.5 text-center">تفاصيل وإجراءات</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1980,40 +1978,40 @@ export default function ProcurementCenter({
                             <tr
                               onClick={() => toggleExpandRequest(request.id)}
                               className={cn(
-                                'border-b border-slate-100 transition-colors hover:bg-slate-50/80 cursor-pointer',
-                                isExpanded && 'bg-emerald-50/25',
-                                request.status === 'rejected' && 'opacity-60 bg-rose-50/20',
+                                'border-b border-[#EFF1EB] transition-colors hover:bg-[#F7FBF0] cursor-pointer',
+                                isExpanded && 'bg-[#EDF7DC]/45',
+                                request.status === 'rejected' && 'opacity-65 bg-[#FDF0EF]/40',
                               )}
                             >
-                              <td className="px-3.5 py-3 tabular-nums whitespace-nowrap">
-                                <div className="font-bold text-slate-900 text-xs">
+                              <td className="px-4 py-3.5 tabular-nums whitespace-nowrap">
+                                <div className="font-bold text-[#141714] text-xs">
                                   {request.effectiveDate}
                                 </div>
-                                <div className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
+                                <div className="text-[11px] text-[#5C635A] flex items-center gap-1 mt-0.5">
                                   <Clock className="h-3 w-3" />
                                   {formatCairoDateTime(request.purchasedAt || request.createdAt)}
                                 </div>
                               </td>
 
-                              <td className="px-3.5 py-3">
-                                <div className="font-bold text-slate-900 text-xs tabular-nums">
+                              <td className="px-4 py-3.5">
+                                <div className="font-bold text-[#141714] text-xs tabular-nums">
                                   {request.requestNo}
                                 </div>
                                 <div className="mt-1 flex flex-wrap items-center gap-1">
                                   <SourceBadge info={srcBadge} />
                                   {request.invoiceNumber && (
-                                    <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 tabular-nums">
+                                    <span className="rounded-full bg-[#FAFAF7] border border-[#E5E7DF] px-2 py-0.5 text-[10px] font-semibold text-[#5C635A] tabular-nums">
                                       فاتورة #{request.invoiceNumber}
                                     </span>
                                   )}
                                 </div>
                               </td>
 
-                              <td className="px-3.5 py-3 max-w-[240px]">
-                                <div className="font-bold text-slate-900 text-xs truncate">
+                              <td className="px-4 py-3.5 max-w-[240px]">
+                                <div className="font-bold text-[#141714] text-xs truncate">
                                   {request.supplierName || 'مشتريات نقدية عامة'}
                                 </div>
-                                <div className="mt-0.5 text-[11px] text-slate-500 truncate">
+                                <div className="mt-0.5 text-[11px] text-[#5C635A] truncate">
                                   {request.lines.length > 0
                                     ? `${request.lines.length} أصناف: ${request.lines
                                         .slice(0, 3)
@@ -2022,46 +2020,46 @@ export default function ProcurementCenter({
                                     : 'بدون بنود'}
                                 </div>
                                 {spikeLinesCount > 0 && (
-                                  <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-300 px-2 py-0.2 text-[10px] font-bold text-amber-800">
+                                  <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#FEF7E6] border border-[#F5D08A] px-2 py-0.2 text-[10px] font-bold text-[#9A5B04]">
                                     <TrendingUp className="h-3 w-3" />
                                     ارتفاع سعر ({spikeLinesCount})
                                   </span>
                                 )}
                               </td>
 
-                              <td className="px-3.5 py-3">
-                                <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50/90 border border-emerald-200 px-2.5 py-0.5 text-xs font-bold text-emerald-900">
-                                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                              <td className="px-4 py-3.5">
+                                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-2.5 py-0.5 text-xs font-bold text-[#3F6610]">
+                                  <ShieldCheck className="h-3.5 w-3.5 text-[#6FA524] shrink-0" />
                                   <span>{recordedActor.displayName}</span>
-                                  <span className="text-[10px] font-normal text-emerald-700">
+                                  <span className="text-[10px] font-normal text-[#3F6610]">
                                     ({recordedActor.roleLabel})
                                   </span>
                                 </div>
                                 {request.purchaserName &&
                                   request.purchaserName.trim() !== recordedActor.displayName && (
-                                    <div className="mt-1 text-[11px] text-slate-500 flex items-center gap-1">
+                                    <div className="mt-1 text-[11px] text-[#5C635A] flex items-center gap-1">
                                       <UserCheck className="h-3 w-3" />
                                       المندوب: {request.purchaserName}
                                     </div>
                                   )}
                                 {receivedActor && request.status === 'approved' && (
-                                  <div className="mt-0.5 text-[10px] text-sky-700 font-semibold">
+                                  <div className="mt-0.5 text-[10px] text-[#1D4ED8] font-semibold">
                                     استلمه بالمخزن: {receivedActor.displayName}
                                   </div>
                                 )}
                               </td>
 
-                              <td className="px-3.5 py-3 text-center tabular-nums whitespace-nowrap">
-                                <div className="text-sm font-extrabold text-slate-900">
+                              <td className="px-4 py-3.5 text-center tabular-nums whitespace-nowrap">
+                                <div className="text-sm font-extrabold text-[#141714]">
                                   {money(request.totalAmount)}
                                 </div>
                                 {request.status !== 'pending_procurement' &&
                                   request.status !== 'rejected' && (
                                     <div className="mt-0.5 text-[10px] font-semibold">
                                       {remainingAmt <= 0.01 ? (
-                                        <span className="text-emerald-700">مسددة بالكامل</span>
+                                        <span className="text-[#3B630E]">مسددة بالكامل</span>
                                       ) : (
-                                        <span className="text-rose-700">
+                                        <span className="text-[#B42318]">
                                           متبقي: {money(remainingAmt)}
                                         </span>
                                       )}
@@ -2069,12 +2067,12 @@ export default function ProcurementCenter({
                                   )}
                               </td>
 
-                              <td className="px-3.5 py-3 text-center whitespace-nowrap">
+                              <td className="px-4 py-3.5 text-center whitespace-nowrap">
                                 <Status status={request.status} />
                               </td>
 
                               <td
-                                className="px-3.5 py-3 text-center whitespace-nowrap"
+                                className="px-4 py-3.5 text-center whitespace-nowrap"
                                 onClick={(e) => e.stopPropagation()}
                               >
                                 <div className="flex items-center justify-center gap-1">
@@ -2082,10 +2080,11 @@ export default function ProcurementCenter({
                                     <Button
                                       type="button"
                                       size="sm"
-                                      className="h-7 px-2.5 text-[11px] font-bold bg-sky-600 hover:bg-sky-700 text-white gap-1"
+                                      variant="dark"
+                                      className="h-8 px-3 text-[11px] font-bold gap-1"
                                       onClick={() => openInlineReceiptModal(request)}
                                     >
-                                      <ArrowDownToLine className="h-3 w-3" />
+                                      <ArrowDownToLine className="h-3 w-3 text-[#96D43B]" />
                                       استلام بالمخزن
                                     </Button>
                                   )}
@@ -2094,7 +2093,7 @@ export default function ProcurementCenter({
                                       type="button"
                                       size="sm"
                                       variant="outline"
-                                      className="h-7 px-2 text-[11px]"
+                                      className="h-8 px-2.5 text-[11px] rounded-xl"
                                       onClick={() => void openInvoice(request.invoiceStoragePath)}
                                     >
                                       <FileText className="h-3 w-3" />
@@ -2104,7 +2103,7 @@ export default function ProcurementCenter({
                                     type="button"
                                     size="sm"
                                     variant="ghost"
-                                    className="h-7 px-2 text-xs gap-1"
+                                    className="h-8 px-2.5 text-xs gap-1"
                                     onClick={() => toggleExpandRequest(request.id)}
                                   >
                                     <span>البنود</span>
@@ -2120,22 +2119,22 @@ export default function ProcurementCenter({
 
                             {/* Expanded Full Invoice & Items Detail Drawer */}
                             {isExpanded && (
-                              <tr className="border-b border-slate-200 bg-slate-50/75">
+                              <tr className="border-b border-[#E5E7DF] bg-[#FAFAF7]">
                                 <td colSpan={7} className="p-4 space-y-3">
                                   <div className="flex flex-wrap items-center justify-between gap-2">
-                                    <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+                                    <div className="flex flex-wrap items-center gap-3 text-xs text-[#5C635A]">
                                       <span>
-                                        <strong>توقيت التسجيل بالسيستم:</strong>{' '}
+                                        <strong className="text-[#141714]">توقيت التسجيل بالسيستم:</strong>{' '}
                                         {formatCairoDateTime(request.createdAt)}
                                       </span>
                                       {request.reviewedAt && (
                                         <span>
-                                          <strong>توقيت اعتماد المخزن:</strong>{' '}
+                                          <strong className="text-[#141714]">توقيت اعتماد المخزن:</strong>{' '}
                                           {formatCairoDateTime(request.reviewedAt)}
                                         </span>
                                       )}
                                       {request.notes && (
-                                        <span className="text-slate-700">
+                                        <span className="text-[#141714]">
                                           <strong>الملاحظات:</strong> {request.notes}
                                         </span>
                                       )}
@@ -2146,7 +2145,7 @@ export default function ProcurementCenter({
                                         type="button"
                                         size="sm"
                                         variant="outline"
-                                        className="h-8 gap-1.5 text-xs border-emerald-300 text-emerald-800 hover:bg-emerald-50"
+                                        className="h-8 gap-1.5 text-xs border-[#CBE59E] bg-[#EDF7DC] text-[#3F6610] hover:bg-[#E2F2C8]"
                                         onClick={() => sendRequestViaWhatsApp(request)}
                                       >
                                         <MessageCircle className="h-3.5 w-3.5" />
@@ -2168,8 +2167,8 @@ export default function ProcurementCenter({
                                         <Button
                                           type="button"
                                           size="sm"
-                                          variant="outline"
-                                          className="h-8 gap-1.5 text-xs border-rose-300 text-rose-700 hover:bg-rose-50"
+                                          variant="destructive"
+                                          className="h-8 gap-1.5 text-xs"
                                           onClick={() => {
                                             setCancelTarget(request);
                                             setCancelReason('');
@@ -2183,16 +2182,16 @@ export default function ProcurementCenter({
                                   </div>
 
                                   {/* Itemized Lines Breakdown Table */}
-                                  <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+                                  <div className="overflow-x-auto rounded-2xl border border-[#E5E7DF] bg-white">
                                     <table className="w-full text-right text-xs border-collapse">
                                       <thead>
-                                        <tr className="border-b border-slate-100 bg-slate-50 text-slate-500">
-                                          <th className="px-3 py-2 font-bold">الصنف</th>
-                                          <th className="px-3 py-2 text-center font-bold">الكمية المشتراة</th>
-                                          <th className="px-3 py-2 text-center font-bold">سعر الوحدة</th>
-                                          <th className="px-3 py-2 text-center font-bold">مؤشر السعر</th>
-                                          <th className="px-3 py-2 text-center font-bold">إجمالي البند</th>
-                                          <th className="px-3 py-2 text-center font-bold">المستلم بالمخزن</th>
+                                        <tr className="border-b border-[#E5E7DF] bg-[#F7F8F4] text-[12px] font-bold text-[#5C635A]">
+                                          <th className="px-3.5 py-2.5">الصنف</th>
+                                          <th className="px-3.5 py-2.5 text-center">الكمية المشتراة</th>
+                                          <th className="px-3.5 py-2.5 text-center">سعر الوحدة</th>
+                                          <th className="px-3.5 py-2.5 text-center">مؤشر السعر</th>
+                                          <th className="px-3.5 py-2.5 text-center">إجمالي البند</th>
+                                          <th className="px-3.5 py-2.5 text-center">المستلم بالمخزن</th>
                                         </tr>
                                       </thead>
                                       <tbody>
@@ -2207,57 +2206,57 @@ export default function ProcurementCenter({
                                           return (
                                             <tr
                                               key={line.id}
-                                              className="border-b border-slate-100 last:border-0"
+                                              className="border-b border-[#EFF1EB] last:border-0"
                                             >
-                                              <td className="px-3 py-2.5 font-bold text-slate-900">
+                                              <td className="px-3.5 py-2.5 font-bold text-[#141714]">
                                                 {line.itemName}
                                                 {line.itemCode && (
-                                                  <span className="mr-1.5 text-[10px] font-normal text-slate-400">
+                                                  <span className="mr-1.5 text-[10px] font-normal text-[#8A9287]">
                                                     ({line.itemCode})
                                                   </span>
                                                 )}
                                               </td>
-                                              <td className="px-3 py-2.5 text-center tabular-nums font-semibold">
+                                              <td className="px-3.5 py-2.5 text-center tabular-nums font-semibold">
                                                 <span>{qty.toLocaleString('en-US')}</span>{' '}
                                                 <span>{uFmt.unitShort}</span>
                                               </td>
-                                              <td className="px-3 py-2.5 text-center tabular-nums font-semibold">
+                                              <td className="px-3.5 py-2.5 text-center tabular-nums font-semibold">
                                                 {money(cost)}
                                               </td>
-                                              <td className="px-3 py-2.5 text-center">
+                                              <td className="px-3.5 py-2.5 text-center">
                                                 {variance.kind === 'spike' ? (
-                                                  <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 border border-rose-200 px-2 py-0.5 text-[10px] font-bold text-rose-700">
+                                                  <span className="inline-flex items-center gap-1 rounded-full bg-[#FDF0EF] border border-[#F5C2BE] px-2 py-0.5 text-[10px] font-bold text-[#B42318]">
                                                     <ArrowUpRight className="h-3 w-3" />
                                                     {variance.label}
                                                   </span>
                                                 ) : variance.kind === 'saving' ? (
-                                                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                                                  <span className="inline-flex items-center gap-1 rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-2 py-0.5 text-[10px] font-bold text-[#3B630E]">
                                                     <TrendingDown className="h-3 w-3" />
                                                     {variance.label}
                                                   </span>
                                                 ) : (
-                                                  <span className="text-[11px] text-slate-400">
+                                                  <span className="text-[11px] text-[#8A9287]">
                                                     {variance.label || '—'}
                                                   </span>
                                                 )}
                                               </td>
-                                              <td className="px-3 py-2.5 text-center tabular-nums font-extrabold text-slate-900">
+                                              <td className="px-3.5 py-2.5 text-center tabular-nums font-extrabold text-[#141714]">
                                                 {money(qty * cost)}
                                               </td>
-                                              <td className="px-3 py-2.5 text-center tabular-nums">
+                                              <td className="px-3.5 py-2.5 text-center tabular-nums">
                                                 {line.receivedQuantity > 0 || line.rejectedQuantity > 0 ? (
                                                   <div className="space-y-0.5">
-                                                    <span className="text-emerald-700 font-bold">
+                                                    <span className="text-[#3B630E] font-bold">
                                                       مقبول: {line.receivedQuantity}
                                                     </span>
                                                     {line.rejectedQuantity > 0 && (
-                                                      <span className="block text-rose-600 text-[10px]">
+                                                      <span className="block text-[#B42318] text-[10px]">
                                                         مرفوض: {line.rejectedQuantity} ({line.rejectionReason})
                                                       </span>
                                                     )}
                                                   </div>
                                                 ) : (
-                                                  <span className="text-slate-400">لم يُستلم بعد</span>
+                                                  <span className="text-[#8A9287]">لم يُستلم بعد</span>
                                                 )}
                                               </td>
                                             </tr>
@@ -2278,7 +2277,7 @@ export default function ProcurementCenter({
               )}
 
               {filteredRequests.length > PAGE_SIZE && (
-                <div className="flex items-center justify-between gap-2 border-t border-slate-100 p-3.5">
+                <div className="flex items-center justify-between gap-2 border-t border-[#EFF1EB] p-3.5">
                   <Button
                     variant="outline"
                     size="sm"
@@ -2287,7 +2286,7 @@ export default function ProcurementCenter({
                   >
                     السابق
                   </Button>
-                  <span className="text-xs text-slate-500 tabular-nums">
+                  <span className="text-xs text-[#5C635A] tabular-nums">
                     صفحة {page + 1} من {pages} (إجمالي {filteredRequests.length} عملية)
                   </span>
                   <Button
@@ -2309,14 +2308,14 @@ export default function ProcurementCenter({
         {/* ================================================================ */}
         <TabsContent value="shortages" className="space-y-4">
           <div className="flex flex-wrap justify-end gap-2">
-            <Button variant="outline" size="sm" onClick={() => setPrintOrderOpen(true)}>
-              <Printer className="ml-2 h-4 w-4" />
+            <Button variant="dark" size="sm" onClick={() => setPrintOrderOpen(true)}>
+              <Printer className="ml-2 h-4 w-4 text-[#96D43B]" />
               طباعة ورقة طلب مشتريات
             </Button>
             <Button
               variant="outline"
               size="sm"
-              className="border-emerald-300 text-emerald-800 hover:bg-emerald-50"
+              className="border-[#CBE59E] bg-[#EDF7DC] text-[#3F6610] hover:bg-[#E2F2C8]"
               onClick={() => setAutoReorderOpen(true)}
               disabled={!brandId}
             >
@@ -2325,7 +2324,7 @@ export default function ProcurementCenter({
             </Button>
           </div>
 
-          <Card className="border-slate-200/90">
+          <Card>
             <CardHeader>
               <CardTitle className="text-base">النواقص واقتراح إعادة التوريد</CardTitle>
               <CardDescription className="text-xs">
@@ -2334,16 +2333,16 @@ export default function ProcurementCenter({
             </CardHeader>
             <CardContent className="space-y-4">
               {shortages.length ? (
-                <div className="overflow-x-auto rounded-xl border border-slate-200/80">
+                <div className="overflow-x-auto rounded-2xl border border-[#E5E7DF]">
                   <table className="w-full text-right text-sm border-collapse">
                     <thead>
-                      <tr className="border-b bg-slate-50 text-xs text-slate-600">
-                        <th className="p-3 font-bold">تحديد</th>
-                        <th className="p-3 font-bold">الصنف</th>
-                        <th className="p-3 text-center font-bold">الرصيد المتاح</th>
-                        <th className="p-3 text-center font-bold">الحد الأدنى</th>
-                        <th className="p-3 font-bold">الكمية المقترحة للشراء</th>
-                        <th className="p-3 text-center font-bold">آخر تكلفة مسجلة</th>
+                      <tr className="border-b border-[#E5E7DF] bg-[#F7F8F4] text-[12px] font-bold text-[#5C635A]">
+                        <th className="px-4 py-3.5">تحديد</th>
+                        <th className="px-4 py-3.5">الصنف</th>
+                        <th className="px-4 py-3.5 text-center">الرصيد المتاح</th>
+                        <th className="px-4 py-3.5 text-center">الحد الأدنى</th>
+                        <th className="px-4 py-3.5">الكمية المقترحة للشراء</th>
+                        <th className="px-4 py-3.5 text-center">آخر تكلفة مسجلة</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -2355,12 +2354,12 @@ export default function ProcurementCenter({
                         const refCost = item.lastPrice || item.averageCost * factor;
 
                         return (
-                          <tr className="border-b last:border-0 hover:bg-slate-50/60" key={item.id}>
-                            <td className="p-3">
+                          <tr className="border-b border-[#EFF1EB] last:border-0 hover:bg-[#F7FBF0] transition-colors" key={item.id}>
+                            <td className="px-4 py-3.5">
                               <input
                                 aria-label={`حدد ${item.name}`}
                                 type="checkbox"
-                                className="h-4 w-4 accent-emerald-600 cursor-pointer"
+                                className="h-4 w-4 accent-[#82BD2F] cursor-pointer"
                                 checked={item.id in selectedShortages}
                                 onChange={(event) =>
                                   setSelectedShortages((current) => {
@@ -2373,29 +2372,29 @@ export default function ProcurementCenter({
                                 }
                               />
                             </td>
-                            <td className="p-3">
-                              <strong className="text-slate-900">{item.name}</strong>
-                              <div className="text-[11px] text-slate-400 tabular-nums">
+                            <td className="px-4 py-3.5">
+                              <strong className="text-[#141714]">{item.name}</strong>
+                              <div className="text-[11px] text-[#8A9287] tabular-nums">
                                 {item.code}
                                 {purchaseFmt.packHint ? ` · العبوة: ${purchaseFmt.packHint}` : ''}
                               </div>
                             </td>
-                            <td className="p-3 text-center">
-                              <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 border border-rose-200 px-2.5 py-0.5 text-xs font-bold text-rose-800 tabular-nums">
+                            <td className="px-4 py-3.5 text-center">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-[#FDF0EF] border border-[#F5C2BE] px-2.5 py-0.5 text-xs font-bold text-[#B42318] tabular-nums">
                                 <span>{item.onHand.toLocaleString('en-US')}</span>
                                 <span>{usageFmt.unitShort}</span>
                               </span>
                             </td>
-                            <td className="p-3 text-center">
-                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 tabular-nums">
+                            <td className="px-4 py-3.5 text-center">
+                              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#5C635A] tabular-nums">
                                 <span>{item.minStock.toLocaleString('en-US')}</span>
                                 <span>{usageFmt.unitShort}</span>
                               </span>
                             </td>
-                            <td className="p-3">
+                            <td className="px-4 py-3.5">
                               <div className="flex items-center gap-2">
                                 <Input
-                                  className="w-28 h-8 text-xs font-bold tabular-nums"
+                                  className="w-28 h-9 text-xs font-bold tabular-nums"
                                   type="number"
                                   min="0.001"
                                   step="0.001"
@@ -2413,11 +2412,11 @@ export default function ProcurementCenter({
                                 </Badge>
                               </div>
                             </td>
-                            <td className="p-3 text-center tabular-nums">
+                            <td className="px-4 py-3.5 text-center tabular-nums">
                               {refCost > 0 ? (
-                                <span className="font-bold text-slate-800">{money(refCost)}</span>
+                                <span className="font-bold text-[#141714]">{money(refCost)}</span>
                               ) : (
-                                <Badge variant="secondary" className="text-[10px] text-slate-500">
+                                <Badge variant="secondary" className="text-[10px]">
                                   لم يُشترَ من قبل
                                 </Badge>
                               )}
@@ -2447,7 +2446,7 @@ export default function ProcurementCenter({
                   <Label className="text-xs font-semibold">ملاحظات أمر الشراء</Label>
                   <Textarea
                     rows={1}
-                    className="min-h-10 text-xs"
+                    className="min-h-11 text-xs"
                     placeholder="مثال: التوريد غداً الساعة 9 صباحاً..."
                     value={shortageNotes}
                     onChange={(event) => setShortageNotes(event.target.value)}
@@ -2457,7 +2456,7 @@ export default function ProcurementCenter({
 
               <div className="flex flex-wrap items-center gap-2">
                 <Button
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white gap-2"
+                  className="gap-2"
                   onClick={() => void submitShortages()}
                   disabled={!brandId || Object.keys(selectedShortages).length === 0}
                 >
@@ -2467,7 +2466,7 @@ export default function ProcurementCenter({
                 <Button
                   type="button"
                   variant="outline"
-                  className="gap-2 border-emerald-300 text-emerald-800 hover:bg-emerald-50"
+                  className="gap-2 border-[#CBE59E] bg-[#EDF7DC] text-[#3F6610] hover:bg-[#E2F2C8]"
                   disabled={Object.keys(selectedShortages).length === 0 || !shortageSupplierId}
                   onClick={sendShortagesViaWhatsApp}
                 >
@@ -2498,8 +2497,8 @@ export default function ProcurementCenter({
               );
 
               return (
-                <Card key={request.id} className="border-sky-200/90">
-                  <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 space-y-0 border-b border-slate-100 pb-3">
+                <Card key={request.id} className="border-[#C7DBFE]">
+                  <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2 space-y-0 border-b border-[#E5E7DF] bg-[#FAFAF7] pb-3">
                     <div>
                       <CardTitle className="text-base">
                         {request.requestNo} · {request.supplierName || 'مورد غير محدد'}
@@ -2513,7 +2512,7 @@ export default function ProcurementCenter({
                       type="button"
                       size="sm"
                       variant="outline"
-                      className="gap-1.5 text-xs border-emerald-300 text-emerald-800"
+                      className="gap-1.5 text-xs border-[#CBE59E] bg-[#EDF7DC] text-[#3F6610] hover:bg-[#E2F2C8]"
                       onClick={() => sendRequestViaWhatsApp(request)}
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
@@ -2565,7 +2564,7 @@ export default function ProcurementCenter({
                         return (
                           <div
                             key={line.id}
-                            className="grid gap-3 rounded-xl border p-3 md:grid-cols-2 xl:grid-cols-5 bg-slate-50/40"
+                            className="grid gap-3 rounded-2xl border border-[#E5E7DF] p-3.5 md:grid-cols-2 xl:grid-cols-5 bg-[#FAFAF7]"
                           >
                             <div className="xl:col-span-1">
                               <strong>{line.itemName}</strong>
@@ -2696,7 +2695,7 @@ export default function ProcurementCenter({
                           }))
                         }
                       />
-                      <div className="self-end rounded-lg bg-emerald-50 border border-emerald-200 p-2.5 text-sm tabular-nums">
+                      <div className="self-end rounded-xl bg-[#EDF7DC] border border-[#CBE59E] p-3 text-sm text-[#3F6610] tabular-nums">
                         الصافي المتوقع:{' '}
                         <strong>
                           {money(
@@ -2718,10 +2717,10 @@ export default function ProcurementCenter({
                         }))
                       }
                     />
-                    <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/40 p-3 text-right">
+                    <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#CBE59E] bg-[#EDF7DC]/60 p-3.5 text-right">
                       <input
                         type="checkbox"
-                        className="mt-1 h-4 w-4 accent-emerald-600"
+                        className="mt-1 h-4 w-4 accent-[#82BD2F]"
                         checked={draft.autoReceive ?? true}
                         onChange={(event) =>
                           setDrafts((current) => ({
@@ -2731,16 +2730,15 @@ export default function ProcurementCenter({
                         }
                       />
                       <div className="space-y-0.5 text-xs">
-                        <div className="font-bold text-emerald-950">
+                        <div className="font-bold text-[#3F6610]">
                           إضافة الكميات الفعلية إلى رصيد المخزون المتاح فوراً عند الاعتماد
                         </div>
-                        <p className="text-emerald-800/90">
+                        <p className="text-[#3F6610]/90">
                           يتم إيداع الأصناف في رصيد المخزن المركزي فوراً؛ ألغِ التحديد فقط إذا كانت البضاعة لم تصل بعد للمخزن.
                         </p>
                       </div>
                     </label>
                     <Button
-                      className="bg-emerald-600 hover:bg-emerald-700 text-white"
                       disabled={savingId === request.id}
                       onClick={() => void finishPurchase(request)}
                     >
@@ -2792,7 +2790,7 @@ export default function ProcurementCenter({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <TrendingUp className="h-5 w-5 text-emerald-600" />
+                <TrendingUp className="h-5 w-5 text-[#6FA524]" />
                 آخر سعر شراء فعلي لكل صنف
               </CardTitle>
               <CardDescription className="text-xs">
@@ -2823,7 +2821,6 @@ export default function ProcurementCenter({
         <TabsContent value="suppliers" className="space-y-4">
           <div className="flex justify-end">
             <Button
-              className="bg-emerald-600 hover:bg-emerald-700 text-white"
               onClick={() => {
                 setSupplierDraft({
                   id: '',
@@ -2868,7 +2865,7 @@ export default function ProcurementCenter({
         <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl" dir="rtl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <PackageCheck className="h-5 w-5 text-sky-600" />
+              <PackageCheck className="h-5 w-5 text-[#6FA524]" />
               فحص واعتماد استلام المخزن · {receiptTarget?.requestNo}
             </DialogTitle>
             <DialogDescription className="text-xs">
@@ -2893,10 +2890,10 @@ export default function ProcurementCenter({
                 const uFmt = formatCleanUnitLabel(line.unit);
 
                 return (
-                  <div key={line.id} className="rounded-xl border border-slate-200 p-3 space-y-2">
+                  <div key={line.id} className="rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] p-3.5 space-y-2">
                     <div className="flex items-center justify-between text-xs">
-                      <strong className="text-slate-900">{line.itemName}</strong>
-                      <span className="text-slate-500 tabular-nums">
+                      <strong className="text-[#141714]">{line.itemName}</strong>
+                      <span className="text-[#5C635A] tabular-nums">
                         المطلوب استلامه: {rem} {uFmt.unitShort}
                       </span>
                     </div>
@@ -2971,7 +2968,7 @@ export default function ProcurementCenter({
               إلغاء
             </Button>
             <Button
-              className="bg-sky-600 hover:bg-sky-700 text-white gap-1.5"
+              className="gap-1.5"
               disabled={receivingSaving}
               onClick={() => void submitInlineReceipt()}
             >
@@ -2990,7 +2987,7 @@ export default function ProcurementCenter({
       <Dialog open={Boolean(cancelTarget)} onOpenChange={(o) => !o && setCancelTarget(null)}>
         <DialogContent className="sm:max-w-md" dir="rtl">
           <DialogHeader>
-            <DialogTitle className="text-rose-700 flex items-center gap-2">
+            <DialogTitle className="text-[#B42318] flex items-center gap-2">
               <RotateCcw className="h-5 w-5" />
               مرتجع للمورد / إلغاء فاتورة شراء
             </DialogTitle>
@@ -3068,7 +3065,6 @@ export default function ProcurementCenter({
             />
           </div>
           <Button
-            className="bg-emerald-600 hover:bg-emerald-700 text-white"
             disabled={supplierSaving}
             onClick={() => void saveSupplier()}
           >
@@ -3096,11 +3092,11 @@ const paymentMethods = [
 
 function SourceBadge({ info }: { info: { label: string; tone: string } }) {
   const styles: Record<string, string> = {
-    emerald: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    sky: 'bg-sky-50 text-sky-800 border-sky-200',
-    violet: 'bg-violet-50 text-violet-800 border-violet-200',
-    amber: 'bg-amber-50 text-amber-800 border-amber-200',
-    slate: 'bg-slate-100 text-slate-700 border-slate-200',
+    emerald: 'bg-[#EDF7DC] text-[#3F6610] border-[#CBE59E]',
+    sky: 'bg-[#EEF4FF] text-[#1D4ED8] border-[#C7DBFE]',
+    violet: 'bg-[#EEF4FF] text-[#1D4ED8] border-[#C7DBFE]',
+    amber: 'bg-[#FEF7E6] text-[#9A5B04] border-[#F5D08A]',
+    slate: 'bg-[#FAFAF7] text-[#5C635A] border-[#E5E7DF]',
   };
   return (
     <span
@@ -3116,7 +3112,7 @@ function SourceBadge({ info }: { info: { label: string; tone: string } }) {
 
 function Empty({ text }: { text: string }) {
   return (
-    <div className="rounded-xl border border-dashed border-slate-200 py-10 text-center text-xs font-medium text-slate-500">
+    <div className="rounded-[20px] border border-dashed border-[#DCE0D5] py-10 text-center text-xs font-medium text-[#5C635A]">
       {text}
     </div>
   );
@@ -3125,25 +3121,25 @@ function Empty({ text }: { text: string }) {
 function Status({ status }: { status: string }) {
   const [label, className] =
     status === 'pending_procurement' || status === 'pending_store_approval'
-      ? ['بانتظار التنفيذ', 'bg-amber-50 text-amber-800 border border-amber-200']
+      ? ['بانتظار التنفيذ', 'bg-[#FEF7E6] text-[#9A5B04] border border-[#F5D08A]']
       : status === 'purchased_pending_receipt'
-        ? ['بانتظار استلام المخزن', 'bg-sky-50 text-sky-800 border border-sky-200']
+        ? ['بانتظار استلام المخزن', 'bg-[#EEF4FF] text-[#1D4ED8] border border-[#C7DBFE]']
         : status === 'approved'
-          ? ['دخلت المخزن', 'bg-emerald-50 text-emerald-800 border border-emerald-200']
+          ? ['دخلت المخزن', 'bg-[#EDF7DC] text-[#3B630E] border border-[#CBE59E]']
           : status === 'rejected'
-            ? ['ملغي / مرتجع', 'bg-rose-50 text-rose-800 border border-rose-200']
-            : [status, 'bg-slate-100 text-slate-600'];
+            ? ['ملغي / مرتجع', 'bg-[#FDF0EF] text-[#B42318] border border-[#F5C2BE]']
+            : [status, 'bg-[#FAFAF7] text-[#5C635A] border border-[#E5E7DF]'];
   return <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${className}`}>{label}</span>;
 }
 
 function DataTable({ headers, rows }: { headers: string[]; rows: string[][] }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-200/80">
+    <div className="overflow-x-auto rounded-[20px] border border-[#E5E7DF]">
       <table className="w-full text-right text-sm">
         <thead>
-          <tr className="border-b bg-slate-50 text-xs text-slate-600">
+          <tr className="border-b border-[#E5E7DF] bg-[#F7F8F4] text-[12px] font-bold text-[#5C635A]">
             {headers.map((header) => (
-              <th className="p-2.5 font-bold" key={header}>
+              <th className="px-4 py-3.5" key={header}>
                 {header}
               </th>
             ))}
@@ -3151,9 +3147,9 @@ function DataTable({ headers, rows }: { headers: string[]; rows: string[][] }) {
         </thead>
         <tbody>
           {rows.map((row, index) => (
-            <tr className="border-b last:border-0" key={index}>
+            <tr className="border-b border-[#EFF1EB] last:border-0 hover:bg-[#F7FBF0] transition-colors" key={index}>
               {row.map((cell, cellIndex) => (
-                <td className="p-2.5 text-xs tabular-nums" key={`${index}-${cellIndex}`}>
+                <td className="px-4 py-3.5 text-xs tabular-nums text-[#141714]" key={`${index}-${cellIndex}`}>
                   {cell}
                 </td>
               ))}
@@ -3183,7 +3179,7 @@ function Field({
       <Label className="text-xs font-semibold">{label}</Label>
       {options ? (
         <select
-          className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium"
+          className="h-11 w-full rounded-xl border border-[#DCE0D5] bg-white px-3.5 text-xs font-medium text-[#141714]"
           value={value}
           onChange={(event) => onChange(event.target.value)}
         >
@@ -3195,7 +3191,7 @@ function Field({
           ))}
         </select>
       ) : (
-        <Input className="h-9 text-xs" value={value} onChange={(event) => onChange(event.target.value)} />
+        <Input className="h-11 text-xs" value={value} onChange={(event) => onChange(event.target.value)} />
       )}
     </div>
   );

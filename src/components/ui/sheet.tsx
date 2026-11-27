@@ -19,7 +19,7 @@ const SheetOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SheetPrimitive.Overlay
     className={cn(
-      "fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      "fixed inset-0 z-50 bg-[#141714]/50 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
       className,
     )}
     {...props}
@@ -55,9 +55,9 @@ const SheetContent = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Con
   ({ side = "left", className, children, ...props }, ref) => (
     <SheetPortal>
       <SheetOverlay />
-      <SheetPrimitive.Content ref={ref} dir="rtl" className={cn(sheetVariants({ side }), "bg-white border-slate-200/80", className)} {...props}>
+      <SheetPrimitive.Content ref={ref} dir="rtl" className={cn(sheetVariants({ side }), "bg-white border-[#E5E7DF]", className)} {...props}>
         {children}
-        <SheetPrimitive.Close className="absolute left-4 top-4 rounded-lg p-1 text-slate-400 opacity-80 ring-offset-background transition-colors hover:bg-slate-100 hover:text-slate-700 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none">
+        <SheetPrimitive.Close className="absolute left-4 top-4 rounded-full h-8 w-8 inline-flex items-center justify-center bg-[#F5F6F1] text-[#5C635A] transition-colors hover:bg-[#EAECE4] hover:text-[#141714] focus:outline-none focus:ring-2 focus:ring-[#82BD2F] disabled:pointer-events-none cursor-pointer">
           <X className="h-4 w-4" />
           <span className="sr-only">إغلاق</span>
         </SheetPrimitive.Close>

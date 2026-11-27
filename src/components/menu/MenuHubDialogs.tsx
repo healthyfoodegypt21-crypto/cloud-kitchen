@@ -47,52 +47,52 @@ export function MenuEngineeringPanel({
   return (
     <div className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-3 items-stretch">
-        <Card className="p-5 flex flex-col justify-between border-t-2 border-t-emerald-500">
-          <span className="text-xs font-medium text-slate-500">طلبات {brandName} (آخر 30 يوم)</span>
-          <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums tracking-tight">
+        <Card className="p-5 sm:p-6 flex flex-col justify-between">
+          <span className="text-[13px] font-semibold text-[#5C635A]">طلبات {brandName} (آخر 30 يوم)</span>
+          <p className="mt-2 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">
             {report.totalBrandOrders30d.toLocaleString('en-US')} طلب
           </p>
-          <span className="text-[11px] text-slate-400">الطلبات غير الملغية</span>
+          <span className="text-[11px] text-[#8A9287]">الطلبات غير الملغية</span>
         </Card>
-        <Card className="p-5 flex flex-col justify-between">
-          <span className="text-xs font-medium text-slate-500">إيراد آخر 30 يوم</span>
-          <p className="mt-2 text-2xl font-bold text-emerald-700 tabular-nums tracking-tight">
+        <Card className="p-5 sm:p-6 flex flex-col justify-between bg-[#1B2E16] border-[#4E7D1E] text-white">
+          <span className="text-[13px] font-semibold text-[#A7B0A4]">إيراد آخر 30 يوم</span>
+          <p className="mt-2 text-[28px] leading-tight font-extrabold text-[#96D43B] tabular-nums tracking-tight">
             {formatEGPCurrency(report.totalBrandRevenue30d)}
           </p>
-          <span className="text-[11px] text-slate-400">من الوجبات والباقات</span>
+          <span className="text-[11px] text-[#A7B0A4]">من الوجبات والباقات</span>
         </Card>
-        <Card className="p-5 flex flex-col justify-between">
-          <span className="text-xs font-medium text-slate-500">أصناف راكدة (بدون طلب 30 يوم)</span>
-          <p className="mt-2 text-2xl font-bold text-amber-700 tabular-nums tracking-tight">
+        <Card className="p-5 sm:p-6 flex flex-col justify-between">
+          <span className="text-[13px] font-semibold text-[#5C635A]">أصناف راكدة (بدون طلب 30 يوم)</span>
+          <p className="mt-2 text-[28px] leading-tight font-extrabold text-[#9A5B04] tabular-nums tracking-tight">
             {report.dormantMeals.length.toLocaleString('en-US')} وجبة
           </p>
-          <span className="text-[11px] text-slate-400">مرشحة للترويج أو التبديل</span>
+          <span className="text-[11px] text-[#8A9287]">مرشحة للترويج أو التبديل</span>
         </Card>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2 items-stretch">
-        <Card className="p-5 space-y-3">
+        <Card className="p-5 sm:p-6 space-y-3">
           <div className="flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-emerald-600" />
-            <h3 className="text-sm font-bold text-slate-900">الأصناف والوجبات الأكثر مبيعاً</h3>
+            <TrendingUp className="h-4 w-4 text-[#6FA524]" />
+            <h3 className="text-sm font-bold text-[#141714]">الأصناف والوجبات الأكثر مبيعاً</h3>
           </div>
           {report.topMeals.length === 0 ? (
-            <p className="py-6 text-center text-xs text-slate-400">لا توجد بيانات طلبات كافية خلال آخر 30 يوماً.</p>
+            <p className="py-6 text-center text-xs text-[#8A9287]">لا توجد بيانات طلبات كافية خلال آخر 30 يوماً.</p>
           ) : (
             <div className="space-y-2.5">
               {report.topMeals.map((item, idx) => (
-                <div key={item.name} className="space-y-1">
+                <div key={item.name} className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-800">
+                    <span className="font-semibold text-[#141714]">
                       #{idx + 1} {item.name}
                     </span>
-                    <span className="text-slate-600 tabular-nums font-semibold">
+                    <span className="text-[#5C635A] tabular-nums font-semibold">
                       {item.count.toLocaleString('en-US')} مرة ({item.revenueShare}%)
                     </span>
                   </div>
-                  <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+                  <div className="h-2 w-full rounded-full bg-[#EAECE4] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-emerald-600"
+                      className="h-full rounded-full bg-[#82BD2F]"
                       style={{ width: `${Math.max(6, item.revenueShare)}%` }}
                     />
                   </div>
@@ -102,29 +102,29 @@ export function MenuEngineeringPanel({
           )}
         </Card>
 
-        <Card className="p-5 space-y-3">
+        <Card className="p-5 sm:p-6 space-y-3">
           <div className="flex items-center gap-2">
-            <BarChart3 className="h-4 w-4 text-sky-600" />
-            <h3 className="text-sm font-bold text-slate-900">الباقات الأكثر طلباً وإيراداً</h3>
+            <BarChart3 className="h-4 w-4 text-[#1D4ED8]" />
+            <h3 className="text-sm font-bold text-[#141714]">الباقات الأكثر طلباً وإيراداً</h3>
           </div>
           {report.topPackages.length === 0 ? (
-            <p className="py-6 text-center text-xs text-slate-400">لا توجد باقات مطلوبة خلال آخر 30 يوماً.</p>
+            <p className="py-6 text-center text-xs text-[#8A9287]">لا توجد باقات مطلوبة خلال آخر 30 يوماً.</p>
           ) : (
             <div className="space-y-2">
               {report.topPackages.map((pkg, idx) => (
                 <div
                   key={pkg.name}
-                  className="flex items-center justify-between rounded-lg border border-slate-200/80 bg-slate-50/70 px-3 py-2 text-xs"
+                  className="flex items-center justify-between rounded-xl border border-[#E5E7DF] bg-[#FAFAF7] px-3.5 py-2.5 text-xs"
                 >
                   <div>
-                    <span className="font-bold text-slate-900">
+                    <span className="font-bold text-[#141714]">
                       #{idx + 1} {pkg.name}
                     </span>
-                    <span className="mr-2 text-slate-500 tabular-nums">
+                    <span className="mr-2 text-[#5C635A] tabular-nums">
                       ({pkg.count.toLocaleString('en-US')} اشتراك)
                     </span>
                   </div>
-                  <span className="font-bold text-emerald-700 tabular-nums">
+                  <span className="font-extrabold text-[#3F6610] tabular-nums">
                     {formatEGPCurrency(pkg.revenue)}
                   </span>
                 </div>
@@ -135,22 +135,22 @@ export function MenuEngineeringPanel({
       </div>
 
       {report.dormantMeals.length > 0 && (
-        <Card className="p-5 space-y-2.5">
+        <Card className="p-5 sm:p-6 space-y-2.5">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-slate-900">وجبات لم تُطلب خلال آخر 30 يوماً</h3>
-            <span className="text-xs text-slate-400">فكّر في إدراجها بباقات الأسبوع أو تعديل سعرها</span>
+            <h3 className="text-sm font-bold text-[#141714]">وجبات لم تُطلب خلال آخر 30 يوماً</h3>
+            <span className="text-xs text-[#8A9287]">فكّر في إدراجها بباقات الأسبوع أو تعديل سعرها</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {report.dormantMeals.slice(0, 20).map((m) => (
               <span
                 key={m.id}
-                className="rounded-lg border border-amber-200/80 bg-amber-50/60 px-2.5 py-1 text-xs font-medium text-amber-900"
+                className="rounded-full border border-[#F5D08A] bg-[#FEF7E6] px-3 py-1 text-xs font-semibold text-[#9A5B04]"
               >
                 {m.name}
               </span>
             ))}
             {report.dormantMeals.length > 20 && (
-              <span className="px-2 py-1 text-xs text-slate-400 tabular-nums">
+              <span className="px-2 py-1 text-xs text-[#8A9287] tabular-nums">
                 +{report.dormantMeals.length - 20} أخرى
               </span>
             )}
@@ -247,7 +247,7 @@ export function CrossBrandCloneDialog({
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <ArrowLeftRight className="h-4 w-4 text-emerald-600" />
+            <ArrowLeftRight className="h-4 w-4 text-[#6FA524]" />
             نسخ المنيو والباقات لشركة أخرى
           </DialogTitle>
           <DialogDescription>
@@ -256,7 +256,7 @@ export function CrossBrandCloneDialog({
         </DialogHeader>
 
         {otherBrands.length === 0 ? (
-          <p className="py-4 text-xs text-slate-500">لا توجد شركات/براندات أخرى متاحة للنسخ إليها حاليًا.</p>
+          <p className="py-4 text-xs text-[#5C635A]">لا توجد شركات/براندات أخرى متاحة للنسخ إليها حاليًا.</p>
         ) : (
           <div className="space-y-4">
             <div className="space-y-1.5">
@@ -285,17 +285,17 @@ export function CrossBrandCloneDialog({
                 placeholder="0 (مثال: 10 لزيادة 10% أو -5 لخصم 5%)"
                 className="tabular-nums"
               />
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-[#5C635A]">
                 اتركه 0 لنسخ الأسعار كما هي، أو اكتب مثلاً 10 لرفع الأسعار 10%.
               </p>
             </div>
 
-            <label className="flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+            <label className="flex items-center gap-2 text-xs font-medium text-[#141714] cursor-pointer">
               <input
                 type="checkbox"
                 checked={clonePackagesToo}
                 onChange={(e) => setClonePackagesToo(e.target.checked)}
-                className="rounded border-slate-300"
+                className="rounded border-[#DCE0D5]"
               />
               <span>نسخ الباقات أيضاً ({sourcePackages.length.toLocaleString('en-US')} باقة)</span>
             </label>
@@ -309,7 +309,7 @@ export function CrossBrandCloneDialog({
           <Button
             onClick={() => void handleClone()}
             disabled={cloning || otherBrands.length === 0 || !targetBrandId}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5"
+            className="gap-1.5"
           >
             {cloning ? <Loader2 className="h-4 w-4 animate-spin" /> : <Copy className="h-4 w-4" />}
             <span>بدء النسخ ({sourceMeals.length.toLocaleString('en-US')} وجبة)</span>
@@ -356,7 +356,7 @@ export function CustomerMenuShowcaseDialog({
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Share2 className="h-4 w-4 text-emerald-600" />
+            <Share2 className="h-4 w-4 text-[#6FA524]" />
             عرض ومشاركة منيو العميل ({companyName})
           </DialogTitle>
           <DialogDescription>
@@ -368,24 +368,24 @@ export function CustomerMenuShowcaseDialog({
           value={showcaseText}
           readOnly
           rows={14}
-          className="text-xs leading-relaxed bg-slate-50 font-sans"
+          className="text-xs leading-relaxed bg-[#FAFAF7] font-sans"
         />
 
         <DialogFooter className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => window.print()} className="gap-1.5 text-xs">
-            <Printer className="h-3.5 w-3.5" />
+          <Button variant="dark" onClick={() => window.print()} className="gap-1.5 text-xs">
+            <Printer className="h-3.5 w-3.5 text-[#96D43B]" />
             <span>طباعة / PDF</span>
           </Button>
           <a
             href={`https://wa.me/?text=${encodeURIComponent(showcaseText)}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#CBE59E] bg-[#EDF7DC] px-4 py-2 text-xs font-bold text-[#3F6610] hover:bg-[#E2F2C8]"
           >
             <MessageCircle className="h-3.5 w-3.5" />
             <span>مشاركة عبر واتساب</span>
           </a>
-          <Button onClick={() => void copyShowcase()} className="bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5 text-xs">
+          <Button onClick={() => void copyShowcase()} className="gap-1.5 text-xs">
             <Copy className="h-3.5 w-3.5" />
             <span>نسخ النص بالكامل</span>
           </Button>
@@ -445,7 +445,7 @@ export function IngredientsAndCostingDialog({
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Scale className="h-4 w-4 text-emerald-600" />
+            <Scale className="h-4 w-4 text-[#6FA524]" />
             مكتبة المكونات وربط تكلفة المخزن المركزي
           </DialogTitle>
           <DialogDescription>
@@ -454,14 +454,14 @@ export function IngredientsAndCostingDialog({
         </DialogHeader>
 
         {!companyId ? (
-          <p className="py-6 text-center text-xs text-slate-500">
+          <p className="py-6 text-center text-xs text-[#5C635A]">
             احفظ بيانات ملف الشركة أولاً لتفعيل مكتبة المكونات المخصصة لها.
           </p>
         ) : (
           <>
             <div className="space-y-2 max-h-80 overflow-y-auto pr-0.5">
               {ingredients.length === 0 ? (
-                <p className="py-6 text-center text-xs text-slate-400">لا توجد مكونات مسجلة بعد.</p>
+                <p className="py-6 text-center text-xs text-[#8A9287]">لا توجد مكونات مسجلة بعد.</p>
               ) : (
                 ingredients.map((ing) => {
                   const current = drafts[ing.id] ?? {
@@ -472,14 +472,14 @@ export function IngredientsAndCostingDialog({
                   return (
                     <div
                       key={ing.id}
-                      className="grid gap-2 sm:grid-cols-[1fr_130px_160px_auto] items-center rounded-xl border border-slate-200/80 bg-slate-50/50 p-2.5"
+                      className="grid gap-2 sm:grid-cols-[1fr_130px_160px_auto] items-center rounded-xl border border-[#E5E7DF] bg-[#FAFAF7] p-2.5"
                     >
                       <Input
                         value={current.name}
                         onChange={(e) =>
                           setDrafts((d) => ({ ...d, [ing.id]: { ...current, name: e.target.value } }))
                         }
-                        className="h-8 text-xs bg-white"
+                        className="h-9 text-xs bg-white"
                       />
                       <Input
                         type="number"
@@ -490,14 +490,14 @@ export function IngredientsAndCostingDialog({
                         onChange={(e) =>
                           setDrafts((d) => ({ ...d, [ing.id]: { ...current, cost: e.target.value } }))
                         }
-                        className="h-8 text-xs bg-white tabular-nums"
+                        className="h-9 text-xs bg-white tabular-nums"
                       />
                       <select
                         value={current.invId}
                         onChange={(e) =>
                           setDrafts((d) => ({ ...d, [ing.id]: { ...current, invId: e.target.value } }))
                         }
-                        className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-xs"
+                        className="h-9 rounded-xl border border-[#DCE0D5] bg-white px-2.5 text-xs"
                       >
                         <option value="">ربط بالمخزن (اختياري)</option>
                         {inventoryItems.map((inv) => (
@@ -525,8 +525,8 @@ export function IngredientsAndCostingDialog({
                         </Button>
                         <Button
                           size="icon"
-                          variant="ghost"
-                          className="h-8 w-8 text-rose-600 hover:bg-rose-50"
+                          variant="destructive"
+                          className="h-8 w-8 rounded-full"
                           onClick={() => void onDeleteIngredient(ing.id)}
                         >
                           <X className="h-3.5 w-3.5" />
@@ -538,12 +538,12 @@ export function IngredientsAndCostingDialog({
               )}
             </div>
 
-            <div className="border-t border-slate-100 pt-3 grid gap-2 sm:grid-cols-[1fr_130px_160px_auto]">
+            <div className="border-t border-[#EFF1EB] pt-3 grid gap-2 sm:grid-cols-[1fr_130px_160px_auto]">
               <Input
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 placeholder="اسم مكوّن جديد (مثال: صدور دجاج)"
-                className="h-9 text-xs"
+                className="h-10 text-xs"
               />
               <Input
                 type="number"
@@ -552,12 +552,12 @@ export function IngredientsAndCostingDialog({
                 value={newCostPerKg}
                 onChange={(e) => setNewCostPerKg(e.target.value)}
                 placeholder="سعر الكيلو ج.م"
-                className="h-9 text-xs tabular-nums"
+                className="h-10 text-xs tabular-nums"
               />
               <select
                 value={newInvId}
                 onChange={(e) => setNewInvId(e.target.value)}
-                className="h-9 rounded-lg border border-slate-200 bg-white px-2 text-xs"
+                className="h-10 rounded-xl border border-[#DCE0D5] bg-white px-2.5 text-xs"
               >
                 <option value="">ربط بصنف مخزن</option>
                 {inventoryItems.map((inv) => (
@@ -568,7 +568,7 @@ export function IngredientsAndCostingDialog({
               </select>
               <Button
                 onClick={() => void addNew()}
-                className="h-9 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
+                className="h-10 text-xs font-bold"
               >
                 إضافة
               </Button>
@@ -613,7 +613,7 @@ export function CategoriesManagerDialog({
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <FolderKanban className="h-4 w-4 text-emerald-600" />
+            <FolderKanban className="h-4 w-4 text-[#6FA524]" />
             إدارة وترتيب الفئات المخصصة
           </DialogTitle>
           <DialogDescription>
@@ -622,29 +622,29 @@ export function CategoriesManagerDialog({
         </DialogHeader>
 
         {!companyId ? (
-          <p className="py-4 text-xs text-slate-500">احفظ ملف الشركة أولاً لإدارة فئاتها المخصصة.</p>
+          <p className="py-4 text-xs text-[#5C635A]">احفظ ملف الشركة أولاً لإدارة فئاتها المخصصة.</p>
         ) : (
           <>
             <div className="space-y-2 max-h-72 overflow-y-auto">
               {categories.length === 0 ? (
-                <p className="py-4 text-center text-xs text-slate-400">
+                <p className="py-4 text-center text-xs text-[#8A9287]">
                   تُستخدم حالياً الأقسام القياسية الستة (لحوم، دجاج، أسماك، ميكس، سلطات، سناكس). أضف فئة مخصصة إذا رغبت.
                 </p>
               ) : (
                 categories.map((cat, idx) => (
-                  <div key={cat.id} className="flex items-center gap-2 rounded-lg border border-slate-200 p-2">
+                  <div key={cat.id} className="flex items-center gap-2 rounded-xl border border-[#E5E7DF] bg-[#FAFAF7] p-2">
                     <div className="flex flex-col gap-0.5">
                       <button
                         type="button"
                         onClick={() => void move(idx, -1)}
-                        className="text-[10px] text-slate-500 hover:text-slate-900 px-1"
+                        className="text-[10px] text-[#5C635A] hover:text-[#141714] px-1"
                       >
                         ▲
                       </button>
                       <button
                         type="button"
                         onClick={() => void move(idx, 1)}
-                        className="text-[10px] text-slate-500 hover:text-slate-900 px-1"
+                        className="text-[10px] text-[#5C635A] hover:text-[#141714] px-1"
                       >
                         ▼
                       </button>
@@ -652,7 +652,7 @@ export function CategoriesManagerDialog({
                     <Input
                       value={edits[cat.id] ?? cat.name}
                       onChange={(e) => setEdits((prev) => ({ ...prev, [cat.id]: e.target.value }))}
-                      className="h-8 text-xs"
+                      className="h-9 text-xs bg-white"
                     />
                     <Button
                       size="sm"
@@ -670,8 +670,8 @@ export function CategoriesManagerDialog({
                     </Button>
                     <Button
                       size="icon"
-                      variant="ghost"
-                      className="h-8 w-8 text-rose-600 hover:bg-rose-50"
+                      variant="destructive"
+                      className="h-8 w-8 rounded-full"
                       onClick={() => void onDeleteCategory(cat.id)}
                     >
                       <X className="h-3.5 w-3.5" />
@@ -681,12 +681,12 @@ export function CategoriesManagerDialog({
               )}
             </div>
 
-            <div className="flex gap-2 border-t border-slate-100 pt-3">
+            <div className="flex gap-2 border-t border-[#EFF1EB] pt-3">
               <Input
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 placeholder="اسم فئة مخصصة جديدة..."
-                className="h-9 text-xs"
+                className="h-10 text-xs"
               />
               <Button
                 onClick={() =>
@@ -694,7 +694,7 @@ export function CategoriesManagerDialog({
                     if (ok) setNewName('');
                   })
                 }
-                className="h-9 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
+                className="h-10 text-xs font-bold"
               >
                 إضافة
               </Button>

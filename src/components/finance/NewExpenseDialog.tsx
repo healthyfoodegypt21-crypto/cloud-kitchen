@@ -302,16 +302,16 @@ export default function NewExpenseDialog({
                 className="tabular-nums"
               />
             </div>
-            <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/50 px-3.5 py-2 flex flex-col justify-center">
-              <span className="text-[11px] text-emerald-700 font-medium">الإجمالي شامل الضريبة</span>
-              <span className="text-base font-bold text-slate-900 tabular-nums tracking-tight">
+            <div className="rounded-2xl border border-[#4E7D1E] bg-[#1B2E16] px-4 py-2 flex flex-col justify-center text-white">
+              <span className="text-[11px] text-[#A7B0A4] font-medium">الإجمالي شامل الضريبة</span>
+              <span className="text-base font-extrabold text-[#96D43B] tabular-nums tracking-tight">
                 {formatEGPCurrency(totalPreview)}
               </span>
             </div>
           </div>
 
           {/* Category & Subcategory with instant Quick Add */}
-          <div className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-3.5 space-y-3">
+          <div className="rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] p-4 space-y-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="grid gap-1.5">
                 <Label className="text-xs font-semibold">التصنيف الرئيسي *</Label>
@@ -335,7 +335,7 @@ export default function NewExpenseDialog({
                   <button
                     type="button"
                     onClick={() => setQuickSubOpen((v) => !v)}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:text-emerald-800 cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#3F6610] hover:text-[#6FA524] cursor-pointer"
                   >
                     <Plus className="h-3 w-3" />
                     <span>إضافة بند فرعي جديد</span>
@@ -357,23 +357,23 @@ export default function NewExpenseDialog({
             </div>
 
             {selectedCatObj?.expense_type === 'capex' && (
-              <p className="text-[11px] text-amber-800 bg-amber-50/80 border border-amber-200 rounded-lg px-2.5 py-1.5">
+              <p className="text-[11px] text-[#9A5B04] bg-[#FEF7E6] border border-[#F5D08A] rounded-xl px-3 py-2">
                 ملاحظة محاسبية: هذا البند مُصنّف كـ <strong>أصل رأسمالي (CapEx)</strong>؛ يظهر في التدفق النقدي الفعلي ولا يُخصم من صافي الربح التشغيلي الشهري حتى لا يشوّه هامش الربح.
               </p>
             )}
 
             {quickSubOpen && (
-              <div className="grid gap-2 sm:grid-cols-[1fr_140px_auto] items-center pt-2 border-t border-slate-200/70">
+              <div className="grid gap-2 sm:grid-cols-[1fr_140px_auto] items-center pt-2.5 border-t border-[#E5E7DF]">
                 <Input
                   value={quickSubName}
                   onChange={(e) => setQuickSubName(e.target.value)}
                   placeholder="اسم البند الفرعي الجديد..."
-                  className="h-8 text-xs bg-white"
+                  className="h-9 text-xs bg-white"
                 />
                 <select
                   value={quickSubType}
                   onChange={(e) => setQuickSubType(e.target.value as ExpenseType)}
-                  className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-xs"
+                  className="h-9 rounded-xl border border-[#DCE0D5] bg-white px-2.5 text-xs"
                 >
                   <option value="opex">تشغيلي (OpEx)</option>
                   <option value="capex">أصل رأسمالي (CapEx)</option>
@@ -382,7 +382,7 @@ export default function NewExpenseDialog({
                   type="button"
                   size="sm"
                   onClick={() => void handleQuickCreateSubcategory()}
-                  className="h-8 bg-emerald-600 hover:bg-emerald-700 text-white text-xs"
+                  className="h-9 text-xs"
                 >
                   حفظ البند
                 </Button>
@@ -436,7 +436,7 @@ export default function NewExpenseDialog({
           </div>
 
           {/* Multi-Brand Cost Allocation Routing */}
-          <div className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-3.5 space-y-3">
+          <div className="rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] p-4 space-y-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="grid gap-1.5">
                 <Label className="text-xs font-semibold">توجيه وتوزيع التكلفة على الشركات *</Label>
@@ -481,8 +481,8 @@ export default function NewExpenseDialog({
             {allocationType === 'fixed_percent' && brands.length > 0 && (
               <div className="grid gap-2 sm:grid-cols-3 pt-1">
                 {brands.map((brand) => (
-                  <div key={brand.id} className="rounded-lg border border-slate-200 bg-white p-2 space-y-1">
-                    <span className="text-[11px] font-semibold text-slate-700 block truncate">
+                  <div key={brand.id} className="rounded-xl border border-[#E5E7DF] bg-white p-2.5 space-y-1">
+                    <span className="text-[11px] font-semibold text-[#141714] block truncate">
                       {brand.name} (%)
                     </span>
                     <Input
@@ -494,7 +494,7 @@ export default function NewExpenseDialog({
                       onChange={(e) =>
                         setFixedPctMap((prev) => ({ ...prev, [brand.id]: e.target.value }))
                       }
-                      className="h-8 text-xs tabular-nums"
+                      className="h-9 text-xs tabular-nums"
                     />
                   </div>
                 ))}
@@ -506,7 +506,7 @@ export default function NewExpenseDialog({
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="grid gap-1.5">
               <Label className="text-xs font-semibold flex items-center gap-1.5">
-                <Upload className="h-3.5 w-3.5 text-slate-500" />
+                <Upload className="h-3.5 w-3.5 text-[#5C635A]" />
                 إرفاق صورة الفاتورة / الإيصال (اختياري)
               </Label>
               <Input
@@ -523,7 +523,7 @@ export default function NewExpenseDialog({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="رقم مرجعي، اسم مستلم، أو تفاصيل..."
-                className="text-xs min-h-10"
+                className="text-xs min-h-11"
               />
             </div>
           </div>
@@ -535,7 +535,7 @@ export default function NewExpenseDialog({
             <Button
               type="submit"
               disabled={saving}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5"
+              className="gap-1.5"
             >
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
               <span>{editingExpense ? 'حفظ التعديلات' : 'ترحيل المصروف للدفتر'}</span>

@@ -61,12 +61,12 @@ export const STATUS_LABELS: Record<OrderStatus, string> = {
 };
 
 export const STATUS_COLORS: Record<OrderStatus, string> = {
-  new: 'bg-sky-50 text-sky-700 border border-sky-200/80 hover:bg-sky-100/70',
-  confirmed: 'bg-indigo-50 text-indigo-700 border border-indigo-200/80 hover:bg-indigo-100/70',
-  in_preparation: 'bg-amber-50 text-amber-700 border border-amber-200/80 hover:bg-amber-100/70',
-  out_for_delivery: 'bg-violet-50 text-violet-700 border border-violet-200/80 hover:bg-violet-100/70',
-  delivered: 'bg-emerald-50 text-emerald-700 border border-emerald-200/80 hover:bg-emerald-100/70',
-  cancelled: 'bg-rose-50 text-rose-700 border border-rose-200/80 hover:bg-rose-100/70',
+  new: 'bg-[#EEF4FF] text-[#1D4ED8] border border-[#C7DBFE] hover:bg-[#E1ECFE]',
+  confirmed: 'bg-[#EDF7DC] text-[#3F6610] border border-[#CBE59E] hover:bg-[#E2F2C8]',
+  in_preparation: 'bg-[#FEF7E6] text-[#9A5B04] border border-[#F5D08A] hover:bg-[#FDEFD0]',
+  out_for_delivery: 'bg-[#EEF4FF] text-[#1D4ED8] border border-[#C7DBFE] hover:bg-[#E1ECFE]',
+  delivered: 'bg-[#EDF7DC] text-[#3B630E] border border-[#CBE59E] hover:bg-[#E2F2C8]',
+  cancelled: 'bg-[#FDF0EF] text-[#B42318] border border-[#F5C2BE] hover:bg-[#FBE2E0]',
 };
 
 export const SOURCE_LABELS: Record<OrderSource, string> = {

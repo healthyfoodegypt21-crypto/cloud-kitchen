@@ -74,21 +74,21 @@ export default function AiVisionStatusControl({ compact = true }: Props) {
         type="button"
         onClick={openModal}
         className={cn(
-          'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer',
+          'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold transition-colors cursor-pointer',
           isActive
-            ? 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100/80'
-            : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100',
-          !compact && 'px-3 py-1.5 text-xs',
+            ? 'border-[#CBE59E] bg-[#EDF7DC] text-[#3F6610] hover:bg-[#E2F2C8]'
+            : 'border-[#DCE0D5] bg-[#FAFAF7] text-[#5C635A] hover:bg-[#F5F6F1] hover:border-[#82BD2F]',
+          !compact && 'px-3.5 py-2 text-xs',
         )}
       >
         {isActive ? (
           <>
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+            <CheckCircle2 className="h-3.5 w-3.5 text-[#6FA524]" />
             <span>قارئ خط اليد الذكي (AI Vision) مفعّل</span>
           </>
         ) : (
           <>
-            <Sparkles className="h-3.5 w-3.5 text-amber-600" />
+            <Sparkles className="h-3.5 w-3.5 text-[#D97706]" />
             <span>OCR محسّن + تفعيل قارئ خط اليد الذكي</span>
           </>
         )}
@@ -99,7 +99,7 @@ export default function AiVisionStatusControl({ compact = true }: Props) {
         <DialogContent className="sm:max-w-lg" dir="rtl">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-emerald-600" />
+              <Sparkles className="h-4 w-4 text-[#6FA524]" />
               إعداد محرك الذكاء الاصطناعي لقراءة الصور وخط اليد (AI Vision)
             </DialogTitle>
             <DialogDescription className="text-xs leading-relaxed">
@@ -108,10 +108,10 @@ export default function AiVisionStatusControl({ compact = true }: Props) {
           </DialogHeader>
 
           <div className="space-y-4 py-1">
-            <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/60 p-3">
+            <div className="flex items-center justify-between rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] p-3.5">
               <div>
-                <p className="text-xs font-bold text-slate-900">تفعيل القراءة بالذكاء الاصطناعي (AI Vision)</p>
-                <p className="text-[11px] text-slate-500">في حال التعطيل أو انقطاع الإنترنت يعمل المحرك الضوئي المحسّن تلقائياً.</p>
+                <p className="text-xs font-bold text-[#141714]">تفعيل القراءة بالذكاء الاصطناعي (AI Vision)</p>
+                <p className="text-[11px] text-[#5C635A]">في حال التعطيل أو انقطاع الإنترنت يعمل المحرك الضوئي المحسّن تلقائياً.</p>
               </div>
               <Switch
                 checked={draft.enabled}
@@ -122,7 +122,7 @@ export default function AiVisionStatusControl({ compact = true }: Props) {
             <div className="grid gap-1.5">
               <Label className="text-xs font-semibold">مزود الذكاء الاصطناعي</Label>
               <select
-                className="h-9 w-full rounded-md border bg-background px-3 text-xs font-medium"
+                className="h-11 w-full rounded-xl border border-[#DCE0D5] bg-white px-3.5 text-xs font-medium text-[#141714]"
                 value={draft.provider}
                 onChange={(e) =>
                   setDraft((prev) => ({
@@ -151,7 +151,7 @@ export default function AiVisionStatusControl({ compact = true }: Props) {
                 <button
                   type="button"
                   onClick={() => setShowKey((v) => !v)}
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-[#8A9287] hover:text-[#141714]"
                   aria-label="إظهار أو إخفاء المفتاح"
                 >
                   {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -164,11 +164,11 @@ export default function AiVisionStatusControl({ compact = true }: Props) {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-8 gap-1.5 text-xs"
+                className="h-9 gap-1.5 text-xs"
                 disabled={testing || !draft.apiKey.trim()}
                 onClick={() => void handleTest()}
               >
-                {testing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />}
+                {testing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CheckCircle2 className="h-3.5 w-3.5 text-[#6FA524]" />}
                 <span>اختبار الاتصال الآن</span>
               </Button>
             </div>
@@ -181,7 +181,6 @@ export default function AiVisionStatusControl({ compact = true }: Props) {
             <Button
               type="button"
               size="sm"
-              className="bg-emerald-600 hover:bg-emerald-700 text-white"
               onClick={handleSave}
             >
               حفظ الإعدادات

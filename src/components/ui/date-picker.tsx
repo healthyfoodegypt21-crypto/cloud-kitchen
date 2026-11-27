@@ -90,9 +90,9 @@ export function DatePicker({ value, onChange, placeholder = 'اختر التار
           type="button"
           variant="outline"
           disabled={disabled}
-          className={cn('h-10 w-full justify-start gap-2 rounded-md px-3 text-right font-normal', !displayValue && 'text-muted-foreground', className)}
+          className={cn('h-11 w-full justify-start gap-2 rounded-xl px-3.5 text-right font-normal bg-white border-[#DCE0D5] hover:bg-white hover:border-[#82BD2F]', !displayValue && 'text-[#8A9287]', className)}
         >
-          <CalendarDays className="h-4 w-4 shrink-0" />
+          <CalendarDays className="h-4 w-4 shrink-0 text-[#6FA524]" />
           <span className="truncate">{displayValue || placeholder}</span>
         </Button>
       </PopoverTrigger>

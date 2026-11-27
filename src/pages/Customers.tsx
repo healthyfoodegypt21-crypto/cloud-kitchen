@@ -322,7 +322,7 @@ export default function Customers({
 
     return (
       <div
-        className="inline-flex items-center rounded-lg border border-emerald-200/90 bg-emerald-50/70 overflow-hidden"
+        className="inline-flex items-center rounded-full border border-[#CBE59E] bg-[#EDF7DC] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <a
@@ -330,7 +330,7 @@ export default function Customers({
           target="_blank"
           rel="noreferrer"
           title={`إرسال واتساب (${recOption?.shortLabel ?? 'تلقائي'})`}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100/80 transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#3F6610] hover:bg-[#E2F2C8] transition-colors"
         >
           <MessageCircle className="h-3.5 w-3.5" />
           <span>واتساب</span>
@@ -340,13 +340,13 @@ export default function Customers({
             <button
               type="button"
               aria-label={`قوالب واتساب لـ ${customer.name}`}
-              className="px-1.5 py-1.5 border-r border-emerald-200/80 text-emerald-700 hover:bg-emerald-100/80 transition-colors cursor-pointer"
+              className="px-2 py-1.5 border-r border-[#CBE59E] text-[#3F6610] hover:bg-[#E2F2C8] transition-colors cursor-pointer"
             >
               <ChevronDown className="h-3.5 w-3.5" />
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-60" dir="rtl">
-            <DropdownMenuLabel className="text-xs text-slate-500">
+            <DropdownMenuLabel className="text-xs text-[#5C635A]">
               قوالب واتساب الذكية
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
@@ -358,7 +358,7 @@ export default function Customers({
                   <a href={tplHref} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-2 w-full">
                     <span>{tpl.label}</span>
                     {isRecommended && (
-                      <span className="rounded-full bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 text-[10px] font-semibold text-emerald-700 shrink-0">
+                      <span className="rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-2 py-0.2 text-[10px] font-bold text-[#3F6610] shrink-0">
                         مقترح
                       </span>
                     )}
@@ -376,16 +376,17 @@ export default function Customers({
     <div className="space-y-5">
       <AppLayoutHeaderPortal>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="hidden sm:inline-flex items-center rounded-full bg-slate-100 border border-slate-200/80 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
+          <span className="hidden sm:inline-flex items-center rounded-full bg-[#FAFAF7] border border-[#E5E7DF] px-3 py-1 text-[11px] font-semibold text-[#5C635A]">
             {storageMode === 'customers' ? 'الحفظ المباشر مفعل' : 'عرض مشتق من الطلبات الحالية'}
           </span>
           <Button
             size="sm"
+            variant="dark"
             onClick={exportToExcel}
-            className="h-9 gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
+            className="gap-1.5 text-xs font-semibold"
             disabled={filteredCustomers.length === 0}
           >
-            <Download className="h-3.5 w-3.5" />
+            <Download className="h-3.5 w-3.5 text-[#96D43B]" />
             <span>تصدير إلى Excel</span>
           </Button>
         </div>
@@ -393,38 +394,38 @@ export default function Customers({
 
       {/* Top KPI Row */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 items-stretch">
-        <Card className="p-5 flex flex-col justify-between">
+        <Card className="p-5 sm:p-6 flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-medium text-slate-500">إجمالي العملاء</p>
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-50 text-slate-600 border border-slate-200/60">
-              <Users className="w-4 h-4" />
+            <p className="text-[13px] font-semibold text-[#5C635A]">إجمالي العملاء</p>
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#F3F5EE] text-[#141714]">
+              <Users className="w-5 h-5" />
             </div>
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums tracking-tight">
+          <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">
             {summary.totalCustomers.toLocaleString('en-US')}
           </p>
         </Card>
 
-        <Card className="p-5 flex flex-col justify-between">
+        <Card className="p-5 sm:p-6 flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-medium text-slate-500">إجمالي الطلبات</p>
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-50 text-slate-600 border border-slate-200/60">
-              <TrendingUp className="w-4 h-4" />
+            <p className="text-[13px] font-semibold text-[#5C635A]">إجمالي الطلبات</p>
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#F3F5EE] text-[#6FA524]">
+              <TrendingUp className="w-5 h-5" />
             </div>
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums tracking-tight">
+          <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">
             {summary.totalOrders.toLocaleString('en-US')}
           </p>
         </Card>
 
-        <Card className="p-5 flex flex-col justify-between">
+        <Card className="p-5 sm:p-6 flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">آخر أوردر</span>
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-50 text-slate-600 border border-slate-200/60">
-              <TrendingUp className="w-4 h-4" />
+            <span className="text-[13px] font-semibold text-[#5C635A]">آخر أوردر</span>
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#F3F5EE] text-[#141714]">
+              <TrendingUp className="w-5 h-5" />
             </div>
           </div>
-          <p className="mt-2 text-base font-bold text-slate-900 tabular-nums tracking-tight">
+          <p className="mt-3 text-base font-extrabold text-[#141714] tabular-nums tracking-tight">
             {formatOrderDate(summary.latestOrderDate)}
           </p>
         </Card>
@@ -432,20 +433,20 @@ export default function Customers({
         <Card
           onClick={() => summary.vipCustomer && setSelectedCustomerId(summary.vipCustomer.id)}
           className={cn(
-            'p-5 flex flex-col justify-between border-t-2 border-t-amber-400',
-            summary.vipCustomer && 'cursor-pointer hover:border-slate-300 transition-colors',
+            'p-5 sm:p-6 flex flex-col justify-between bg-[#141714] border-[#303730] text-white',
+            summary.vipCustomer && 'cursor-pointer hover:-translate-y-0.5 transition-all duration-200',
           )}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">أفضل عميل</span>
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-amber-50 text-amber-700 border border-amber-200/80">
-              <Star className="w-4 h-4" />
+            <span className="text-[13px] font-semibold text-[#A7B0A4]">أفضل عميل</span>
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#1F241F] text-[#96D43B] border border-[#303730]">
+              <Star className="w-5 h-5" />
             </div>
           </div>
-          <p className="mt-2 text-base font-bold text-slate-900 truncate">
+          <p className="mt-3 text-base font-extrabold text-white truncate">
             {summary.vipCustomer?.name ?? 'لا يوجد'}
           </p>
-          <p className="text-xs text-slate-500 tabular-nums mt-0.5">
+          <p className="text-xs text-[#96D43B] font-bold tabular-nums mt-0.5">
             {summary.vipCustomer
               ? `${summary.vipCustomer.order_count.toLocaleString('en-US')} طلب`
               : 'لا توجد بيانات كافية'}
@@ -458,44 +459,44 @@ export default function Customers({
         <Card className="xl:col-span-7 p-5 grid gap-4 sm:grid-cols-3 items-center">
           <div
             onClick={() => setSegmentFilter('at_risk')}
-            className="rounded-xl bg-slate-50/70 border border-slate-200/60 hover:border-amber-300 p-3.5 h-full flex flex-col justify-between cursor-pointer transition-colors"
+            className="rounded-2xl bg-[#FEF7E6] border border-[#F5D08A] border-r-[3px] border-r-[#D97706] p-4 h-full flex flex-col justify-between cursor-pointer transition-all hover:-translate-y-0.5"
           >
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-700">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#9A5B04]">
               <Repeat className="h-3.5 w-3.5" />
               فرصة استرجاع
             </div>
-            <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums tracking-tight">
+            <p className="mt-2 text-2xl font-extrabold text-[#9A5B04] tabular-nums tracking-tight">
               {summary.atRiskCustomers.toLocaleString('en-US')}
             </p>
-            <p className="text-[11px] text-slate-500 mt-1">لم يطلبوا منذ 14 إلى 30 يومًا</p>
+            <p className="text-[11px] text-[#9A5B04]/85 mt-1">لم يطلبوا منذ 14 إلى 30 يومًا</p>
           </div>
 
-          <div className="rounded-xl bg-emerald-50/50 border border-emerald-200/60 p-3.5 h-full flex flex-col justify-between">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
-              <Wallet className="h-3.5 w-3.5" />
+          <div className="rounded-2xl bg-[#1B2E16] border border-[#4E7D1E] p-4 h-full flex flex-col justify-between text-white">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#A7B0A4]">
+              <Wallet className="h-3.5 w-3.5 text-[#96D43B]" />
               إيراد قابل للاسترجاع
             </div>
-            <p className="mt-2 text-xl font-bold text-slate-900 tabular-nums tracking-tight">
+            <p className="mt-2 text-xl font-extrabold text-[#96D43B] tabular-nums tracking-tight">
               {formatEGPCurrency(summary.estimatedRecoverableRevenue)}
             </p>
-            <p className="text-[11px] text-slate-500 mt-1">تقريبي من قيمة طلباتهم السابقة</p>
+            <p className="text-[11px] text-[#A7B0A4] mt-1">تقريبي من قيمة طلباتهم السابقة</p>
           </div>
 
           <div
             onClick={() => summary.topRevenueCustomer && setSelectedCustomerId(summary.topRevenueCustomer.id)}
             className={cn(
-              'rounded-xl bg-slate-50/70 border border-slate-200/60 p-3.5 h-full flex flex-col justify-between',
-              summary.topRevenueCustomer && 'cursor-pointer hover:border-sky-300 transition-colors',
+              'rounded-2xl bg-[#EEF4FF] border border-[#C7DBFE] p-4 h-full flex flex-col justify-between',
+              summary.topRevenueCustomer && 'cursor-pointer hover:-translate-y-0.5 transition-all',
             )}
           >
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-sky-700">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#1D4ED8]">
               <Sparkles className="h-3.5 w-3.5" />
               أعلى عميل قيمة
             </div>
-            <p className="mt-2 text-sm font-bold text-slate-900 truncate">
+            <p className="mt-2 text-sm font-extrabold text-[#141714] truncate">
               {summary.topRevenueCustomer?.name ?? 'لا يوجد'}
             </p>
-            <p className="text-xs font-semibold text-slate-700 tabular-nums mt-1">
+            <p className="text-xs font-bold text-[#1D4ED8] tabular-nums mt-1">
               {summary.topRevenueCustomer
                 ? formatEGPCurrency(getCustomerRevenue(summary.topRevenueCustomer))
                 : 'لا توجد بيانات كافية'}
@@ -505,15 +506,15 @@ export default function Customers({
 
         <Card className="xl:col-span-5 p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
-              <Flame className="h-4 w-4 text-orange-500" />
+            <div className="flex items-center gap-2 text-xs font-bold text-[#141714]">
+              <Flame className="h-4 w-4 text-[#D97706]" />
               <span>أسرع قائمة متابعة واسترجاع</span>
             </div>
-            <span className="text-[11px] text-slate-400">واتساب بنقرة واحدة</span>
+            <span className="text-[11px] text-[#8A9287]">واتساب بنقرة واحدة</span>
           </div>
           <div className="mt-3 space-y-2 flex-1 flex flex-col justify-center">
             {recoveryCandidates.length === 0 ? (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5C635A]">
                 لا توجد قائمة استرجاع ساخنة الآن. استمر في رفع العملاء العائدين.
               </p>
             ) : (
@@ -523,14 +524,14 @@ export default function Customers({
                   <div
                     key={customer.id}
                     onClick={() => setSelectedCustomerId(customer.id)}
-                    className="rounded-lg border border-slate-200/80 bg-slate-50/60 hover:border-slate-300 px-3 py-2 cursor-pointer transition-colors"
+                    className="rounded-xl border border-[#E5E7DF] bg-[#FAFAF7] hover:border-[#CBE59E] px-3.5 py-2.5 cursor-pointer transition-colors"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-slate-900 truncate">{customer.name}</p>
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-xs font-bold text-[#141714] truncate">{customer.name}</p>
+                        <p className="text-[11px] text-[#5C635A]">
                           آخر طلب: {formatOrderDate(customer.last_order_at)} ·{' '}
-                          <span className="font-semibold text-emerald-700 tabular-nums">
+                          <span className="font-bold text-[#3F6610] tabular-nums">
                             {formatEGPCurrency(getCustomerRevenue(customer))}
                           </span>
                         </p>
@@ -541,7 +542,7 @@ export default function Customers({
                           target="_blank"
                           rel="noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 px-2.5 py-1.5 text-[11px] font-semibold text-white shrink-0 transition-colors"
+                          className="inline-flex items-center gap-1 rounded-full bg-[#82BD2F] hover:bg-[#6FA524] px-3 py-1.5 text-[11px] font-bold text-white shrink-0 transition-colors shadow-[0_6px_18px_rgba(130,189,47,0.22)]"
                         >
                           <MessageCircle className="h-3 w-3" />
                           <span>استرجاع</span>
@@ -557,7 +558,7 @@ export default function Customers({
       </div>
 
       {/* Filters & View Switcher */}
-      <Card className="p-4 space-y-3">
+      <Card className="p-5 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             {(
@@ -576,17 +577,17 @@ export default function Customers({
                   type="button"
                   onClick={() => setSegmentFilter(seg.id)}
                   className={cn(
-                    'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer tabular-nums',
+                    'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer tabular-nums',
                     active
-                      ? 'bg-emerald-600 text-white shadow-xs'
-                      : 'bg-slate-50 text-slate-600 border border-slate-200/80 hover:bg-slate-100 hover:text-slate-900',
+                      ? 'bg-[#82BD2F] text-white shadow-xs'
+                      : 'bg-[#FAFAF7] text-[#5C635A] border border-[#DCE0D5] hover:bg-[#F5F6F1] hover:border-[#82BD2F] hover:text-[#141714]',
                   )}
                 >
                   <span>{seg.label}</span>
                   <span
                     className={cn(
-                      'rounded-full px-1.5 text-[10px]',
-                      active ? 'bg-white/20 text-white' : 'bg-slate-200/70 text-slate-700',
+                      'rounded-full px-1.5 text-[10px] font-bold',
+                      active ? 'bg-white/25 text-white' : 'bg-[#EAECE4] text-[#141714]',
                     )}
                   >
                     {segmentCounts[seg.id].toLocaleString('en-US')}
@@ -596,13 +597,13 @@ export default function Customers({
             })}
           </div>
 
-          <div className="inline-flex items-center rounded-lg border border-slate-200/80 bg-slate-50 p-0.5">
+          <div className="inline-flex items-center rounded-xl bg-[#EAECE4] p-1 gap-1">
             <button
               type="button"
               onClick={() => setViewMode('cards')}
               className={cn(
-                'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer',
-                viewMode === 'cards' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800',
+                'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer',
+                viewMode === 'cards' ? 'bg-[#141714] text-white shadow-xs' : 'text-[#5C635A] hover:text-[#141714]',
               )}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
@@ -612,8 +613,8 @@ export default function Customers({
               type="button"
               onClick={() => setViewMode('table')}
               className={cn(
-                'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer',
-                viewMode === 'table' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800',
+                'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer',
+                viewMode === 'table' ? 'bg-[#141714] text-white shadow-xs' : 'text-[#5C635A] hover:text-[#141714]',
               )}
             >
               <Table2 className="h-3.5 w-3.5" />
@@ -627,10 +628,10 @@ export default function Customers({
             type="button"
             onClick={() => setBrandFilter('all')}
             className={cn(
-              'px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer',
+              'px-3 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer',
               brandFilter === 'all'
-                ? 'bg-slate-900 text-white'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
+                ? 'bg-[#141714] text-white'
+                : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F5F6F1] hover:border-[#82BD2F]',
             )}
           >
             كل العلامات
@@ -641,10 +642,10 @@ export default function Customers({
               type="button"
               onClick={() => setBrandFilter(brand.id)}
               className={cn(
-                'px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer',
+                'px-3 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer',
                 brandFilter === brand.id
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
+                  ? 'bg-[#141714] text-white'
+                  : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F5F6F1] hover:border-[#82BD2F]',
               )}
             >
               {brand.name}
@@ -654,16 +655,16 @@ export default function Customers({
 
         <div className="grid gap-3 lg:grid-cols-[1fr_200px_220px]">
           <div className="relative">
-            <Search className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9287]" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="ابحث بالاسم أو رقم التليفون أو العنوان..."
-              className="pr-9 h-9 text-xs"
+              className="pr-10 h-11 text-xs"
             />
           </div>
           <Select value={brandFilter} onValueChange={setBrandFilter}>
-            <SelectTrigger className="h-9 text-xs">
+            <SelectTrigger className="h-11 text-xs">
               <SelectValue placeholder="كل العلامات" />
             </SelectTrigger>
             <SelectContent>
@@ -676,7 +677,7 @@ export default function Customers({
             </SelectContent>
           </Select>
           <Select value={sortBy} onValueChange={(value) => setSortBy(value as SortOption)}>
-            <SelectTrigger className="h-9 text-xs">
+            <SelectTrigger className="h-11 text-xs">
               <SelectValue placeholder="ترتيب العملاء" />
             </SelectTrigger>
             <SelectContent>
@@ -692,11 +693,11 @@ export default function Customers({
       {loading ? (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <Skeleton key={i} className="h-48 w-full rounded-xl" />
+            <Skeleton key={i} className="h-48 w-full rounded-[20px]" />
           ))}
         </div>
       ) : filteredCustomers.length === 0 ? (
-        <Card className="border-dashed px-4 py-12 text-center text-sm text-slate-500">
+        <Card className="border-dashed px-4 py-12 text-center text-sm text-[#5C635A]">
           لا توجد بيانات عملاء مطابقة للبحث الحالي.
         </Card>
       ) : viewMode === 'table' ? (
@@ -704,14 +705,14 @@ export default function Customers({
           <div className="overflow-x-auto">
             <table className="w-full min-w-[820px] text-right text-xs">
               <thead>
-                <tr className="border-b border-slate-100 bg-slate-50/80 text-slate-500 font-semibold">
-                  <th className="px-4 py-3">العميل</th>
-                  <th className="px-4 py-3">الشريحة</th>
-                  <th className="px-4 py-3">البراند</th>
-                  <th className="px-4 py-3">عدد الطلبات</th>
-                  <th className="px-4 py-3">القيمة الدائمة (LTV)</th>
-                  <th className="px-4 py-3">آخر طلب</th>
-                  <th className="px-4 py-3 text-left">تواصل وملف 360</th>
+                <tr className="border-b border-[#E5E7DF] bg-[#F7F8F4] text-[#5C635A] text-[12px] font-bold">
+                  <th className="px-4 py-3.5">العميل</th>
+                  <th className="px-4 py-3.5">الشريحة</th>
+                  <th className="px-4 py-3.5">البراند</th>
+                  <th className="px-4 py-3.5">عدد الطلبات</th>
+                  <th className="px-4 py-3.5">القيمة الدائمة (LTV)</th>
+                  <th className="px-4 py-3.5">آخر طلب</th>
+                  <th className="px-4 py-3.5 text-left">تواصل وملف 360</th>
                 </tr>
               </thead>
               <tbody>
@@ -734,36 +735,36 @@ export default function Customers({
                     <tr
                       key={customer.id}
                       onClick={() => setSelectedCustomerId(customer.id)}
-                      className="border-b border-slate-100 last:border-0 hover:bg-slate-50/70 transition-colors cursor-pointer"
+                      className="border-b border-[#EFF1EB] last:border-0 hover:bg-[#F7FBF0] transition-colors cursor-pointer"
                     >
-                      <td className="px-4 py-3">
-                        <p className="font-bold text-slate-900">{customer.name}</p>
-                        <p className="text-[11px] text-slate-500 tabular-nums">{customer.phone}</p>
+                      <td className="px-4 py-3.5">
+                        <p className="font-bold text-[#141714]">{customer.name}</p>
+                        <p className="text-[11px] text-[#5C635A] tabular-nums">{customer.phone}</p>
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3.5">
                         <span
                           className={cn(
-                            'px-2 py-0.5 rounded-full text-[11px] font-semibold border',
-                            segment === 'vip' && 'bg-amber-50 text-amber-700 border-amber-200/80',
-                            segment === 'at_risk' && 'bg-rose-50 text-rose-600 border-rose-200/60',
-                            segment === 'new' && 'bg-sky-50 text-sky-700 border-sky-200/80',
-                            segment === 'repeat' && 'bg-slate-100 text-slate-700 border-slate-200/80',
+                            'px-2.5 py-0.5 rounded-full text-[11px] font-semibold border',
+                            segment === 'vip' && 'bg-[#FEF7E6] text-[#9A5B04] border-[#F5D08A]',
+                            segment === 'at_risk' && 'bg-[#FDF0EF] text-[#B42318] border-[#F5C2BE]',
+                            segment === 'new' && 'bg-[#EEF4FF] text-[#1D4ED8] border-[#C7DBFE]',
+                            segment === 'repeat' && 'bg-[#EDF7DC] text-[#3B630E] border-[#CBE59E]',
                           )}
                         >
                           {segmentLabel}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-slate-600">{brandName}</td>
-                      <td className="px-4 py-3 font-semibold text-slate-800 tabular-nums">
+                      <td className="px-4 py-3.5 text-[#5C635A]">{brandName}</td>
+                      <td className="px-4 py-3.5 font-semibold text-[#141714] tabular-nums">
                         {customer.order_count.toLocaleString('en-US')} طلب
                       </td>
-                      <td className="px-4 py-3 font-bold text-emerald-700 tabular-nums tracking-tight">
+                      <td className="px-4 py-3.5 font-extrabold text-[#3F6610] tabular-nums tracking-tight">
                         {formatEGPCurrency(totalRevenue)}
                       </td>
-                      <td className="px-4 py-3 text-slate-500 tabular-nums">
+                      <td className="px-4 py-3.5 text-[#5C635A] tabular-nums">
                         {formatOrderDate(customer.last_order_at)}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3.5">
                         <div className="flex items-center justify-end gap-1.5">
                           {renderWhatsAppQuickActions(customer)}
                           <Button
@@ -810,20 +811,20 @@ export default function Customers({
               <Card
                 key={customer.id}
                 onClick={() => setSelectedCustomerId(customer.id)}
-                className="p-5 flex flex-col justify-between hover:border-slate-300 hover:shadow-xs transition-all duration-150 cursor-pointer group"
+                className="p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:border-[#CBE59E] hover:shadow-[0_8px_24px_rgba(20,23,20,0.06)] transition-all duration-200 cursor-pointer group"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-slate-900 truncate group-hover:text-emerald-700 transition-colors">
+                      <p className="text-sm font-bold text-[#141714] truncate group-hover:text-[#6FA524] transition-colors">
                         {customer.name}
                       </p>
                       <a
                         href={`tel:${customer.phone}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-800 tabular-nums mt-0.5"
+                        className="inline-flex items-center gap-1 text-xs text-[#5C635A] hover:text-[#141714] tabular-nums mt-0.5"
                       >
-                        <Phone className="h-3 w-3 text-slate-400" />
+                        <Phone className="h-3 w-3 text-[#8A9287]" />
                         <span>{customer.phone}</span>
                       </a>
                     </div>
@@ -835,7 +836,7 @@ export default function Customers({
                         e.stopPropagation();
                         setSelectedCustomerId(customer.id);
                       }}
-                      className="h-8 px-2.5 gap-1 text-xs font-semibold text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 shrink-0"
+                      className="h-8 px-2.5 gap-1 text-xs font-semibold shrink-0"
                     >
                       <Eye className="h-3.5 w-3.5" />
                       <span>ملف 360</span>
@@ -850,18 +851,18 @@ export default function Customers({
                       {customer.order_count.toLocaleString('en-US')} طلب
                     </Badge>
                     {isVip && (
-                      <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/80">
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FEF7E6] text-[#9A5B04] border border-[#F5D08A]">
                         VIP
                       </span>
                     )}
                     <span
                       className={cn(
-                        'px-2 py-0.5 rounded-full text-[11px] font-semibold border',
+                        'px-2.5 py-0.5 rounded-full text-[11px] font-semibold border',
                         segment === 'at_risk'
-                          ? 'bg-rose-50 text-rose-600 border-rose-200/60'
+                          ? 'bg-[#FDF0EF] text-[#B42318] border-[#F5C2BE]'
                           : segment === 'new'
-                            ? 'bg-sky-50 text-sky-700 border-sky-200/80'
-                            : 'bg-slate-100 text-slate-700 border-slate-200/80',
+                            ? 'bg-[#EEF4FF] text-[#1D4ED8] border-[#C7DBFE]'
+                            : 'bg-[#EDF7DC] text-[#3B630E] border-[#CBE59E]',
                       )}
                     >
                       {segmentLabel}
@@ -869,22 +870,22 @@ export default function Customers({
                   </div>
 
                   {customer.notes && (
-                    <p className="text-[11px] text-amber-800 bg-amber-50/60 border border-amber-200/60 rounded-lg px-2.5 py-1 line-clamp-1">
+                    <p className="text-[11px] text-[#9A5B04] bg-[#FEF7E6] border border-[#F5D08A] rounded-xl px-3 py-1.5 line-clamp-1">
                       {customer.notes}
                     </p>
                   )}
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-100 space-y-2.5 text-xs text-slate-500">
+                <div className="mt-4 pt-3 border-t border-[#EFF1EB] space-y-2.5 text-xs text-[#5C635A]">
                   <p className="truncate">
-                    العنوان: <span className="text-slate-700">{customer.address || 'غير متوفر'}</span>
+                    العنوان: <span className="text-[#141714]">{customer.address || 'غير متوفر'}</span>
                   </p>
                   <div className="flex items-center justify-between gap-2 pt-0.5">
                     <div>
-                      <span className="block text-[11px] text-slate-400">
+                      <span className="block text-[11px] text-[#8A9287]">
                         آخر طلب: {formatOrderDate(customer.last_order_at)}
                       </span>
-                      <span className="font-bold text-sm text-emerald-700 tabular-nums tracking-tight">
+                      <span className="font-extrabold text-sm text-[#3F6610] tabular-nums tracking-tight">
                         {formatEGPCurrency(totalRevenue)}
                       </span>
                     </div>

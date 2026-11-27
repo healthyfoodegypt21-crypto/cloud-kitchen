@@ -801,7 +801,7 @@ export default function NewOrderDialog({ onCreated, addOrder, editOrder, updateO
   const triggerButton = isEditMode ? null : (
     <button
       type="button"
-      className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-xs transition-all cursor-pointer"
+      className="inline-flex items-center justify-center gap-2 bg-[#82BD2F] hover:bg-[#6FA524] active:bg-[#5E8E1D] active:scale-[0.98] text-white text-[14px] font-bold h-[42px] px-[22px] rounded-full shadow-[0_6px_18px_rgba(130,189,47,0.28)] transition-all duration-200 ease-out cursor-pointer"
     >
       <Plus className="w-4 h-4 shrink-0" />
       <span>إضافة أوردر جديد</span>
@@ -810,28 +810,28 @@ export default function NewOrderDialog({ onCreated, addOrder, editOrder, updateO
 
   const surfaceContent = (
     <div className={cn(
-      'flex h-full min-h-0 flex-col overflow-hidden bg-slate-50/90 text-slate-900',
+      'flex h-full min-h-0 flex-col overflow-hidden bg-[#F5F6F1] text-[#141714]',
       isMobile
-        ? 'rounded-t-2xl'
-        : 'rounded-2xl border border-slate-200/90 shadow-2xl',
+        ? 'rounded-t-3xl'
+        : 'rounded-3xl border border-[#E5E7DF] shadow-2xl',
     )}>
-          <div className="relative shrink-0 border-b border-slate-200/80 bg-white px-4 py-4 sm:px-6 sm:py-4">
+          <div className="relative shrink-0 border-b border-[#E5E7DF] bg-white px-4 py-4 sm:px-6 sm:py-4">
             <div className="flex flex-wrap items-start justify-between gap-3 pl-8">
               <div className="flex flex-col space-y-1 text-right">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200/60 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-2.5 py-0.5 text-[11px] font-bold text-[#3F6610]">
                     <Sparkles className="h-3 w-3" />
                     تسجيل سريع للكول سنتر
                   </span>
                 </div>
-                <h2 className="text-lg font-bold text-slate-900">{isEditMode ? 'تعديل الطلب' : 'أوردر ذكي في أقل عدد خطوات'}</h2>
-                <p className="text-xs text-slate-500">
+                <h2 className="text-lg font-extrabold text-[#141714]">{isEditMode ? 'تعديل الطلب' : 'أوردر ذكي في أقل عدد خطوات'}</h2>
+                <p className="text-xs text-[#5C635A]">
                   {isEditMode ? 'عدّل بيانات الطلب ثم احفظ التغييرات.' : 'ابحث بالهاتف للقفز مباشرة لتفاصيل الطلب، أو اختر نوع العميل.'}
                 </p>
               </div>
-              <div className="hidden sm:block rounded-xl border border-slate-200/80 bg-slate-50 px-3 py-2 text-xs">
-                <p className="font-semibold text-slate-800">وضع البيانات الحالي</p>
-                <p className="mt-0.5 text-slate-500">
+              <div className="hidden sm:block rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] px-3.5 py-2 text-xs">
+                <p className="font-bold text-[#141714]">وضع البيانات الحالي</p>
+                <p className="mt-0.5 text-[#5C635A]">
                   {storageMode === 'customers' ? 'يتم الحفظ في قسم العملاء مباشرة.' : 'يتم تكوين العملاء تلقائيًا من الطلبات الحالية.'}
                 </p>
               </div>
@@ -845,22 +845,22 @@ export default function NewOrderDialog({ onCreated, addOrder, editOrder, updateO
                   <div
                     key={item.id}
                     className={cn(
-                      'rounded-xl border px-3.5 py-2.5 transition-all',
-                      isActive && 'border-emerald-500 bg-emerald-50/70',
-                      isCompleted && 'border-emerald-200 bg-emerald-50/40',
-                      !isActive && !isCompleted && 'border-slate-200/80 bg-slate-50/50',
+                      'rounded-2xl border px-3.5 py-2.5 transition-all',
+                      isActive && 'border-[#82BD2F] bg-[#EDF7DC]',
+                      isCompleted && 'border-[#CBE59E] bg-[#EDF7DC]/55',
+                      !isActive && !isCompleted && 'border-[#E5E7DF] bg-[#FAFAF7]',
                     )}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div>
-                        <p className="text-xs font-bold text-slate-900">{item.label}</p>
-                        <p className="text-[11px] text-slate-500">{item.hint}</p>
+                        <p className="text-xs font-bold text-[#141714]">{item.label}</p>
+                        <p className="text-[11px] text-[#5C635A]">{item.hint}</p>
                       </div>
                       <div className={cn(
-                        'flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold tabular-nums',
-                        isCompleted && 'bg-emerald-600 text-white',
-                        isActive && 'bg-emerald-600 text-white',
-                        !isActive && !isCompleted && 'bg-slate-200 text-slate-600',
+                        'flex h-6 w-6 items-center justify-center rounded-full text-xs font-extrabold tabular-nums',
+                        isCompleted && 'bg-[#82BD2F] text-white',
+                        isActive && 'bg-[#141714] text-white',
+                        !isActive && !isCompleted && 'bg-[#EAECE4] text-[#5C635A]',
                       )}>
                         {isCompleted ? <Check className="h-3.5 w-3.5" /> : index + 1}
                       </div>
@@ -887,8 +887,8 @@ export default function NewOrderDialog({ onCreated, addOrder, editOrder, updateO
                     <div className="grid gap-3">
                       <div className="flex items-center justify-between gap-3">
                         <div>
-                          <p className="text-sm font-bold text-slate-900">{singleAccessibleBrand ? 'البراند المرتبط بحسابك' : 'اختر البراند أولًا'}</p>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-sm font-bold text-[#141714]">{singleAccessibleBrand ? 'البراند المرتبط بحسابك' : 'اختر البراند أولًا'}</p>
+                          <p className="text-xs text-[#5C635A]">
                             {singleAccessibleBrand ? 'تم ربط الأوردر تلقائيًا ببراندك المتاح.' : 'العملاء مسجلون بشكل منفصل لكل علامة تجارية.'}
                           </p>
                         </div>
@@ -900,18 +900,18 @@ export default function NewOrderDialog({ onCreated, addOrder, editOrder, updateO
 
                   {/* 1-Click Smart Phone / Name Quick Lookup */}
                   {form.brand_id && (
-                    <Card className="p-4 space-y-3 border-emerald-200/80">
+                    <Card className="p-4 space-y-3 border-[#CBE59E]">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold text-slate-900">بحث فوري برقم الهاتف أو الاسم (اختصار للكول سنتر)</span>
-                        <span className="text-[11px] text-emerald-700 font-medium">يفتح تفاصيل الطلب بضغطة واحدة</span>
+                        <span className="text-xs font-bold text-[#141714]">بحث فوري برقم الهاتف أو الاسم (اختصار للكول سنتر)</span>
+                        <span className="text-[11px] text-[#3F6610] font-semibold">يفتح تفاصيل الطلب بضغطة واحدة</span>
                       </div>
                       <div className="relative">
-                        <Search className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                        <Search className="absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9287]" />
                         <Input
                           value={customerSearch}
                           onChange={(e) => setCustomerSearch(e.target.value)}
                           placeholder="اكتب رقم هاتف المتصل أو اسمه للقفز مباشرة للأوردر..."
-                          className="pr-9 h-10 text-xs"
+                          className="pr-10 h-11 text-xs"
                         />
                       </div>
                       {customerSearch.trim().length > 0 && (
@@ -925,15 +925,15 @@ export default function NewOrderDialog({ onCreated, addOrder, editOrder, updateO
                                 setCustomerMode('existing');
                                 setStep(customer.address ? 'order' : 'customer');
                               }}
-                              className="w-full rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-emerald-50/60 hover:border-emerald-300 px-3.5 py-2.5 text-right transition-colors flex items-center justify-between gap-3 cursor-pointer"
+                              className="w-full rounded-xl border border-[#E5E7DF] bg-[#FAFAF7] hover:bg-[#EDF7DC] hover:border-[#82BD2F] px-3.5 py-2.5 text-right transition-colors flex items-center justify-between gap-3 cursor-pointer"
                             >
                               <div className="min-w-0">
-                                <p className="text-xs font-bold text-slate-900 truncate">{customer.name}</p>
-                                <p className="text-[11px] text-slate-500 tabular-nums truncate">
+                                <p className="text-xs font-bold text-[#141714] truncate">{customer.name}</p>
+                                <p className="text-[11px] text-[#5C635A] tabular-nums truncate">
                                   {customer.phone} · {customer.address || 'بدون عنوان محفوظ'}
                                 </p>
                               </div>
-                              <span className="shrink-0 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-semibold text-white">
+                              <span className="shrink-0 rounded-full bg-[#82BD2F] px-3 py-1 text-[11px] font-bold text-white">
                                 تحميل وتخطي ←
                               </span>
                             </button>
@@ -951,7 +951,7 @@ export default function NewOrderDialog({ onCreated, addOrder, editOrder, updateO
                                 setCustomerMode('new');
                                 setStep('customer');
                               }}
-                              className="w-full rounded-xl border border-dashed border-emerald-300 bg-emerald-50/40 px-3.5 py-3 text-xs font-semibold text-emerald-800 hover:bg-emerald-50 transition-colors cursor-pointer text-center"
+                              className="w-full rounded-xl border border-dashed border-[#CBE59E] bg-[#EDF7DC]/60 px-3.5 py-3 text-xs font-bold text-[#3F6610] hover:bg-[#EDF7DC] transition-colors cursor-pointer text-center"
                             >
                               لا يوجد عميل مسجل بهذا البحث — اضغط لبدء تسجيل عميل جديد بـ "{customerSearch.trim()}"
                             </button>
@@ -973,14 +973,14 @@ export default function NewOrderDialog({ onCreated, addOrder, editOrder, updateO
                         setCustomerMode('existing');
                         setStep('customer');
                       }}
-                      className="group rounded-xl border border-slate-200/80 bg-white p-5 text-right shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:border-emerald-500 hover:shadow-xs cursor-pointer"
+                      className="group rounded-[20px] border border-[#E5E7DF] bg-white p-5 text-right shadow-[0_2px_12px_rgba(20,23,20,0.03)] transition-all hover:-translate-y-0.5 hover:border-[#82BD2F] hover:shadow-[0_8px_24px_rgba(20,23,20,0.06)] cursor-pointer"
                     >
                       <div className="flex items-center justify-between gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200/60 flex items-center justify-center text-sky-600"><History className="h-5 w-5" /></div>
-                        <span className="rounded-full bg-sky-50 border border-sky-200/60 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700">أسرع اختيار</span>
+                        <div className="w-10 h-10 rounded-xl bg-[#EEF4FF] border border-[#C7DBFE] flex items-center justify-center text-[#1D4ED8]"><History className="h-5 w-5" /></div>
+                        <span className="rounded-full bg-[#EEF4FF] border border-[#C7DBFE] px-2.5 py-0.5 text-[11px] font-semibold text-[#1D4ED8]">أسرع اختيار</span>
                       </div>
-                      <h3 className="mt-4 text-base font-bold text-slate-900">عميل قديم</h3>
-                      <p className="mt-1 text-xs text-slate-500">ابحث بالاسم أو الهاتف، حمّل البيانات فورًا، وكمّل الأوردر في ثوانٍ.</p>
+                      <h3 className="mt-4 text-base font-bold text-[#141714]">عميل قديم</h3>
+                      <p className="mt-1 text-xs text-[#5C635A]">ابحث بالاسم أو الهاتف، حمّل البيانات فورًا، وكمّل الأوردر في ثوانٍ.</p>
                     </button>
 
                     <button
@@ -994,14 +994,14 @@ export default function NewOrderDialog({ onCreated, addOrder, editOrder, updateO
                         setCustomerMode('new');
                         setStep('customer');
                       }}
-                      className="group rounded-xl border border-slate-200/80 bg-white p-5 text-right shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:border-emerald-500 hover:shadow-xs cursor-pointer"
+                      className="group rounded-[20px] border border-[#E5E7DF] bg-white p-5 text-right shadow-[0_2px_12px_rgba(20,23,20,0.03)] transition-all hover:-translate-y-0.5 hover:border-[#82BD2F] hover:shadow-[0_8px_24px_rgba(20,23,20,0.06)] cursor-pointer"
                     >
                       <div className="flex items-center justify-between gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/60 flex items-center justify-center text-emerald-700"><UserPlus className="h-5 w-5" /></div>
-                        <span className="rounded-full bg-emerald-50 border border-emerald-200/60 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">إدخال ذكي</span>
+                        <div className="w-10 h-10 rounded-xl bg-[#EDF7DC] border border-[#CBE59E] flex items-center justify-center text-[#3F6610]"><UserPlus className="h-5 w-5" /></div>
+                        <span className="rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-2.5 py-0.5 text-[11px] font-semibold text-[#3F6610]">إدخال ذكي</span>
                       </div>
-                      <h3 className="mt-4 text-base font-bold text-slate-900">عميل جديد</h3>
-                      <p className="mt-1 text-xs text-slate-500">سجّل بياناته بسرعة، واكتشف التكرار أثناء الكتابة قبل إنشاء الأوردر.</p>
+                      <h3 className="mt-4 text-base font-bold text-[#141714]">عميل جديد</h3>
+                      <p className="mt-1 text-xs text-[#5C635A]">سجّل بياناته بسرعة، واكتشف التكرار أثناء الكتابة قبل إنشاء الأوردر.</p>
                     </button>
                   </div>
                 </div>
@@ -1194,7 +1194,7 @@ export default function NewOrderDialog({ onCreated, addOrder, editOrder, updateO
                       </div>
                       {duplicateMatches.length > 0 ? (
                         <div className="space-y-3">
-                          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+                          <div className="rounded-2xl border border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6] p-4 text-sm text-[#9A5B04]">
                             هذا العميل مسجل بالفعل. يمكنك استخدام بياناته مباشرة بدل إنشاء سجل مكرر.
                           </div>
                           {duplicateMatches.map(customer => (

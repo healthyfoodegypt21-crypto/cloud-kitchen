@@ -195,7 +195,7 @@ export default function Kitchen({
             <Button
               type="button"
               size="sm"
-              className="h-9 rounded-lg gap-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white"
+              className="gap-1.5 text-xs font-bold"
               disabled={assemblyReport.companies.length === 0}
               onClick={() => {
                 setAssemblyPrintScope('all');
@@ -211,7 +211,7 @@ export default function Kitchen({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-9 rounded-lg gap-1.5 text-xs font-semibold"
+                className="gap-1.5 text-xs font-semibold"
                 onClick={() => {
                   setIngredientsPrintScope(selectedBrandId);
                   setPrintMode('ingredients');
@@ -223,9 +223,9 @@ export default function Kitchen({
               </Button>
               <Button
                 type="button"
-                variant="outline"
+                variant="dark"
                 size="sm"
-                className="h-9 rounded-lg gap-1.5 text-xs font-semibold"
+                className="gap-1.5 text-xs font-semibold"
                 onClick={() => setPrintMode('stickers')}
                 disabled={stickers.length === 0}
               >
@@ -235,7 +235,7 @@ export default function Kitchen({
               <Button
                 type="button"
                 size="sm"
-                className="h-9 rounded-lg gap-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white"
+                className="gap-1.5 text-xs font-bold"
                 onClick={() => setPrintMode('report')}
               >
                 <Printer className="h-3.5 w-3.5" />
@@ -253,27 +253,24 @@ export default function Kitchen({
         dir="rtl"
         className="space-y-5"
       >
-        <TabsList className="flex h-auto w-full sm:w-fit flex-wrap justify-start gap-1.5 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-2xs print:hidden">
+        <TabsList className="flex h-auto w-full sm:w-fit flex-wrap justify-start gap-1 rounded-xl bg-[#EAECE4] p-1 print:hidden">
           <TabsTrigger
             value="prep"
-            className="rounded-xl px-4 py-2 text-xs font-bold gap-2 data-[state=active]:bg-emerald-600 data-[state=active]:text-white"
+            className="rounded-lg px-4 py-2 text-xs font-bold gap-2 data-[state=active]:bg-[#141714] data-[state=active]:text-white"
           >
             <CookingPot className="h-4 w-4" />
             <span>أمر التحضير وحاسبة المكونات</span>
           </TabsTrigger>
           <TabsTrigger
             value="assembly"
-            className="rounded-xl px-4 py-2 text-xs font-bold gap-2 data-[state=active]:bg-emerald-600 data-[state=active]:text-white"
+            className="rounded-lg px-4 py-2 text-xs font-bold gap-2 data-[state=active]:bg-[#141714] data-[state=active]:text-white"
           >
             <ClipboardCheck className="h-4 w-4" />
             <span>كشف تجميع ومراجعة الطلبات</span>
             {assemblyReport.totalCustomerOrders > 0 && (
-              <Badge
-                variant="secondary"
-                className="text-[10px] px-1.5 py-0 tabular-nums bg-slate-100 text-slate-800"
-              >
+              <span className="rounded-full bg-[#82BD2F] text-[#141714] text-[10px] font-extrabold px-2 py-0.5 tabular-nums">
                 {assemblyReport.totalCustomerOrders}
-              </Badge>
+              </span>
             )}
           </TabsTrigger>
         </TabsList>
@@ -283,28 +280,28 @@ export default function Kitchen({
       <div className="hidden print:block">
         <div className="flex items-center justify-between gap-3 border-b pb-3">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">تقرير المطبخ اليومي</h1>
-            <p className="mt-1 text-sm text-slate-500">{selectedBrandName} - {formattedDate}</p>
+            <h1 className="text-2xl font-bold text-[#141714]">تقرير المطبخ اليومي</h1>
+            <p className="mt-1 text-sm text-[#5C635A]">{selectedBrandName} - {formattedDate}</p>
           </div>
-          <div className="text-sm text-slate-500 tabular-nums">إجمالي الوجبات: {summary.totalMealCount.toLocaleString('en-US')}</div>
+          <div className="text-sm text-[#5C635A] tabular-nums">إجمالي الوجبات: {summary.totalMealCount.toLocaleString('en-US')}</div>
         </div>
       </div>
 
-      <Card className="p-4 print:hidden">
+      <Card className="p-5 print:hidden">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_240px_auto] lg:items-center">
           <div className="grid gap-1.5">
-            <label className="text-xs font-semibold text-slate-600">تاريخ التنفيذ</label>
+            <label className="text-xs font-semibold text-[#5C635A]">تاريخ التنفيذ</label>
             <div className="flex flex-wrap items-center gap-2.5">
-              <Input type="date" className="max-w-[200px] h-9 text-xs tabular-nums" value={selectedDate} onChange={event => setSelectedDate(event.target.value)} />
-              <span className="text-xs text-slate-500">
+              <Input type="date" className="max-w-[200px] h-11 text-xs tabular-nums" value={selectedDate} onChange={event => setSelectedDate(event.target.value)} />
+              <span className="text-xs text-[#5C635A]">
                 {weekdayLabel ? `${weekdayLabel} · ${formattedDate}` : 'اختر تاريخًا صالحًا'}
               </span>
             </div>
           </div>
           <div className="grid gap-1.5">
-            <label className="text-xs font-semibold text-slate-600">البراند</label>
+            <label className="text-xs font-semibold text-[#5C635A]">البراند</label>
             <Select value={selectedBrandId} onValueChange={setSelectedBrandId}>
-              <SelectTrigger className="h-9 text-xs"><SelectValue placeholder="كل البراندات" /></SelectTrigger>
+              <SelectTrigger className="h-11 text-xs"><SelectValue placeholder="كل البراندات" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">كل البراندات</SelectItem>
                 {brands.map(brand => (
@@ -314,8 +311,8 @@ export default function Kitchen({
             </Select>
           </div>
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/60 px-3 py-1 text-[11px] font-semibold text-emerald-700">
-              <ChefHat className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-3 py-1.5 text-[11px] font-bold text-[#3F6610]">
+              <ChefHat className="h-3.5 w-3.5 text-[#6FA524]" />
               الأرقام مطابقة لطلبات يوم التنفيذ
             </span>
           </div>
@@ -323,37 +320,37 @@ export default function Kitchen({
       </Card>
 
       <div className="grid gap-4 sm:grid-cols-3 print:grid-cols-3 items-stretch">
-        <Card className="p-5 flex flex-col justify-between print:shadow-none">
+        <Card className="p-5 sm:p-6 flex flex-col justify-between print:shadow-none">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">طلبات التنفيذ</span>
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-50 text-slate-600 border border-slate-200/60">
-              <ClipboardList className="w-4 h-4" />
+            <span className="text-[13px] font-semibold text-[#5C635A]">طلبات التنفيذ</span>
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#F3F5EE] text-[#141714]">
+              <ClipboardList className="w-5 h-5" />
             </div>
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums tracking-tight">{summary.orderCount.toLocaleString('en-US')}</p>
+          <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">{summary.orderCount.toLocaleString('en-US')}</p>
         </Card>
-        <Card className="p-5 flex flex-col justify-between border-t-2 border-t-emerald-500 print:shadow-none">
+        <Card className="p-5 sm:p-6 flex flex-col justify-between bg-[#1B2E16] border-[#4E7D1E] text-white print:bg-white print:text-[#141714] print:shadow-none">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">إجمالي عدد الوجبات</span>
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-emerald-50 text-emerald-700 border border-emerald-200/60">
-              <CookingPot className="w-4 h-4" />
+            <span className="text-[13px] font-semibold text-[#A7B0A4] print:text-[#5C635A]">إجمالي عدد الوجبات</span>
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#141714]/60 border border-[#4E7D1E] text-[#96D43B]">
+              <CookingPot className="w-5 h-5" />
             </div>
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums tracking-tight">{summary.totalMealCount.toLocaleString('en-US')}</p>
+          <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#96D43B] print:text-[#141714] tabular-nums tracking-tight">{summary.totalMealCount.toLocaleString('en-US')}</p>
         </Card>
-        <Card className="p-5 flex flex-col justify-between print:shadow-none">
+        <Card className="p-5 sm:p-6 flex flex-col justify-between print:shadow-none">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">الأصناف المختلفة</span>
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-50 text-slate-600 border border-slate-200/60">
-              <Package2 className="w-4 h-4" />
+            <span className="text-[13px] font-semibold text-[#5C635A]">الأصناف المختلفة</span>
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#F3F5EE] text-[#6FA524]">
+              <Package2 className="w-5 h-5" />
             </div>
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums tracking-tight">{summary.totalDistinctMeals.toLocaleString('en-US')}</p>
+          <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">{summary.totalDistinctMeals.toLocaleString('en-US')}</p>
         </Card>
       </div>
 
       {summary.isCombinedView && !loading && summary.brands.length > 0 && (
-        <div className="rounded-xl border border-slate-200/80 bg-white px-4 py-3 text-xs text-slate-600 print:border">
+        <div className="rounded-[20px] border border-[#E5E7DF] bg-white px-5 py-3.5 text-xs text-[#5C635A] print:border">
           تم دمج الأصناف المتكررة بين كل الشركات في كشف واحد، كما تم تفكيك الباقات إلى أطباقها الفعلية وتجميعها مع نفس الأصناف لتسهيل التنفيذ على الشيف.
         </div>
       )}
@@ -374,43 +371,43 @@ export default function Kitchen({
 
       {!loading && cookedDailyRows.length > 0 && (
         <Card className="overflow-hidden print:shadow-none">
-          <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 border-b border-slate-100 pb-4">
+          <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 border-b border-[#E5E7DF] pb-4">
             <div>
-              <CardTitle className="flex items-center gap-2 text-base font-bold text-slate-900"><Table2 className="h-4 w-4 text-emerald-600" />تجميع الوجبات اليومية (المستوية)</CardTitle>
-              <p className="mt-1 text-xs text-slate-500">إجمالي الوجبات المستوية المشتركة بين الصفحات مرتبة حسب القسم وأبجدياً داخل كل قسم.</p>
+              <CardTitle className="flex items-center gap-2 text-base font-bold text-[#141714]"><Table2 className="h-4 w-4 text-[#6FA524]" />تجميع الوجبات اليومية (المستوية)</CardTitle>
+              <p className="mt-1 text-xs text-[#5C635A]">إجمالي الوجبات المستوية المشتركة بين الصفحات مرتبة حسب القسم وأبجدياً داخل كل قسم.</p>
             </div>
-            <span className="rounded-full bg-emerald-50 border border-emerald-200/60 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 tabular-nums">
+            <span className="rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-3 py-0.5 text-xs font-bold text-[#3F6610] tabular-nums">
               {cookedDailyTotal.toLocaleString('en-US')} وجبة
             </span>
           </CardHeader>
           <CardContent className="p-0 overflow-x-auto">
             <table className="w-full min-w-[680px] border-collapse text-right text-sm">
               <thead>
-                <tr className="border-b border-slate-100 bg-slate-50/70 text-xs text-slate-500">
-                  <th className="px-4 py-2.5 font-semibold">القسم</th>
-                  <th className="px-4 py-2.5 font-semibold">اسم الوجبة</th>
-                  {dailyMealAggregation.brands.map(brand => <th key={brand.key} className="px-4 py-2.5 text-center font-semibold">{brand.name}</th>)}
-                  <th className="px-4 py-2.5 text-center font-semibold">الإجمالي المطلوب</th>
-                  <th className="px-4 py-2.5 font-semibold">الكومنتات / التعديلات</th>
+                <tr className="border-b border-[#E5E7DF] bg-[#F7F8F4] text-[12px] font-bold text-[#5C635A]">
+                  <th className="px-4 py-3.5">القسم</th>
+                  <th className="px-4 py-3.5">اسم الوجبة</th>
+                  {dailyMealAggregation.brands.map(brand => <th key={brand.key} className="px-4 py-3.5 text-center">{brand.name}</th>)}
+                  <th className="px-4 py-3.5 text-center">الإجمالي المطلوب</th>
+                  <th className="px-4 py-3.5">الكومنتات / التعديلات</th>
                 </tr>
               </thead>
               <tbody>
                 {cookedDailyRows.map(row => (
-                  <tr key={row.key} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/60">
-                    <td className="px-4 py-3 whitespace-nowrap">
+                  <tr key={row.key} className="border-b border-[#EFF1EB] last:border-0 hover:bg-[#F7FBF0] transition-colors">
+                    <td className="px-4 py-3.5 whitespace-nowrap">
                       <Badge variant="outline" className="text-[11px] font-semibold">{KITCHEN_CATEGORY_LABELS[row.category]}</Badge>
                     </td>
-                    <td className="px-4 py-3 font-semibold text-slate-800">{row.label}</td>
-                    {dailyMealAggregation.brands.map(brand => <td key={brand.key} className="px-4 py-3 text-center tabular-nums text-slate-600">{(row.countsByBrand[brand.key] ?? 0).toLocaleString('en-US')}</td>)}
-                    <td className="px-4 py-3 text-center font-bold text-emerald-700 tabular-nums">{row.total.toLocaleString('en-US')}</td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3.5 font-bold text-[#141714]">{row.label}</td>
+                    {dailyMealAggregation.brands.map(brand => <td key={brand.key} className="px-4 py-3.5 text-center tabular-nums text-[#5C635A]">{(row.countsByBrand[brand.key] ?? 0).toLocaleString('en-US')}</td>)}
+                    <td className="px-4 py-3.5 text-center font-extrabold text-[#3F6610] tabular-nums">{row.total.toLocaleString('en-US')}</td>
+                    <td className="px-4 py-3.5">
                       {row.modifications.length === 0 ? (
-                        <span className="text-slate-400">—</span>
+                        <span className="text-[#8A9287]">—</span>
                       ) : (
                         <div className="space-y-1">
                           {row.modifications.map(modification => (
                             <div key={modification.key} className="flex items-start justify-between gap-2 text-xs">
-                              <span className="text-slate-600">{modification.instruction}</span>
+                              <span className="text-[#5C635A]">{modification.instruction}</span>
                               <Badge variant="outline" className="shrink-0 rounded-full px-2 py-0 tabular-nums">{modification.count}</Badge>
                             </div>
                           ))}
@@ -426,52 +423,52 @@ export default function Kitchen({
       )}
 
       {!loading && frozenDailyRows.length > 0 && (
-        <Card className="overflow-hidden border-sky-200 bg-sky-50/20 print:shadow-none">
-          <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 border-b border-sky-100 bg-sky-50/60 pb-4">
+        <Card className="overflow-hidden border-[#C7DBFE] bg-[#EEF4FF]/30 print:shadow-none">
+          <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 border-b border-[#C7DBFE] bg-[#EEF4FF] pb-4">
             <div>
-              <CardTitle className="flex items-center gap-2 text-base font-bold text-sky-950">
-                <Snowflake className="h-4 w-4 text-sky-600" />
+              <CardTitle className="flex items-center gap-2 text-base font-bold text-[#1D4ED8]">
+                <Snowflake className="h-4 w-4 text-[#1D4ED8]" />
                 تجميع وجبات Frozen / Ready to Cook (قسم مستقل)
               </CardTitle>
-              <p className="mt-1 text-xs text-sky-800">
+              <p className="mt-1 text-xs text-[#1D4ED8]/80">
                 مفصولة بالكامل عن الوجبات المستوية لمنع تداخل الأسماء المتشابهة أثناء التحضير، ومرتبة أبجدياً.
               </p>
             </div>
-            <span className="rounded-full bg-sky-100 border border-sky-300/70 px-2.5 py-0.5 text-xs font-semibold text-sky-800 tabular-nums">
+            <span className="rounded-full bg-white border border-[#C7DBFE] px-3 py-0.5 text-xs font-bold text-[#1D4ED8] tabular-nums">
               {frozenDailyTotal.toLocaleString('en-US')} وجبة
             </span>
           </CardHeader>
           <CardContent className="p-0 overflow-x-auto bg-white">
             <table className="w-full min-w-[640px] border-collapse text-right text-sm">
               <thead>
-                <tr className="border-b border-sky-100 bg-sky-50/40 text-xs text-sky-900">
-                  <th className="px-4 py-2.5 font-semibold">اسم الوجبة (Frozen / Ready to Cook)</th>
-                  {dailyMealAggregation.brands.map(brand => <th key={brand.key} className="px-4 py-2.5 text-center font-semibold">{brand.name}</th>)}
-                  <th className="px-4 py-2.5 text-center font-semibold">الإجمالي المطلوب</th>
-                  <th className="px-4 py-2.5 font-semibold">الكومنتات / التعديلات</th>
+                <tr className="border-b border-[#E5E7DF] bg-[#F7F8F4] text-[12px] font-bold text-[#5C635A]">
+                  <th className="px-4 py-3.5">اسم الوجبة (Frozen / Ready to Cook)</th>
+                  {dailyMealAggregation.brands.map(brand => <th key={brand.key} className="px-4 py-3.5 text-center">{brand.name}</th>)}
+                  <th className="px-4 py-3.5 text-center">الإجمالي المطلوب</th>
+                  <th className="px-4 py-3.5">الكومنتات / التعديلات</th>
                 </tr>
               </thead>
               <tbody>
                 {frozenDailyRows.map(row => (
-                  <tr key={row.key} className="border-b border-slate-100 last:border-0 hover:bg-sky-50/30">
-                    <td className="px-4 py-3 font-semibold text-slate-800">
+                  <tr key={row.key} className="border-b border-[#EFF1EB] last:border-0 hover:bg-[#EEF4FF]/40 transition-colors">
+                    <td className="px-4 py-3.5 font-bold text-[#141714]">
                       <div className="flex flex-wrap items-center gap-2">
                         <span>{row.label}</span>
-                        <Badge variant="outline" className="border-sky-300 bg-sky-50 text-sky-800 text-[10px] font-bold">
+                        <Badge variant="info" className="text-[10px] font-bold">
                           Frozen / نيء
                         </Badge>
                       </div>
                     </td>
-                    {dailyMealAggregation.brands.map(brand => <td key={brand.key} className="px-4 py-3 text-center tabular-nums text-slate-600">{(row.countsByBrand[brand.key] ?? 0).toLocaleString('en-US')}</td>)}
-                    <td className="px-4 py-3 text-center font-bold text-sky-700 tabular-nums">{row.total.toLocaleString('en-US')}</td>
-                    <td className="px-4 py-3">
+                    {dailyMealAggregation.brands.map(brand => <td key={brand.key} className="px-4 py-3.5 text-center tabular-nums text-[#5C635A]">{(row.countsByBrand[brand.key] ?? 0).toLocaleString('en-US')}</td>)}
+                    <td className="px-4 py-3.5 text-center font-extrabold text-[#1D4ED8] tabular-nums">{row.total.toLocaleString('en-US')}</td>
+                    <td className="px-4 py-3.5">
                       {row.modifications.length === 0 ? (
-                        <span className="text-slate-400">—</span>
+                        <span className="text-[#8A9287]">—</span>
                       ) : (
                         <div className="space-y-1">
                           {row.modifications.map(modification => (
                             <div key={modification.key} className="flex items-start justify-between gap-2 text-xs">
-                              <span className="text-slate-600">{modification.instruction}</span>
+                              <span className="text-[#5C635A]">{modification.instruction}</span>
                               <Badge variant="outline" className="shrink-0 rounded-full px-2 py-0 tabular-nums">{modification.count}</Badge>
                             </div>
                           ))}
@@ -488,14 +485,14 @@ export default function Kitchen({
 
       {loading ? (
         <div className="grid gap-4 lg:grid-cols-2">
-          <Skeleton className="h-48 w-full rounded-xl" />
-          <Skeleton className="h-48 w-full rounded-xl" />
+          <Skeleton className="h-48 w-full rounded-[20px]" />
+          <Skeleton className="h-48 w-full rounded-[20px]" />
         </div>
       ) : groupedCategories.length === 0 ? (
         <Card className="border-dashed">
           <CardContent className="py-12 text-center">
-            <p className="text-sm font-bold text-slate-900">لا توجد وجبات مجمعة لهذا اليوم</p>
-            <p className="mt-1 text-xs text-slate-500">جرّب تغيير التاريخ أو البراند، أو أضف طلبات بتاريخ التنفيذ المطلوب.</p>
+            <p className="text-sm font-bold text-[#141714]">لا توجد وجبات مجمعة لهذا اليوم</p>
+            <p className="mt-1 text-xs text-[#5C635A]">جرّب تغيير التاريخ أو البراند، أو أضف طلبات بتاريخ التنفيذ المطلوب.</p>
           </CardContent>
         </Card>
       ) : (
@@ -504,16 +501,16 @@ export default function Kitchen({
             <div key={brandSummary.key} className="space-y-4">
               {brandSummary.categories.length > 0 && (
                 <Card className="print:shadow-none print:break-inside-avoid">
-                  <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3 space-y-0 border-b border-slate-100 pb-4">
+                  <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3 space-y-0 border-b border-[#E5E7DF] pb-4">
                     <div>
-                      <CardTitle className="text-base font-bold text-slate-900">{brandSummary.brandName}</CardTitle>
-                      <p className="mt-1 text-xs text-slate-500 tabular-nums">
+                      <CardTitle className="text-base font-bold text-[#141714]">{brandSummary.brandName}</CardTitle>
+                      <p className="mt-1 text-xs text-[#5C635A] tabular-nums">
                         {brandSummary.orderCount.toLocaleString('en-US')} طلبات · {brandSummary.cookedMealCount.toLocaleString('en-US')} وجبة مستوية للتجهيز
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {brandSummary.categories.map((section) => (
-                        <span key={`${brandSummary.key}-${section.category}`} className="rounded-full bg-slate-100 border border-slate-200/80 px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 tabular-nums">
+                        <span key={`${brandSummary.key}-${section.category}`} className="rounded-full bg-[#FAFAF7] border border-[#E5E7DF] px-3 py-0.5 text-[11px] font-semibold text-[#5C635A] tabular-nums">
                           {KITCHEN_CATEGORY_LABELS[section.category]}: {section.items.reduce((sum, item) => sum + item.count, 0).toLocaleString('en-US')}
                         </span>
                       ))}
@@ -521,9 +518,9 @@ export default function Kitchen({
                   </CardHeader>
                   <CardContent className="grid gap-4 p-5 lg:grid-cols-2 print:grid-cols-2">
                     {brandSummary.categories.map((section) => (
-                      <div key={`${brandSummary.key}-${section.category}`} className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 print:bg-transparent print:break-inside-avoid">
+                      <div key={`${brandSummary.key}-${section.category}`} className="rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] p-4 print:bg-transparent print:break-inside-avoid">
                         <div className="mb-3 flex items-center justify-between gap-2">
-                          <h3 className="text-sm font-bold text-slate-900" dir="ltr">{KITCHEN_CATEGORY_LABELS[section.category]}</h3>
+                          <h3 className="text-sm font-bold text-[#141714]" dir="ltr">{KITCHEN_CATEGORY_LABELS[section.category]}</h3>
                           <Badge variant="outline" className="text-[11px] tabular-nums">{section.items.length} صنف</Badge>
                         </div>
                         <div className="space-y-2.5">
@@ -534,15 +531,15 @@ export default function Kitchen({
                                 m.name.trim().toLowerCase() === item.label.trim().toLowerCase(),
                             );
                             return (
-                              <div key={item.key} className="rounded-lg border border-slate-200/70 bg-white p-3 print:shadow-none print:break-inside-avoid">
+                              <div key={item.key} className="rounded-xl border border-[#E5E7DF] bg-white p-3.5 print:shadow-none print:break-inside-avoid">
                                 <div className="flex items-center justify-between gap-3">
-                                  <p className="text-sm font-semibold text-slate-900">{item.label}</p>
-                                  <span className="rounded-full bg-emerald-50 border border-emerald-200/60 px-2.5 py-0.5 text-xs font-bold text-emerald-700 tabular-nums">{item.count.toLocaleString('en-US')}</span>
+                                  <p className="text-sm font-bold text-[#141714]">{item.label}</p>
+                                  <span className="rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-2.5 py-0.5 text-xs font-extrabold text-[#3F6610] tabular-nums">{item.count.toLocaleString('en-US')}</span>
                                 </div>
                                 {matchedMeal?.ingredients && matchedMeal.ingredients.length > 0 && (
-                                  <div className="mt-2 flex flex-wrap gap-1 text-[11px] text-slate-500 tabular-nums">
+                                  <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] text-[#5C635A] tabular-nums">
                                     {matchedMeal.ingredients.map((ing, idx) => (
-                                      <span key={`${ing.name}-${idx}`} className="rounded bg-slate-50 border border-slate-200/70 px-1.5 py-0.5">
+                                      <span key={`${ing.name}-${idx}`} className="rounded-full bg-[#FAFAF7] border border-[#E5E7DF] px-2 py-0.5">
                                         {ing.name}
                                         {(ing.weight_before_grams !== null || ing.weight_after_grams !== null) &&
                                           ` (${ing.weight_before_grams ?? '—'}g→${ing.weight_after_grams ?? '—'}g)`}
@@ -551,10 +548,10 @@ export default function Kitchen({
                                   </div>
                                 )}
                                 {item.modifications.length > 0 && (
-                                  <div className="mt-3 space-y-2 border-t pt-3">
+                                  <div className="mt-3 space-y-2 border-t border-[#EFF1EB] pt-3">
                                     {item.modifications.map((modification) => (
                                       <div key={modification.key} className="flex items-start justify-between gap-3 text-sm">
-                                        <p className="text-muted-foreground">{modification.label}</p>
+                                        <p className="text-[#5C635A]">{modification.label}</p>
                                         <Badge variant="outline" className="shrink-0 rounded-full px-2.5 py-0.5">{modification.count}</Badge>
                                       </div>
                                     ))}
@@ -571,18 +568,18 @@ export default function Kitchen({
               )}
 
               {brandSummary.frozenItems.length > 0 && (
-                <Card className="border-sky-200 bg-sky-50/20 print:shadow-none print:break-inside-avoid">
-                  <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3 space-y-0 border-b border-sky-100 bg-sky-50/60 pb-4">
+                <Card className="border-[#C7DBFE] bg-[#EEF4FF]/30 print:shadow-none print:break-inside-avoid">
+                  <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3 space-y-0 border-b border-[#C7DBFE] bg-[#EEF4FF] pb-4">
                     <div>
-                      <CardTitle className="flex items-center gap-2 text-base font-bold text-sky-950">
-                        <Snowflake className="h-4 w-4 text-sky-600" />
+                      <CardTitle className="flex items-center gap-2 text-base font-bold text-[#1D4ED8]">
+                        <Snowflake className="h-4 w-4 text-[#1D4ED8]" />
                         <span>{brandSummary.brandName} — {KITCHEN_CATEGORY_LABELS.frozen}</span>
                       </CardTitle>
-                      <p className="mt-1 text-xs text-sky-800 tabular-nums">
+                      <p className="mt-1 text-xs text-[#1D4ED8]/80 tabular-nums">
                         قسم مستقل للوجبات الفروزن والجاهزة للتسوية (لا تُحضّر مع الوجبات المستوية) · {brandSummary.frozenMealCount.toLocaleString('en-US')} وجبة
                       </p>
                     </div>
-                    <Badge variant="outline" className="border-sky-300 bg-white text-sky-800 text-[11px] tabular-nums">
+                    <Badge variant="info" className="bg-white text-[11px] tabular-nums">
                       {brandSummary.frozenItems.length} صنف
                     </Badge>
                   </CardHeader>
@@ -595,22 +592,22 @@ export default function Kitchen({
                             m.name.trim().toLowerCase() === item.label.trim().toLowerCase(),
                         );
                         return (
-                          <div key={item.key} className="rounded-lg border border-sky-200/80 bg-white p-3 print:shadow-none print:break-inside-avoid">
+                          <div key={item.key} className="rounded-xl border border-[#C7DBFE] bg-white p-3.5 print:shadow-none print:break-inside-avoid">
                             <div className="flex items-center justify-between gap-3">
                               <div className="flex flex-wrap items-center gap-2">
-                                <p className="text-sm font-semibold text-slate-900">{item.label}</p>
-                                <Badge variant="outline" className="border-sky-300 bg-sky-50 text-sky-800 text-[10px] font-bold">
+                                <p className="text-sm font-bold text-[#141714]">{item.label}</p>
+                                <Badge variant="info" className="text-[10px] font-bold">
                                   Frozen / نيء
                                 </Badge>
                               </div>
-                              <span className="rounded-full bg-sky-50 border border-sky-200 px-2.5 py-0.5 text-xs font-bold text-sky-800 tabular-nums">
+                              <span className="rounded-full bg-[#EEF4FF] border border-[#C7DBFE] px-2.5 py-0.5 text-xs font-extrabold text-[#1D4ED8] tabular-nums">
                                 {item.count.toLocaleString('en-US')}
                               </span>
                             </div>
                             {matchedMeal?.ingredients && matchedMeal.ingredients.length > 0 && (
-                              <div className="mt-2 flex flex-wrap gap-1 text-[11px] text-slate-500 tabular-nums">
+                              <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] text-[#5C635A] tabular-nums">
                                 {matchedMeal.ingredients.map((ing, idx) => (
-                                  <span key={`${ing.name}-${idx}`} className="rounded bg-slate-50 border border-slate-200/70 px-1.5 py-0.5">
+                                  <span key={`${ing.name}-${idx}`} className="rounded-full bg-[#FAFAF7] border border-[#E5E7DF] px-2 py-0.5">
                                     {ing.name}
                                     {(ing.weight_before_grams !== null || ing.weight_after_grams !== null) &&
                                       ` (${ing.weight_before_grams ?? '—'}g→${ing.weight_after_grams ?? '—'}g)`}

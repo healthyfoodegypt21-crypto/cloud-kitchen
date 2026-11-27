@@ -53,19 +53,19 @@ interface Props {
 const SEGMENT_META: Record<CustomerSegment, { label: string; badgeClass: string }> = {
   vip: {
     label: 'عميل VIP',
-    badgeClass: 'bg-amber-50 text-amber-700 border-amber-200/80',
+    badgeClass: 'bg-[#FEF7E6] text-[#9A5B04] border-[#F5D08A]',
   },
   at_risk: {
     label: 'معرض للانقطاع',
-    badgeClass: 'bg-rose-50 text-rose-600 border-rose-200/60',
+    badgeClass: 'bg-[#FDF0EF] text-[#B42318] border-[#F5C2BE]',
   },
   new: {
     label: 'عميل جديد',
-    badgeClass: 'bg-sky-50 text-sky-700 border-sky-200/80',
+    badgeClass: 'bg-[#EEF4FF] text-[#1D4ED8] border-[#C7DBFE]',
   },
   repeat: {
     label: 'عميل عائد',
-    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200/60',
+    badgeClass: 'bg-[#EDF7DC] text-[#3B630E] border-[#CBE59E]',
   },
 };
 
@@ -173,13 +173,13 @@ export default function CustomerProfileDrawer({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="left"
-        className="w-full sm:max-w-2xl p-0 flex flex-col h-full overflow-hidden bg-slate-50/90"
+        className="w-full sm:max-w-2xl p-0 flex flex-col h-full overflow-hidden bg-[#F5F6F1]"
       >
         {/* Sticky Profile Header */}
-        <div className="shrink-0 bg-white border-b border-slate-200/80 px-5 py-4 pl-12">
+        <div className="shrink-0 bg-white border-b border-[#E5E7DF] px-5 py-4 pl-12">
           <SheetHeader className="space-y-1 p-0">
             <div className="flex flex-wrap items-center gap-2">
-              <SheetTitle className="text-base font-bold text-slate-900">
+              <SheetTitle className="text-base font-extrabold text-[#141714]">
                 {customer.name}
               </SheetTitle>
               <span
@@ -208,24 +208,24 @@ export default function CustomerProfileDrawer({
             </SheetDescription>
           </SheetHeader>
 
-          <div className="mt-2.5 flex flex-wrap items-center gap-3 text-xs text-slate-600">
+          <div className="mt-2.5 flex flex-wrap items-center gap-3 text-xs text-[#5C635A]">
             <a
               href={`tel:${customer.phone}`}
-              className="inline-flex items-center gap-1.5 font-semibold text-slate-800 hover:text-emerald-700 tabular-nums transition-colors"
+              className="inline-flex items-center gap-1.5 font-bold text-[#141714] hover:text-[#6FA524] tabular-nums transition-colors"
             >
-              <Phone className="h-3.5 w-3.5 text-emerald-600" />
+              <Phone className="h-3.5 w-3.5 text-[#6FA524]" />
               <span>{customer.phone}</span>
             </a>
             <button
               type="button"
               onClick={() => void handleCopyText(customer.phone, 'رقم الهاتف')}
-              className="inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-slate-700 cursor-pointer"
+              className="inline-flex items-center gap-1 text-[11px] text-[#8A9287] hover:text-[#141714] cursor-pointer"
             >
               <Copy className="h-3 w-3" />
               <span>نسخ الرقم</span>
             </button>
             {customer.phone_secondary && (
-              <span className="text-slate-400 tabular-nums">
+              <span className="text-[#8A9287] tabular-nums">
                 · بديل: {customer.phone_secondary}
               </span>
             )}
@@ -236,56 +236,56 @@ export default function CustomerProfileDrawer({
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
           {/* 1. Executive LTV & Behavior Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-xl bg-white border border-slate-200/80 border-t-2 border-t-emerald-500 p-3.5 flex flex-col justify-between shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-              <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
+            <div className="rounded-2xl bg-[#1B2E16] border border-[#4E7D1E] p-4 flex flex-col justify-between text-white">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-[#A7B0A4]">
                 <span>القيمة الدائمة (LTV)</span>
-                <Wallet className="h-3.5 w-3.5 text-emerald-600" />
+                <Wallet className="h-3.5 w-3.5 text-[#96D43B]" />
               </div>
-              <div className="mt-1.5 text-base font-bold text-slate-900 tabular-nums tracking-tight">
+              <div className="mt-1.5 text-base font-extrabold text-[#96D43B] tabular-nums tracking-tight">
                 {formatEGPCurrency(insights.lifetimeValue)}
               </div>
-              <div className="mt-0.5 text-[10px] text-slate-400">إجمالي الإنفاق الفعلي</div>
+              <div className="mt-0.5 text-[10px] text-[#A7B0A4]">إجمالي الإنفاق الفعلي</div>
             </div>
 
-            <div className="rounded-xl bg-white border border-slate-200/80 p-3.5 flex flex-col justify-between shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-              <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
+            <div className="rounded-2xl bg-white border border-[#E5E7DF] p-4 flex flex-col justify-between shadow-[0_2px_12px_rgba(20,23,20,0.03)]">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-[#5C635A]">
                 <span>إجمالي الطلبات</span>
-                <History className="h-3.5 w-3.5 text-slate-500" />
+                <History className="h-3.5 w-3.5 text-[#5C635A]" />
               </div>
-              <div className="mt-1.5 text-base font-bold text-slate-900 tabular-nums tracking-tight">
+              <div className="mt-1.5 text-base font-extrabold text-[#141714] tabular-nums tracking-tight">
                 {(insights.validOrdersCount || customer.order_count).toLocaleString('en-US')} طلب
               </div>
-              <div className="mt-0.5 text-[10px] text-slate-400 tabular-nums">
+              <div className="mt-0.5 text-[10px] text-[#8A9287] tabular-nums">
                 {insights.cancelledOrdersCount > 0
                   ? `${insights.cancelledOrdersCount} ملغي (${insights.cancellationRate.toFixed(0)}%)`
                   : `${insights.deliveredOrdersCount} تم تسليمه`}
               </div>
             </div>
 
-            <div className="rounded-xl bg-white border border-slate-200/80 p-3.5 flex flex-col justify-between shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-              <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
+            <div className="rounded-2xl bg-white border border-[#E5E7DF] p-4 flex flex-col justify-between shadow-[0_2px_12px_rgba(20,23,20,0.03)]">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-[#5C635A]">
                 <span>متوسط قيمة الطلب</span>
-                <TrendingUp className="h-3.5 w-3.5 text-sky-600" />
+                <TrendingUp className="h-3.5 w-3.5 text-[#1D4ED8]" />
               </div>
-              <div className="mt-1.5 text-base font-bold text-slate-900 tabular-nums tracking-tight">
+              <div className="mt-1.5 text-base font-extrabold text-[#141714] tabular-nums tracking-tight">
                 {formatEGPCurrency(insights.averageOrderValue)}
               </div>
-              <div className="mt-0.5 text-[10px] text-slate-400">لكل طلب مؤكد</div>
+              <div className="mt-0.5 text-[10px] text-[#8A9287]">لكل طلب مؤكد</div>
             </div>
 
-            <div className="rounded-xl bg-white border border-slate-200/80 p-3.5 flex flex-col justify-between shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-              <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
+            <div className="rounded-2xl bg-white border border-[#E5E7DF] p-4 flex flex-col justify-between shadow-[0_2px_12px_rgba(20,23,20,0.03)]">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-[#5C635A]">
                 <span>إيقاع الشراء</span>
-                <Clock className="h-3.5 w-3.5 text-amber-600" />
+                <Clock className="h-3.5 w-3.5 text-[#D97706]" />
               </div>
-              <div className="mt-1.5 text-base font-bold text-slate-900 tabular-nums tracking-tight">
+              <div className="mt-1.5 text-base font-extrabold text-[#141714] tabular-nums tracking-tight">
                 {insights.daysSinceLastOrder === null
                   ? '—'
                   : insights.daysSinceLastOrder === 0
                     ? 'اليوم'
                     : `منذ ${insights.daysSinceLastOrder.toLocaleString('en-US')} يوم`}
               </div>
-              <div className="mt-0.5 text-[10px] text-slate-400 tabular-nums">
+              <div className="mt-0.5 text-[10px] text-[#8A9287] tabular-nums">
                 {insights.averageCadenceDays
                   ? `يطلب كل ~${insights.averageCadenceDays.toLocaleString('en-US')} يوم`
                   : 'أول دورة طلب'}
@@ -294,17 +294,17 @@ export default function CustomerProfileDrawer({
           </div>
 
           {/* 2. Smart WhatsApp CRM Composer */}
-          <div className="rounded-xl bg-white border border-emerald-200/90 p-4 space-y-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="rounded-[20px] bg-white border border-[#CBE59E] p-5 space-y-3 shadow-[0_2px_12px_rgba(20,23,20,0.03)]">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-700">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-[#EDF7DC] border border-[#CBE59E] flex items-center justify-center text-[#3F6610]">
                   <MessageCircle className="h-4 w-4" />
                 </div>
                 <div>
-                  <h3 className="text-xs font-bold text-slate-900">
+                  <h3 className="text-xs font-bold text-[#141714]">
                     منصة واتساب الذكية (1-Click WhatsApp CRM)
                   </h3>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-[#5C635A]">
                     اختر القالب الأنسب لشريحة العميل أو عدّل الرسالة قبل الإرسال المباشر
                   </p>
                 </div>
@@ -321,15 +321,15 @@ export default function CustomerProfileDrawer({
                     type="button"
                     onClick={() => handleSelectTemplate(tpl.id)}
                     className={cn(
-                      'inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-all cursor-pointer border',
+                      'inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-bold transition-all cursor-pointer border',
                       active
-                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
-                        : 'bg-slate-50 text-slate-600 border-slate-200/80 hover:bg-slate-100 hover:text-slate-900',
+                        ? 'bg-[#141714] text-white border-[#141714] shadow-xs'
+                        : 'bg-[#FAFAF7] text-[#5C635A] border-[#DCE0D5] hover:bg-[#F5F6F1] hover:border-[#82BD2F] hover:text-[#141714]',
                     )}
                   >
                     <span>{tpl.shortLabel}</span>
                     {isRecommended && (
-                      <Sparkles className={cn('h-3 w-3', active ? 'text-amber-200' : 'text-emerald-600')} />
+                      <Sparkles className={cn('h-3 w-3', active ? 'text-[#96D43B]' : 'text-[#6FA524]')} />
                     )}
                   </button>
                 );
@@ -340,7 +340,7 @@ export default function CustomerProfileDrawer({
               value={messageDraft}
               onChange={(e) => setMessageDraft(e.target.value)}
               rows={3}
-              className="text-xs leading-relaxed bg-slate-50/50 border-slate-200"
+              className="text-xs leading-relaxed bg-[#FAFAF7]"
               aria-label="نص رسالة واتساب"
             />
 
@@ -349,10 +349,10 @@ export default function CustomerProfileDrawer({
                 type="button"
                 size="sm"
                 variant="outline"
-                className="h-8 gap-1.5 text-xs"
+                className="h-9 gap-1.5 text-xs"
                 onClick={() => void handleCopyText(messageDraft, 'نص الرسالة')}
               >
-                {copiedMessage ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                {copiedMessage ? <Check className="h-3.5 w-3.5 text-[#6FA524]" /> : <Copy className="h-3.5 w-3.5" />}
                 <span>{copiedMessage ? 'تم النسخ' : 'نسخ الرسالة'}</span>
               </Button>
 
@@ -361,7 +361,7 @@ export default function CustomerProfileDrawer({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#82BD2F] hover:bg-[#6FA524] active:bg-[#5E8E1D] px-5 py-2.5 text-xs font-bold text-white shadow-[0_6px_18px_rgba(130,189,47,0.28)] transition-all"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   <span>فتح المحادثة في واتساب</span>
@@ -372,25 +372,25 @@ export default function CustomerProfileDrawer({
           </div>
 
           {/* 3. Favorite Meals, Packages & Dietary Notes */}
-          <div className="rounded-xl bg-white border border-slate-200/80 p-4 space-y-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="rounded-[20px] bg-white border border-[#E5E7DF] p-5 space-y-3.5 shadow-[0_2px_12px_rgba(20,23,20,0.03)]">
             <div className="flex items-center gap-2">
-              <UtensilsCrossed className="h-4 w-4 text-emerald-600" />
-              <h3 className="text-xs font-bold text-slate-900">
+              <UtensilsCrossed className="h-4 w-4 text-[#6FA524]" />
+              <h3 className="text-xs font-bold text-[#141714]">
                 الوجبات المفضلة والتفضيلات الغذائية
               </h3>
             </div>
 
             {insights.favoritePackages.length > 0 && (
               <div className="space-y-1.5">
-                <p className="text-[11px] font-medium text-slate-500">الباقات المختارة سابقاً</p>
+                <p className="text-[11px] font-medium text-[#5C635A]">الباقات المختارة سابقاً</p>
                 <div className="flex flex-wrap gap-1.5">
                   {insights.favoritePackages.map((pkg) => (
                     <span
                       key={pkg.label}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50/70 border border-emerald-200/70 px-2.5 py-1 text-xs font-semibold text-emerald-800"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-3 py-1 text-xs font-semibold text-[#3F6610]"
                     >
                       <span>{pkg.label}</span>
-                      <span className="rounded bg-white px-1.5 py-0.2 text-[10px] font-bold text-emerald-700 tabular-nums">
+                      <span className="rounded-full bg-white px-1.5 py-0.2 text-[10px] font-bold text-[#3F6610] tabular-nums">
                         ×{pkg.count.toLocaleString('en-US')}
                       </span>
                     </span>
@@ -400,18 +400,18 @@ export default function CustomerProfileDrawer({
             )}
 
             <div className="space-y-1.5">
-              <p className="text-[11px] font-medium text-slate-500">الأصناف والوجبات الأكثر طلباً</p>
+              <p className="text-[11px] font-medium text-[#5C635A]">الأصناف والوجبات الأكثر طلباً</p>
               {insights.favoriteMeals.length === 0 ? (
-                <p className="text-xs text-slate-400">لم تُسجل أصناف تفصيلية بعد لهذا العميل.</p>
+                <p className="text-xs text-[#8A9287]">لم تُسجل أصناف تفصيلية بعد لهذا العميل.</p>
               ) : (
                 <div className="flex flex-wrap gap-1.5">
                   {insights.favoriteMeals.map((meal) => (
                     <span
                       key={meal.label}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-slate-50 border border-slate-200/80 px-2.5 py-1 text-xs font-medium text-slate-700"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#FAFAF7] border border-[#E5E7DF] px-3 py-1 text-xs font-medium text-[#141714]"
                     >
                       <span>{meal.label}</span>
-                      <span className="rounded bg-slate-200/70 px-1.5 text-[10px] font-bold text-slate-700 tabular-nums">
+                      <span className="rounded-full bg-[#EAECE4] px-1.5 text-[10px] font-bold text-[#141714] tabular-nums">
                         ×{meal.count.toLocaleString('en-US')}
                       </span>
                     </span>
@@ -422,12 +422,12 @@ export default function CustomerProfileDrawer({
 
             {insights.recurringNotes.length > 0 && (
               <div className="space-y-1.5">
-                <p className="text-[11px] font-medium text-slate-500">ملاحظات وتعديلات سابقة على الوجبات</p>
+                <p className="text-[11px] font-medium text-[#5C635A]">ملاحظات وتعديلات سابقة على الوجبات</p>
                 <div className="flex flex-wrap gap-1.5">
                   {insights.recurringNotes.map((note) => (
                     <span
                       key={note}
-                      className="rounded-lg bg-amber-50/70 border border-amber-200/70 px-2.5 py-1 text-[11px] text-amber-900"
+                      className="rounded-full bg-[#FEF7E6] border border-[#F5D08A] px-3 py-1 text-[11px] text-[#9A5B04]"
                     >
                       {note}
                     </span>
@@ -437,8 +437,8 @@ export default function CustomerProfileDrawer({
             )}
 
             {onUpdateCustomer && customer.brand_id && (
-              <div className="pt-2 border-t border-slate-100 space-y-2">
-                <label className="text-[11px] font-semibold text-slate-700 block">
+              <div className="pt-2.5 border-t border-[#EFF1EB] space-y-2">
+                <label className="text-[11px] font-semibold text-[#141714] block">
                   ملاحظات العميل الثابتة (حساسية / تفضيل غذائي / مواعيد استلام)
                 </label>
                 <div className="flex gap-2">
@@ -447,7 +447,7 @@ export default function CustomerProfileDrawer({
                     onChange={(e) => setCustomerNotesDraft(e.target.value)}
                     placeholder="مثال: بدون بصل، يفضل التوصيل قبل الساعة 2 ظهرًا..."
                     rows={2}
-                    className="text-xs bg-slate-50/50"
+                    className="text-xs bg-[#FAFAF7]"
                   />
                   <Button
                     type="button"
@@ -466,12 +466,12 @@ export default function CustomerProfileDrawer({
           </div>
 
           {/* 4. Saved Address & Location */}
-          <div className="rounded-xl bg-white border border-slate-200/80 p-4 flex flex-wrap items-center justify-between gap-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="rounded-[20px] bg-white border border-[#E5E7DF] p-5 flex flex-wrap items-center justify-between gap-3 shadow-[0_2px_12px_rgba(20,23,20,0.03)]">
             <div className="flex items-start gap-2.5 min-w-0">
-              <MapPin className="h-4 w-4 text-slate-400 mt-0.5 shrink-0" />
+              <MapPin className="h-4 w-4 text-[#8A9287] mt-0.5 shrink-0" />
               <div className="min-w-0">
-                <p className="text-[11px] font-medium text-slate-500">العنوان المسجل للتوصيل</p>
-                <p className="text-xs font-semibold text-slate-800 mt-0.5 break-words">
+                <p className="text-[11px] font-medium text-[#5C635A]">العنوان المسجل للتوصيل</p>
+                <p className="text-xs font-semibold text-[#141714] mt-0.5 break-words">
                   {customer.address || 'لا يوجد عنوان مسجل بعد'}
                 </p>
               </div>
@@ -481,7 +481,7 @@ export default function CustomerProfileDrawer({
                 href={mapUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE0D5] bg-white hover:bg-[#F5F6F1] hover:border-[#82BD2F] px-3.5 py-1.5 text-xs font-semibold text-[#141714] transition-colors shrink-0"
               >
                 <span>فتح على الخريطة</span>
                 <ExternalLink className="h-3 w-3" />
@@ -490,11 +490,11 @@ export default function CustomerProfileDrawer({
           </div>
 
           {/* 5. Complete Order Timeline */}
-          <div className="rounded-xl bg-white border border-slate-200/80 p-4 space-y-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+          <div className="rounded-[20px] bg-white border border-[#E5E7DF] p-5 space-y-3 shadow-[0_2px_12px_rgba(20,23,20,0.03)]">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <CalendarDays className="h-4 w-4 text-slate-600" />
-                <h3 className="text-xs font-bold text-slate-900">سجل الطلبات الزمني الكامل</h3>
+                <CalendarDays className="h-4 w-4 text-[#5C635A]" />
+                <h3 className="text-xs font-bold text-[#141714]">سجل الطلبات الزمني الكامل</h3>
               </div>
               <Badge variant="outline" className="text-[11px] tabular-nums">
                 {insights.orders.length.toLocaleString('en-US')} سجل
@@ -502,7 +502,7 @@ export default function CustomerProfileDrawer({
             </div>
 
             {insights.orders.length === 0 ? (
-              <p className="py-6 text-center text-xs text-slate-400">
+              <p className="py-6 text-center text-xs text-[#8A9287]">
                 لا توجد طلبات مسجلة في السجل الحالي لهذا العميل.
               </p>
             ) : (
@@ -515,29 +515,29 @@ export default function CustomerProfileDrawer({
                   return (
                     <div
                       key={order.id}
-                      className="rounded-xl border border-slate-200/70 bg-slate-50/50 p-3 space-y-2 hover:border-slate-300 transition-colors"
+                      className="rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] p-3.5 space-y-2 hover:border-[#CBE59E] transition-colors"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-slate-900 tabular-nums">
+                          <span className="text-xs font-bold text-[#141714] tabular-nums">
                             {order.order_number}
                           </span>
                           <OrderStatusBadge status={order.status} />
-                          <span className="text-[11px] text-slate-500">{dateDisplay}</span>
+                          <span className="text-[11px] text-[#5C635A]">{dateDisplay}</span>
                         </div>
-                        <span className="text-xs font-bold text-emerald-700 tabular-nums tracking-tight">
+                        <span className="text-xs font-extrabold text-[#3F6610] tabular-nums tracking-tight">
                           {formatEGPCurrency(order.price)}
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
-                        <span className="font-semibold text-slate-800">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C635A]">
+                        <span className="font-bold text-[#141714]">
                           {order.package || ORDER_MODE_LABELS[order.order_mode]}
                         </span>
-                        <span className="rounded-full bg-white border border-slate-200/80 px-2 py-0.5 text-[11px] font-medium tabular-nums">
+                        <span className="rounded-full bg-white border border-[#E5E7DF] px-2.5 py-0.5 text-[11px] font-medium tabular-nums">
                           {mealCount.toLocaleString('en-US')} وجبة
                         </span>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-[#8A9287]">
                           {SOURCE_ICONS[order.source]} {SOURCE_LABELS[order.source]}
                         </span>
                       </div>
@@ -547,13 +547,13 @@ export default function CustomerProfileDrawer({
                           {orderMeals.slice(0, 5).map((m, idx) => (
                             <span
                               key={`${m.customizationKey}-${idx}`}
-                              className="rounded bg-white border border-slate-200/70 px-2 py-0.5 text-[11px] text-slate-600"
+                              className="rounded-full bg-white border border-[#E5E7DF] px-2.5 py-0.5 text-[11px] text-[#5C635A]"
                             >
                               {m.label}
                             </span>
                           ))}
                           {orderMeals.length > 5 && (
-                            <span className="px-1.5 py-0.5 text-[11px] text-slate-400 tabular-nums">
+                            <span className="px-1.5 py-0.5 text-[11px] text-[#8A9287] tabular-nums">
                               +{orderMeals.length - 5} أخرى
                             </span>
                           )}
@@ -561,7 +561,7 @@ export default function CustomerProfileDrawer({
                       )}
 
                       {order.notes && (
-                        <p className="text-[11px] text-amber-800 bg-amber-50/60 rounded px-2 py-1">
+                        <p className="text-[11px] text-[#9A5B04] bg-[#FEF7E6] border border-[#F5D08A] rounded-xl px-2.5 py-1">
                           ملاحظة: {order.notes}
                         </p>
                       )}

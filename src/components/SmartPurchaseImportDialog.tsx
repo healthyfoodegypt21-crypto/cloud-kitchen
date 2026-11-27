@@ -496,7 +496,7 @@ export default function SmartPurchaseImportDialog({
                         dir="auto"
                       />
                       {line.itemId && line.matchConfidence < 1 && item && (
-                        <p className="text-xs font-medium text-emerald-700">
+                        <p className="text-xs font-medium text-[#3F6610]">
                           تم التعرف تلقائياً على الصنف المسجل «{item.name}» لمنع التكرار — راجع لو مختلف
                         </p>
                       )}
@@ -518,10 +518,10 @@ export default function SmartPurchaseImportDialog({
                           type="button"
                           variant="outline"
                           size="sm"
-                          className="mt-1 h-8 gap-1.5 text-xs border-emerald-200 bg-emerald-50/50 text-emerald-900 hover:bg-emerald-100/60"
+                          className="mt-1 h-8 gap-1.5 text-xs border-[#CBE59E] bg-[#EDF7DC] text-[#3F6610] hover:bg-[#E2F2C8]"
                           onClick={() => { setCategoryDialogLineId(line.id); setCategoryDraft(line.category !== 'other' ? line.category : suggestCategory(line.sourceName)); }}
                         >
-                          <Sparkles className="h-3 w-3 text-emerald-600" />
+                          <Sparkles className="h-3 w-3 text-[#6FA524]" />
                           <span>
                             صنف جديد · الفئة التلقائية: <strong>{resolveCategoryLabel(line.category || suggestCategory(line.sourceName))}</strong> (تعديل)
                           </span>
@@ -619,16 +619,16 @@ export default function SmartPurchaseImportDialog({
           <Textarea id="smart-purchase-notes" rows={2} value={notes} onChange={(event) => setNotes(event.target.value)} />
         </div>
 
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 text-right">
+        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#CBE59E] bg-[#EDF7DC]/60 p-3.5 text-right">
           <input
             type="checkbox"
-            className="mt-1 h-4 w-4 accent-emerald-600"
+            className="mt-1 h-4 w-4 accent-[#82BD2F]"
             checked={autoReceive}
             onChange={(event) => setAutoReceive(event.target.checked)}
           />
           <div className="space-y-0.5 text-xs">
-            <div className="font-bold text-emerald-950">إضافة الكميات إلى رصيد المخزون المتاح فوراً عند الحفظ</div>
-            <p className="text-emerald-800/90">
+            <div className="font-bold text-[#3F6610]">إضافة الكميات إلى رصيد المخزون المتاح فوراً عند الحفظ</div>
+            <p className="text-[#3F6610]/90">
               يتم إيداع الأصناف وتحديث الكمية المتاحة ومتوسط التكلفة في المخزن المركزي تلقائياً. ألغِ التحديد فقط إذا كانت البضاعة لم تصل للمخزن بعد.
             </p>
           </div>

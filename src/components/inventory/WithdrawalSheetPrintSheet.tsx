@@ -185,7 +185,7 @@ export default function WithdrawalSheetPrintSheet({
         <tbody>
           {rows.map((_, index) => (
             <tr key={`row-${index}`}>
-              <td className="withdrawal-sheet-num text-slate-500 font-mono">{index + 1}</td>
+              <td className="withdrawal-sheet-num text-[#5C635A] font-mono">{index + 1}</td>
               {/* سطر لكتابة اسم الصنف */}
               <td className="withdrawal-sheet-item"></td>
               {/* سطر لكتابة الوحدة */}

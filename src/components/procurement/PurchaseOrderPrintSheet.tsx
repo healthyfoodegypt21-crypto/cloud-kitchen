@@ -233,7 +233,7 @@ export default function PurchaseOrderPrintSheet({
               <td className="po-col-stock font-bold">
                 {item.onHand} {item.usageUnit}
               </td>
-              <td className="po-col-min text-slate-600">
+              <td className="po-col-min text-[#5C635A]">
                 {item.minStock} {item.usageUnit}
               </td>
               {/* سطر لكتابة الكمية المشتراة فعلياً */}
@@ -248,13 +248,13 @@ export default function PurchaseOrderPrintSheet({
           {/* Blank ruled rows for handwriting any additional or needed items */}
           {blankRows.map((_, i) => (
             <tr key={`blank-${i}`}>
-              <td className="po-col-num text-slate-400 font-mono">{shortages.length + i + 1}</td>
+              <td className="po-col-num text-[#8A9287] font-mono">{shortages.length + i + 1}</td>
               {/* سطر لكتابة اسم الصنف بخط اليد */}
               <td className="po-col-item"></td>
               {/* سطر لكتابة الوحدة بخط اليد */}
               <td className="po-col-unit"></td>
-              <td className="po-col-stock text-slate-300">-</td>
-              <td className="po-col-min text-slate-300">-</td>
+              <td className="po-col-stock text-[#D2D6C8]">-</td>
+              <td className="po-col-min text-[#D2D6C8]">-</td>
               {/* سطر لكتابة الكمية المشتراة */}
               <td className="po-col-qty"></td>
               {/* سطر لكتابة سعر الوحدة */}

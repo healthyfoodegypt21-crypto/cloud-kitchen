@@ -24,10 +24,10 @@ export default function ProcurementPriceAlert({ itemName, currentPrice, previous
     <div
       role="status"
       dir="rtl"
-      className={`flex items-start gap-2 rounded-lg border p-2 text-xs ${
+      className={`flex items-start gap-2 rounded-xl border p-2.5 text-xs ${
         increased
-          ? 'border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100'
-          : 'border-sky-300 bg-sky-50 text-sky-950 dark:border-sky-800 dark:bg-sky-950/30 dark:text-sky-100'
+          ? 'border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6] text-[#9A5B04]'
+          : 'border-[#C7DBFE] bg-[#EEF4FF] text-[#1D4ED8]'
       }`}
     >
       <Icon className="mt-0.5 h-4 w-4 shrink-0" />

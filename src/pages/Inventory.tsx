@@ -495,38 +495,38 @@ export default function Inventory({ brands, brandsLoading, hub }: { brands: Bran
     {canManage && (
       <AppLayoutHeaderPortal>
         <div className="flex flex-wrap items-center gap-1.5">
-          <Button size="sm" variant="outline" className="h-9 text-xs font-semibold gap-1.5 rounded-lg" onClick={() => setSheetDialogOpen(true)}>
-            <Printer className="h-3.5 w-3.5" />ورقة مسحوبات
+          <Button size="sm" variant="dark" className="text-xs font-semibold gap-1.5" onClick={() => setSheetDialogOpen(true)}>
+            <Printer className="h-3.5 w-3.5 text-[#96D43B]" />ورقة مسحوبات
           </Button>
-          <Button size="sm" variant="outline" className="h-9 text-xs font-semibold gap-1.5 rounded-lg" onClick={() => { setWithdrawalInitialMethod('manual'); setMode('withdrawal'); }}>
-            <ArrowUpFromLine className="h-3.5 w-3.5" />سحب من المخزن
+          <Button size="sm" variant="outline" className="text-xs font-semibold gap-1.5" onClick={() => { setWithdrawalInitialMethod('manual'); setMode('withdrawal'); }}>
+            <ArrowUpFromLine className="h-3.5 w-3.5 text-[#6FA524]" />سحب من المخزن
           </Button>
-          <Button size="sm" variant="outline" className="h-9 text-xs font-semibold gap-1.5 rounded-lg" onClick={() => setMode('movement')}>
+          <Button size="sm" variant="outline" className="text-xs font-semibold gap-1.5" onClick={() => setMode('movement')}>
             <Plus className="h-3.5 w-3.5" />حركة مخزون
           </Button>
-          <Button size="sm" variant="outline" className="h-9 text-xs font-semibold gap-1.5 rounded-lg" onClick={() => setMode('directPurchase')}>
-            <WalletCards className="h-3.5 w-3.5" />شراء مباشر
+          <Button size="sm" variant="outline" className="text-xs font-semibold gap-1.5" onClick={() => setMode('directPurchase')}>
+            <WalletCards className="h-3.5 w-3.5 text-[#141714]" />شراء مباشر
           </Button>
-          <Button size="sm" className="h-9 text-xs font-semibold gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white" onClick={() => setMode('purchase')}>
+          <Button size="sm" className="text-xs font-bold gap-1.5" onClick={() => setMode('purchase')}>
             <ShoppingCart className="h-3.5 w-3.5" />طلب شراء
           </Button>
         </div>
       </AppLayoutHeaderPortal>
     )}
 
-    <Card className="p-4 flex flex-wrap items-center justify-between gap-3">
+    <Card className="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
       <div className="flex flex-wrap items-center gap-2.5">
-        <span className="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-200/60 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 tabular-nums">
+        <span className="inline-flex items-center rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-3 py-0.5 text-xs font-bold text-[#3F6610] tabular-nums">
           {hub.name} · يخدم {hub.brandIds.length.toLocaleString('en-US')} علامات تجارية
         </span>
-        <span className="text-xs text-slate-500">رصيد واحد مشترك للعلامات، مع تسجيل سحب الوجبات المشتركة من المخزن.</span>
+        <span className="text-xs text-[#5C635A]">رصيد واحد مشترك للعلامات، مع تسجيل سحب الوجبات المشتركة من المخزن.</span>
         {hub.brandIds.length > 1 && hub.brandIds.map((id) => (
           <Badge key={id} variant="outline" className="text-[11px]">{brands.find((brand) => brand.id === id)?.name ?? 'علامة مرتبطة بالمخزن'}</Badge>
         ))}
       </div>
       {canManage && (
-        <Button size="sm" variant="ghost" className="h-8 text-xs font-medium text-slate-600 hover:text-slate-900 gap-1.5" onClick={() => void runSubmit(generateAlerts)} disabled={submitting}>
-          <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />توليد التنبيهات
+        <Button size="sm" variant="ghost" className="h-9 text-xs font-semibold gap-1.5" onClick={() => void runSubmit(generateAlerts)} disabled={submitting}>
+          <AlertTriangle className="h-3.5 w-3.5 text-[#D97706]" />توليد التنبيهات
         </Button>
       )}
     </Card>
@@ -545,7 +545,7 @@ export default function Inventory({ brands, brandsLoading, hub }: { brands: Bran
           <div className="grid gap-3">
             <div className="space-y-1">
               <Label className="text-xs font-semibold">الصنف</Label>
-              <select className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm" value={line.itemId} onChange={(event) => { const item = items.find((entry) => entry.id === event.target.value); setLine((current) => ({ ...current, itemId: event.target.value, inputUnit: item?.purchaseUnit || 'kg', unitCost: String(item?.lastPurchasePrice || (item ? item.averageCost * item.conversionFactor : 0)), locationName: item?.locationName || locations[0]?.code || 'main' })); }}>
+              <select className="h-11 w-full rounded-xl border border-[#DCE0D5] bg-white px-3 text-sm" value={line.itemId} onChange={(event) => { const item = items.find((entry) => entry.id === event.target.value); setLine((current) => ({ ...current, itemId: event.target.value, inputUnit: item?.purchaseUnit || 'kg', unitCost: String(item?.lastPurchasePrice || (item ? item.averageCost * item.conversionFactor : 0)), locationName: item?.locationName || locations[0]?.code || 'main' })); }}>
                 <option value="">اختر الصنف</option>
                 {items.filter((item) => item.status === 'active').map((item) => <option key={item.id} value={item.id}>{item.name} — {getUnitLabel(item.purchaseUnit)}</option>)}
               </select>
@@ -562,7 +562,7 @@ export default function Inventory({ brands, brandsLoading, hub }: { brands: Bran
               <div className="space-y-1">
                 <Label className="text-xs font-semibold">الوحدة</Label>
                 <select
-                  className="h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold"
+                  className="h-11 w-full rounded-xl border border-[#DCE0D5] bg-white px-2.5 text-xs font-semibold"
                   value={line.inputUnit || selectedItem?.purchaseUnit || 'kg'}
                   disabled={!selectedItem}
                   onChange={(e) => setLine((current) => ({ ...current, inputUnit: e.target.value }))}
@@ -606,7 +606,7 @@ export default function Inventory({ brands, brandsLoading, hub }: { brands: Bran
           </div>
           <Textarea value={notes} onChange={(event) => setNotes(event.target.value)} placeholder="ملاحظات اختيارية" />
           <div className="flex gap-2 pt-2">
-            <Button className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white" onClick={() => void runSubmit(submitStoreDirectPurchase)} disabled={submitting}>
+            <Button className="flex-1" onClick={() => void runSubmit(submitStoreDirectPurchase)} disabled={submitting}>
               {submitting ? <Loader2 className="ml-2 h-4 w-4 animate-spin" /> : <WalletCards className="ml-2 h-4 w-4" />}تسجيل الشراء
             </Button>
             <Button variant="outline" onClick={reset} disabled={submitting}>إلغاء</Button>
@@ -616,19 +616,20 @@ export default function Inventory({ brands, brandsLoading, hub }: { brands: Bran
     </Sheet>
 
     {pendingReceipts > 0 && (
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sky-300 bg-sky-50/70 p-3.5 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#C7DBFE] bg-[#EEF4FF] p-4 text-sm">
         <div className="space-y-0.5">
-          <div className="font-bold text-sky-950">
+          <div className="font-bold text-[#1D4ED8]">
             يوجد {pendingReceipts.toLocaleString('en-US')} شحنة مشتريات بانتظار اعتماد الاستلام في المخزن
           </div>
-          <p className="text-xs text-sky-800">
+          <p className="text-xs text-[#1D4ED8]/85">
             الشحنات الآجلة الاستلام لا تدخل في «المتاح / الرصيد» إلا بعد تأكيد استلامها بالمخزن.
           </p>
         </div>
         {canManage && activeTab !== 'activity' && (
           <Button
             size="sm"
-            className="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs"
+            variant="dark"
+            className="font-bold text-xs"
             onClick={() => setActiveTab('activity')}
           >
             مراجعة واستلام الشحنات الآن
@@ -639,25 +640,25 @@ export default function Inventory({ brands, brandsLoading, hub }: { brands: Bran
 
     <Tabs value={activeTab} onValueChange={setActiveTab} dir="rtl" className="space-y-4">
       <div className="overflow-x-auto pb-1">
-        <TabsList className="inline-flex h-auto min-w-full sm:min-w-0 justify-start gap-1 rounded-xl border border-slate-200/80 bg-white p-1">
-          <TabsTrigger value="overview" className="rounded-lg text-xs font-semibold data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700">نظرة عامة</TabsTrigger>
-          <TabsTrigger value="items" className="rounded-lg text-xs font-semibold data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700 tabular-nums">الأصناف ({items.length.toLocaleString('en-US')})</TabsTrigger>
-          <TabsTrigger value="activity" className="rounded-lg text-xs font-semibold data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700 gap-1.5">
+        <TabsList className="inline-flex h-auto min-w-full sm:min-w-0 justify-start gap-1 rounded-xl bg-[#EAECE4] p-1">
+          <TabsTrigger value="overview" className="rounded-lg text-xs font-semibold">نظرة عامة</TabsTrigger>
+          <TabsTrigger value="items" className="rounded-lg text-xs font-semibold tabular-nums">الأصناف ({items.length.toLocaleString('en-US')})</TabsTrigger>
+          <TabsTrigger value="activity" className="rounded-lg text-xs font-semibold gap-1.5">
             <span>الحركات والجرد</span>
             {pendingReceipts > 0 && (
-              <Badge className="bg-sky-600 text-white text-[10px] px-1.5 py-0 tabular-nums">{pendingReceipts}</Badge>
+              <span className="rounded-full bg-[#82BD2F] text-[#141714] text-[10px] font-extrabold px-2 py-0.5 tabular-nums">{pendingReceipts}</span>
             )}
           </TabsTrigger>
-          <TabsTrigger value="fefo" className="rounded-lg text-xs font-semibold data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700">الصلاحية (FEFO)</TabsTrigger>
-          <TabsTrigger value="reports" className="rounded-lg text-xs font-semibold data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700">التقارير</TabsTrigger>
-          <TabsTrigger value="audit" className="rounded-lg text-xs font-semibold data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700">سجل التدقيق</TabsTrigger>
+          <TabsTrigger value="fefo" className="rounded-lg text-xs font-semibold">الصلاحية (FEFO)</TabsTrigger>
+          <TabsTrigger value="reports" className="rounded-lg text-xs font-semibold">التقارير</TabsTrigger>
+          <TabsTrigger value="audit" className="rounded-lg text-xs font-semibold">سجل التدقيق</TabsTrigger>
         </TabsList>
       </div>
     <TabsContent value="overview" className="space-y-4">
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 items-stretch">
       <SummaryCard title="أصناف نشطة" value={items.filter((item) => item.status === 'active').length.toLocaleString('en-US')} detail="كتالوج المخزن الموحد" />
       <SummaryCard title="تحتاج إعادة طلب" value={lowStockCount.toLocaleString('en-US')} detail="وصلت إلى حد إعادة الطلب" emphasis={lowStockCount > 0} />
-      <SummaryCard title="قيمة الرصيد" value={formatEGPCurrency(inventoryValue)} detail="إجمالي الرصيد × متوسط التكلفة" />
+      <SummaryCard title="قيمة الرصيد" value={formatEGPCurrency(inventoryValue)} detail="إجمالي الرصيد × متوسط التكلفة" featured />
       <SummaryCard title="صرف اليوم" value={formatEGPCurrency(todayWithdrawalValue)} detail={`${pendingReceipts.toLocaleString('en-US')} مشتريات تنتظر الاستلام`} />
     </div>
 
@@ -704,19 +705,19 @@ export default function Inventory({ brands, brandsLoading, hub }: { brands: Bran
 
     {canManage && countApprovals.length > 0 && <section><div className="mb-3 flex items-center justify-between"><div><h2 className="text-xl font-bold">جرد بانتظار اعتماد مستقل</h2><p className="text-sm text-muted-foreground">لا تتغير الأرصدة إلا بعد اعتماد مستخدم مختلف عن مُعدّ الجرد، ويُطلب إعادة العد إذا تحرك المخزون بعده.</p></div><Badge variant="secondary">{countApprovals.length}</Badge></div><div className="grid gap-3">{countApprovals.map((count) => <Card key={count.id} className="border-primary/20"><CardContent className="space-y-3 p-4"><div className="flex flex-wrap items-start justify-between gap-3"><div><strong>{count.countNo}</strong><p className="text-sm text-muted-foreground">أُعد بواسطة {count.countedBy === user?.id ? 'أنت' : count.countedBy || 'مستخدم غير معروف'} — {new Date(count.countedAt).toLocaleString('en-US')}</p>{count.notes && <p className="text-sm">{count.notes}</p>}</div><div className="flex gap-2"><Button size="sm" onClick={() => void runSubmit(() => reviewCount(count.id, true))} disabled={submitting || count.countedBy === user?.id}><Check className="ml-1 h-4 w-4" />اعتماد</Button><Button size="sm" variant="outline" className="text-destructive" onClick={() => void runSubmit(() => reviewCount(count.id, false))} disabled={submitting || count.countedBy === user?.id}><X className="ml-1 h-4 w-4" />رفض</Button></div></div><div className="overflow-x-auto"><table className="w-full min-w-[36rem] text-sm"><thead><tr className="border-b text-right text-muted-foreground"><th className="p-2">الصنف</th><th className="p-2">الموقع</th><th className="p-2">الرصيد الدفتري</th><th className="p-2">الفعلي</th><th className="p-2">الفرق</th></tr></thead><tbody>{count.lines.map((entry) => <tr key={entry.id} className="border-b last:border-0"><td className="p-2">{entry.itemName}</td><td className="p-2">{entry.locationName}</td><td className="p-2">{entry.bookQuantity}</td><td className="p-2">{entry.physicalQuantity}</td><td className="p-2 font-semibold">{entry.variance > 0 ? '+' : ''}{entry.variance}</td></tr>)}</tbody></table></div></CardContent></Card>)}</div></section>}
 
-    {alerts.length > 0 && <Alert className="border-amber-300 bg-amber-50"><AlertTriangle className="h-4 w-4" /><AlertTitle>تنبيهات المخزون</AlertTitle><AlertDescription>{alerts.slice(0, 4).map((alert) => <p key={alert.id}>{alert.title}: {alert.description}</p>)}</AlertDescription></Alert>}
+    {alerts.length > 0 && <Alert className="rounded-[20px] border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6] text-[#9A5B04] [&>svg]:text-[#D97706]"><AlertTriangle className="h-4 w-4" /><AlertTitle>تنبيهات المخزون</AlertTitle><AlertDescription>{alerts.slice(0, 4).map((alert) => <p key={alert.id}>{alert.title}: {alert.description}</p>)}</AlertDescription></Alert>}
     </TabsContent>
 
     <TabsContent value="items" className="space-y-4">
-    <div className="flex flex-col gap-3 rounded-xl border bg-card p-3 sm:flex-row sm:items-center sm:justify-between">
-      <div className="relative w-full sm:max-w-sm"><Search className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><Input className="pr-9" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ابحث باسم الصنف أو الكود" aria-label="بحث الأصناف" /></div>
+    <div className="flex flex-col gap-3 rounded-[20px] border border-[#E5E7DF] bg-white p-4 sm:flex-row sm:items-center sm:justify-between shadow-[0_2px_12px_rgba(20,23,20,0.03)]">
+      <div className="relative w-full sm:max-w-sm"><Search className="absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9287]" /><Input className="pr-10" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ابحث باسم الصنف أو الكود" aria-label="بحث الأصناف" /></div>
       <BarcodeInput onScan={(code) => setQuery(code)} placeholder="امسح الباركود لاختيار الصنف" />
-      <div className="flex flex-wrap gap-2"><select aria-label="تصفية حسب الفئة" className="h-10 rounded-md border bg-background px-3" value={category} onChange={(event) => setCategory(event.target.value)}><option value="all">كل الفئات</option>{categories.map((entry) => <option key={entry.id} value={entry.code}>{entry.name_ar}</option>)}</select>{canManage && <><Button variant="outline" onClick={() => setSheetDialogOpen(true)}><Printer className="ml-2 h-4 w-4" />ورقة مسحوبات</Button><Button variant="outline" onClick={() => setMode('category')}><Plus className="ml-2 h-4 w-4" />فئة جديدة</Button><Button onClick={() => setMode('item')}><PackagePlus className="ml-2 h-4 w-4" />إضافة صنف</Button></>}</div>
+      <div className="flex flex-wrap gap-2"><select aria-label="تصفية حسب الفئة" className="h-11 rounded-xl border border-[#DCE0D5] bg-white px-3.5 text-sm" value={category} onChange={(event) => setCategory(event.target.value)}><option value="all">كل الفئات</option>{categories.map((entry) => <option key={entry.id} value={entry.code}>{entry.name_ar}</option>)}</select>{canManage && <><Button variant="dark" onClick={() => setSheetDialogOpen(true)}><Printer className="ml-1.5 h-4 w-4 text-[#96D43B]" />ورقة مسحوبات</Button><Button variant="outline" onClick={() => setMode('category')}><Plus className="ml-1.5 h-4 w-4" />فئة جديدة</Button><Button onClick={() => setMode('item')}><PackagePlus className="ml-1.5 h-4 w-4" />إضافة صنف</Button></>}</div>
     </div>
     <Card className="overflow-hidden">
       <div className="overflow-x-auto"><table className="w-full min-w-[800px] text-sm">
-        <thead className="bg-muted/50 text-right text-muted-foreground"><tr><th className="p-3 font-medium">الصنف</th><th className="p-3 font-medium">المتاح / الرصيد</th><th className="p-3 font-medium">حد الطلب</th><th className="p-3 font-medium">متوسط التكلفة</th><th className="p-3 font-medium">الحالة</th><th className="p-3 font-medium">الإجراءات</th></tr></thead>
-        <tbody className="divide-y">{visibleItems.map((item) => {
+        <thead className="bg-[#F7F8F4] text-right text-[12px] font-bold text-[#5C635A] border-b border-[#E5E7DF]"><tr><th className="px-4 py-3.5">الصنف</th><th className="px-4 py-3.5">المتاح / الرصيد</th><th className="px-4 py-3.5">حد الطلب</th><th className="px-4 py-3.5">متوسط التكلفة</th><th className="px-4 py-3.5">الحالة</th><th className="px-4 py-3.5">الإجراءات</th></tr></thead>
+        <tbody>{visibleItems.map((item) => {
           const low = item.status === 'active' && item.minStock > 0 && item.availableQuantity <= item.minStock;
           const unitSpec = {
             purchaseUnit: item.purchaseUnit,
@@ -727,36 +728,36 @@ export default function Inventory({ brands, brandsLoading, hub }: { brands: Bran
           };
           const eqHint = formatEquivalentStockHint(item.availableQuantity, unitSpec);
           const unitSpecSummary = formatItemUnitSummary(unitSpec);
-          return <tr key={item.id} className="transition-colors hover:bg-muted/30">
-            <td className="p-3">
-              <div className="font-semibold">{item.name}</div>
-              <div className="text-xs text-muted-foreground">
+          return <tr key={item.id} className="border-b border-[#EFF1EB] last:border-0 transition-colors hover:bg-[#F7FBF0]">
+            <td className="px-4 py-3.5">
+              <div className="font-bold text-[#141714]">{item.name}</div>
+              <div className="text-xs text-[#5C635A]">
                 {item.code} · {categories.find((entry) => entry.code === item.category)?.name_ar ?? item.category}
                 {unitSpecSummary ? ` · ${unitSpecSummary}` : ''}
               </div>
             </td>
-            <td className="p-3">
-              <div className="font-semibold tabular-nums">{item.availableQuantity} {getUnitLabel(item.unit)}</div>
-              <div className="text-xs text-muted-foreground tabular-nums">
+            <td className="px-4 py-3.5">
+              <div className="font-bold text-[#141714] tabular-nums">{item.availableQuantity} {getUnitLabel(item.unit)}</div>
+              <div className="text-xs text-[#5C635A] tabular-nums">
                 {eqHint ? `يعادل ${eqHint} · ` : ''}محجوز {item.reservedQuantity}
               </div>
             </td>
-            <td className="p-3 tabular-nums">{item.minStock} {getUnitLabel(item.unit)}</td><td className="p-3 tabular-nums">{formatEGPCurrency(item.averageCost)} <span className="text-xs text-muted-foreground">/ {getUnitLabel(item.unit)}</span></td>
-            <td className="p-3"><Badge variant={item.status === 'inactive' ? 'outline' : low ? 'destructive' : 'secondary'}>{item.status === 'inactive' ? 'مؤرشف' : low ? 'إعادة طلب' : 'متاح'}</Badge></td>
-            <td className="p-3"><div className="flex items-center gap-1">{canManage && <>
+            <td className="px-4 py-3.5 tabular-nums text-[#5C635A]">{item.minStock} {getUnitLabel(item.unit)}</td><td className="px-4 py-3.5 tabular-nums font-bold text-[#141714]">{formatEGPCurrency(item.averageCost)} <span className="text-xs font-normal text-[#5C635A]">/ {getUnitLabel(item.unit)}</span></td>
+            <td className="px-4 py-3.5"><Badge variant={item.status === 'inactive' ? 'outline' : low ? 'destructive' : 'success'}>{item.status === 'inactive' ? 'مؤرشف' : low ? 'إعادة طلب' : 'متاح'}</Badge></td>
+            <td className="px-4 py-3.5"><div className="flex items-center gap-1">{canManage && <>
               <Button size="icon" variant="ghost" aria-label={`تعديل ${item.name}`} title="تعديل" onClick={() => startEditItem(item)}><Pencil className="h-4 w-4" /></Button>
               <Button size="icon" variant="ghost" aria-label={`سحب ${item.name} من المخزن`} title="سحب من المخزن" onClick={() => { setLine({ itemId: item.id, quantity: '', unitCost: '', locationName: item.locationName, reason: '', batchNo: '', expiryDate: '' }); setMode('withdrawal'); }}><ArrowUpFromLine className="h-4 w-4" /></Button>
               <Button size="icon" variant="ghost" aria-label={`طلب ${item.name}`} title="طلب شراء" onClick={() => startPurchaseRequest(item)}><ShoppingCart className="h-4 w-4" /></Button>
               <Button size="icon" variant="ghost" aria-label={`جرد ${item.name}`} title="بدء جرد" onClick={() => { const balance = item.balances.find((entry) => entry.locationName === item.locationName); setLine({ itemId: item.id, quantity: String(balance?.onHand ?? item.onHand), unitCost: '', locationName: item.locationName, reason: '', batchNo: '', expiryDate: '' }); setMode('count'); }}><ClipboardCheck className="h-4 w-4" /></Button>
-              <Button size="icon" variant="ghost" aria-label={`دمج ${item.name} مع صنف آخر`} title="دمج صنف مكرر مع صنف أساسي" disabled={submitting} onClick={() => openMergeDialog(item)}><GitMerge className="h-4 w-4 text-sky-600" /></Button>
+              <Button size="icon" variant="ghost" aria-label={`دمج ${item.name} مع صنف آخر`} title="دمج صنف مكرر مع صنف أساسي" disabled={submitting} onClick={() => openMergeDialog(item)}><GitMerge className="h-4 w-4 text-[#1D4ED8]" /></Button>
               <Button size="icon" variant="ghost" aria-label={`${item.status === 'active' ? 'أرشفة' : 'تفعيل'} ${item.name}`} title={item.status === 'active' ? 'أرشفة' : 'تفعيل'} disabled={submitting} onClick={() => void runSubmit(() => toggleItemStatus(item))}><span className="text-xs">{item.status === 'active' ? 'أر' : 'فع'}</span></Button>
-              <Button size="icon" variant="ghost" className="text-destructive" aria-label={`حذف ${item.name}`} title="حذف" disabled={submitting} onClick={() => void runSubmit(() => deleteItem(item))}><Trash2 className="h-4 w-4" /></Button>
+              <Button size="icon" variant="ghost" className="text-[#B42318] hover:bg-[#FDF0EF] hover:text-[#B42318]" aria-label={`حذف ${item.name}`} title="حذف" disabled={submitting} onClick={() => void runSubmit(() => deleteItem(item))}><Trash2 className="h-4 w-4" /></Button>
             </>}</div></td>
           </tr>;
         })}</tbody>
       </table></div>
-      {visibleItems.length === 0 && <div className="p-10 text-center"><p className="font-medium">لا توجد أصناف مطابقة</p><p className="mt-1 text-sm text-muted-foreground">غيّر البحث أو الفئة، أو أضف صنفًا جديدًا.</p></div>}
-      <div className="border-t px-3 py-2 text-xs text-muted-foreground">عرض {visibleItems.length} من {items.length} صنف في المخزن المركزي</div>
+      {visibleItems.length === 0 && <div className="p-10 text-center"><p className="font-bold text-[#141714]">لا توجد أصناف مطابقة</p><p className="mt-1 text-sm text-[#5C635A]">غيّر البحث أو الفئة، أو أضف صنفًا جديدًا.</p></div>}
+      <div className="border-t border-[#EFF1EB] bg-[#FAFAF7] px-4 py-2.5 text-xs text-[#5C635A]">عرض {visibleItems.length} من {items.length} صنف في المخزن المركزي</div>
     </Card>
 
     </TabsContent>
@@ -772,7 +773,7 @@ export default function Inventory({ brands, brandsLoading, hub }: { brands: Bran
           <CardTitle className="text-base">سجل المشتريات المستلمة والمودعة بالمخزن</CardTitle>
           <CardDescription>بيان كامل بالأصناف والكميات والأسعار التي دخلت رصيد المخزن المركزي.</CardDescription>
         </CardHeader>
-        <CardContent className="divide-y p-0">
+        <CardContent className="divide-y divide-[#EFF1EB] p-0">
           {purchaseRequests
             .filter((r) => r.status === 'approved' && r.lines.length > 0)
             .slice(0, 15)
@@ -781,25 +782,25 @@ export default function Inventory({ brands, brandsLoading, hub }: { brands: Bran
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <strong className="tabular-nums">{req.requestNo}</strong>
-                    <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-800 text-xs">
+                    <Badge variant="success" className="text-xs">
                       تم الإيداع بالمخزن
                     </Badge>
-                    <span className="text-xs text-muted-foreground">
-                      المورد: <strong>{req.supplierName || 'مشتريات نقدية'}</strong>
+                    <span className="text-xs text-[#5C635A]">
+                      المورد: <strong className="text-[#141714]">{req.supplierName || 'مشتريات نقدية'}</strong>
                     </span>
                     {req.purchaserName && (
-                      <span className="text-xs text-muted-foreground">
-                        · المشتري: <strong>{req.purchaserName}</strong>
+                      <span className="text-xs text-[#5C635A]">
+                        · المشتري: <strong className="text-[#141714]">{req.purchaserName}</strong>
                       </span>
                     )}
                     {req.invoiceNumber && (
-                      <span className="text-xs text-muted-foreground tabular-nums">
+                      <span className="text-xs text-[#5C635A] tabular-nums">
                         · فاتورة #{req.invoiceNumber}
                       </span>
                     )}
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-emerald-800 tabular-nums">
+                    <span className="font-extrabold text-[#3F6610] tabular-nums">
                       الإجمالي: {formatEGPCurrency(req.totalAmount ?? 0)}
                     </span>
                     {req.invoiceStoragePath && (
@@ -807,7 +808,7 @@ export default function Inventory({ brands, brandsLoading, hub }: { brands: Bran
                         type="button"
                         size="sm"
                         variant="outline"
-                        className="h-7 gap-1 text-xs"
+                        className="h-8 gap-1 text-xs"
                         onClick={() => void openInvoiceAttachment(req.invoiceStoragePath!)}
                       >
                         <FileText className="h-3 w-3" />
@@ -892,7 +893,6 @@ export default function Inventory({ brands, brandsLoading, hub }: { brands: Bran
             إلغاء
           </Button>
           <Button
-            className="bg-emerald-600 hover:bg-emerald-700 text-white"
             onClick={() => void runSubmit(confirmMergeItem)}
             disabled={submitting || !mergeTargetId}
           >
@@ -925,7 +925,7 @@ export default function Inventory({ brands, brandsLoading, hub }: { brands: Bran
             إلغاء
           </Button>
           <Button
-            className={countReviewModal?.approve ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-rose-600 hover:bg-rose-700 text-white'}
+            variant={countReviewModal?.approve ? 'default' : 'destructive'}
             onClick={() => void runSubmit(confirmReviewCount)}
             disabled={submitting}
           >
@@ -938,12 +938,21 @@ export default function Inventory({ brands, brandsLoading, hub }: { brands: Bran
   </div>;
 }
 
-function SummaryCard({ title, value, detail, emphasis = false }: { title: string; value: string; detail: string; emphasis?: boolean }) {
+function SummaryCard({ title, value, detail, emphasis = false, featured = false }: { title: string; value: string; detail: string; emphasis?: boolean; featured?: boolean }) {
+  if (featured) {
+    return (
+      <Card className="p-5 sm:p-6 flex flex-col justify-between h-full bg-[#1B2E16] border-[#4E7D1E] text-white">
+        <p className="text-[13px] font-semibold text-[#A7B0A4]">{title}</p>
+        <p className="text-[28px] leading-tight font-extrabold tabular-nums tracking-tight my-2 text-[#96D43B]">{value}</p>
+        <p className="text-[11px] text-[#A7B0A4]">{detail}</p>
+      </Card>
+    );
+  }
   return (
-    <Card className={`p-5 flex flex-col justify-between h-full ${emphasis ? 'border-amber-200/90 border-r-4 border-r-amber-500 bg-amber-50/40' : ''}`}>
-      <p className={`text-xs font-medium ${emphasis ? 'text-amber-900' : 'text-slate-500'}`}>{title}</p>
-      <p className={`text-2xl font-bold tabular-nums tracking-tight my-2 ${emphasis ? 'text-amber-950' : 'text-slate-900'}`}>{value}</p>
-      <p className={`text-[11px] ${emphasis ? 'text-amber-800/90' : 'text-slate-500'}`}>{detail}</p>
+    <Card className={`p-5 sm:p-6 flex flex-col justify-between h-full ${emphasis ? 'border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6]' : ''}`}>
+      <p className={`text-[13px] font-semibold ${emphasis ? 'text-[#9A5B04]' : 'text-[#5C635A]'}`}>{title}</p>
+      <p className={`text-[28px] leading-tight font-extrabold tabular-nums tracking-tight my-2 ${emphasis ? 'text-[#9A5B04]' : 'text-[#141714]'}`}>{value}</p>
+      <p className={`text-[11px] ${emphasis ? 'text-[#9A5B04]/90' : 'text-[#8A9287]'}`}>{detail}</p>
     </Card>
   );
 }
@@ -1048,11 +1057,11 @@ function ItemForm({ draft, setDraft, existingItems = [], editingItemId, categori
     <Field label="اسم الصنف" value={draft.name} onChange={handleNameChange} />
     <Field label="كود الصنف (اختياري)" value={draft.code} onChange={(value) => update('code', value)} />
     {duplicateCandidate && (
-      <div className="sm:col-span-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-950">
+      <div className="sm:col-span-2 rounded-xl border border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6] px-3.5 py-2.5 text-xs font-semibold text-[#9A5B04]">
         تنبيه ذكي: يوجد صنف مسجل بالفعل باسم «{duplicateCandidate.name}» (المتاح: {duplicateCandidate.availableQuantity} {getUnitLabel(duplicateCandidate.unit)}) — تَفادَ تسجيل اسمين لنفس الصنف.
       </div>
     )}
-    <div className="space-y-1"><Label>الفئة (تلقائي)</Label><select className="h-10 w-full rounded-md border bg-background px-3" value={draft.category} onChange={(event) => { setCategoryManuallySet(true); update('category', event.target.value); }}><option value="">اختر الفئة</option>{categories.map((category) => <option key={category.code} value={category.code}>{category.name_ar}</option>)}</select></div>
+    <div className="space-y-1"><Label>الفئة (تلقائي)</Label><select className="h-11 w-full rounded-xl border border-[#DCE0D5] bg-white px-3.5" value={draft.category} onChange={(event) => { setCategoryManuallySet(true); update('category', event.target.value); }}><option value="">اختر الفئة</option>{categories.map((category) => <option key={category.code} value={category.code}>{category.name_ar}</option>)}</select></div>
     <UnitField label="وحدة الشراء الأساسية (مثلاً كرتونة / جيركن / كجم)" value={draft.purchaseUnit} onChange={(value) => updateUnit('purchaseUnit', value)} />
     <UnitField label="وحدة التخزين والسحب بالمخزن (مثلاً طبق / كجم / لتر)" value={draft.usageUnit} onChange={(value) => updateUnit('usageUnit', value)} />
     <div className="space-y-1">
@@ -1064,8 +1073,8 @@ function ItemForm({ draft, setDraft, existingItems = [], editingItemId, categori
       <Input type="number" min="0.001" step="0.001" placeholder="مثال: الكرتونة = 10 أطباق" value={draft.conversionFactor} onChange={(event) => update('conversionFactor', event.target.value)} />
     </div>
     {isContainerUnit(draft.usageUnit) && (
-      <div className="space-y-1 sm:col-span-2 rounded-xl border border-emerald-200/80 bg-emerald-50/40 p-3">
-        <Label className="text-xs font-bold text-emerald-950">
+      <div className="space-y-1 sm:col-span-2 rounded-2xl border border-[#CBE59E] bg-[#EDF7DC]/60 p-3.5">
+        <Label className="text-xs font-bold text-[#3F6610]">
           صافي الوزن أو السعة للـ «{getUnitLabel(draft.usageUnit)}» الواحد (مثلاً: طبق 200 جرام، أو جيركن 4.24 كجم / 5 لتر)
         </Label>
         <div className="mt-1.5 flex gap-2">
@@ -1080,7 +1089,7 @@ function ItemForm({ draft, setDraft, existingItems = [], editingItemId, categori
           />
           <select
             aria-label="وحدة وزن أو سعة العبوة"
-            className="h-10 w-32 rounded-md border bg-white px-2.5 text-sm font-semibold"
+            className="h-11 w-32 rounded-xl border border-[#DCE0D5] bg-white px-2.5 text-sm font-semibold"
             value={draft.packSizeUnit}
             onChange={(event) => update('packSizeUnit', event.target.value as PackMetricUnit)}
           >
@@ -1090,13 +1099,13 @@ function ItemForm({ draft, setDraft, existingItems = [], editingItemId, categori
             <option value="l">لتر (l)</option>
           </select>
         </div>
-        <p className="mt-1 text-[11px] text-emerald-800">
+        <p className="mt-1 text-[11px] text-[#3F6610]">
           يتيح لك التبديل الذكي للشراء والسحب بالـ {getUnitLabel(draft.usageUnit)} أو {getUnitLabel(draft.purchaseUnit)} أو بالجرام/الكيلو/اللتر تلقائياً.
         </p>
       </div>
     )}
     {liveUnitSummary && (
-      <div className="sm:col-span-2 rounded-lg border border-sky-200 bg-sky-50/70 px-3 py-2 text-xs font-semibold text-sky-900 tabular-nums">
+      <div className="sm:col-span-2 rounded-xl border border-[#C7DBFE] bg-[#EEF4FF] px-3.5 py-2 text-xs font-semibold text-[#1D4ED8] tabular-nums">
         معادلة التحويل النشطة: {liveUnitSummary}
       </div>
     )}
@@ -1132,19 +1141,19 @@ function PurchaseRequestItemsTable({
   categoryNameByCode: Map<string, string>;
 }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-200/80 bg-white">
+    <div className="overflow-x-auto rounded-2xl border border-[#E5E7DF] bg-white">
       <table className="w-full min-w-[540px] text-right text-xs">
-        <thead className="border-b bg-slate-50 text-slate-600">
+        <thead className="border-b border-[#E5E7DF] bg-[#F7F8F4] text-[12px] font-bold text-[#5C635A]">
           <tr>
-            <th className="px-3 py-2 font-bold">الصنف المستلم</th>
-            <th className="px-3 py-2 font-bold">الفئة</th>
-            <th className="px-3 py-2 font-bold">الكمية والوحدة</th>
-            <th className="px-3 py-2 font-bold">سعر الوحدة</th>
-            <th className="px-3 py-2 font-bold">إجمالي الصنف</th>
-            <th className="px-3 py-2 font-bold">حالة الرصيد</th>
+            <th className="px-3.5 py-2.5">الصنف المستلم</th>
+            <th className="px-3.5 py-2.5">الفئة</th>
+            <th className="px-3.5 py-2.5">الكمية والوحدة</th>
+            <th className="px-3.5 py-2.5">سعر الوحدة</th>
+            <th className="px-3.5 py-2.5">إجمالي الصنف</th>
+            <th className="px-3.5 py-2.5">حالة الرصيد</th>
           </tr>
         </thead>
-        <tbody className="divide-y">
+        <tbody className="divide-y divide-[#EFF1EB]">
           {request.lines.map((line) => {
             const pUnitLbl = getUnitLabel(line.purchaseUnit || line.usageUnit || 'piece');
             const uUnitLbl = getUnitLabel(line.usageUnit || line.purchaseUnit || 'piece');
@@ -1155,28 +1164,28 @@ function PurchaseRequestItemsTable({
               ? categoryNameByCode.get(line.itemCategory) ?? line.itemCategory
               : '—';
             return (
-              <tr key={line.id} className="hover:bg-slate-50/60">
-                <td className="px-3 py-2 font-bold text-slate-900">{line.itemName}</td>
-                <td className="px-3 py-2 text-slate-600">{catLabel}</td>
-                <td className="px-3 py-2 font-semibold tabular-nums">
+              <tr key={line.id} className="hover:bg-[#F7FBF0] transition-colors">
+                <td className="px-3.5 py-2.5 font-bold text-[#141714]">{line.itemName}</td>
+                <td className="px-3.5 py-2.5 text-[#5C635A]">{catLabel}</td>
+                <td className="px-3.5 py-2.5 font-semibold tabular-nums">
                   {line.quantity} {pUnitLbl}
                   {factor !== 1 && uUnitLbl !== pUnitLbl && (
-                    <span className="mr-1 text-[11px] font-normal text-slate-500">
+                    <span className="mr-1 text-[11px] font-normal text-[#5C635A]">
                       (= {Math.round(line.quantity * factor * 1000) / 1000} {uUnitLbl})
                     </span>
                   )}
                 </td>
-                <td className="px-3 py-2 tabular-nums font-medium">{formatEGPCurrency(line.unitCost)}</td>
-                <td className="px-3 py-2 tabular-nums font-extrabold text-slate-900">
+                <td className="px-3.5 py-2.5 tabular-nums font-medium">{formatEGPCurrency(line.unitCost)}</td>
+                <td className="px-3.5 py-2.5 tabular-nums font-extrabold text-[#141714]">
                   {formatEGPCurrency(lineTotal)}
                 </td>
-                <td className="px-3 py-2">
+                <td className="px-3.5 py-2.5">
                   {request.status === 'approved' || line.receivedQuantity > 0 ? (
-                    <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-800 tabular-nums">
+                    <span className="inline-flex items-center rounded-full border border-[#CBE59E] bg-[#EDF7DC] px-2.5 py-0.5 text-[11px] font-bold text-[#3B630E] tabular-nums">
                       أُضيف +{stockAdded} {uUnitLbl}
                     </span>
                   ) : (
-                    <span className="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[11px] font-bold text-sky-800">
+                    <span className="inline-flex items-center rounded-full border border-[#C7DBFE] bg-[#EEF4FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8]">
                       بانتظار الاستلام
                     </span>
                   )}
@@ -1211,21 +1220,20 @@ function WarehouseNotificationCard({
     : 0;
 
   return (
-    <Card className={isPendingReceipt ? 'border-sky-300 bg-sky-50/20' : 'border-amber-300 bg-amber-50/15'}>
-      <CardContent className="space-y-3 p-4">
+    <Card className={isPendingReceipt ? 'border-[#C7DBFE] bg-[#EEF4FF]/30' : 'border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6]/50'}>
+      <CardContent className="space-y-3 p-4 sm:p-5">
         <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <strong className="text-base text-slate-900">{notification.title}</strong>
+              <strong className="text-base text-[#141714]">{notification.title}</strong>
               {linkedRequest && (
                 <Badge
-                  variant="outline"
-                  className={
+                  variant={
                     linkedRequest.status === 'approved'
-                      ? 'border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-bold'
+                      ? 'success'
                       : linkedRequest.status === 'purchased_pending_receipt'
-                        ? 'border-sky-300 bg-sky-50 text-sky-800 text-xs font-bold'
-                        : 'border-amber-300 bg-amber-50 text-amber-800 text-xs font-bold'
+                        ? 'info'
+                        : 'warning'
                   }
                 >
                   {linkedRequest.status === 'approved'
@@ -1236,34 +1244,34 @@ function WarehouseNotificationCard({
                 </Badge>
               )}
               {linkedRequest && (linkedRequest.totalAmount ?? 0) > 0 && (
-                <Badge className="bg-emerald-600 text-white text-xs font-extrabold tabular-nums">
+                <span className="inline-flex items-center rounded-full bg-[#141714] px-3 py-0.5 text-xs font-extrabold text-[#96D43B] tabular-nums">
                   إجمالي المشتريات: {formatEGPCurrency(linkedRequest.totalAmount ?? 0)}
-                </Badge>
+                </span>
               )}
             </div>
 
             {linkedRequest ? (
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#5C635A]">
                 <span className="tabular-nums">
-                  رقم العملية: <strong>{linkedRequest.requestNo}</strong>
+                  رقم العملية: <strong className="text-[#141714]">{linkedRequest.requestNo}</strong>
                 </span>
                 <span>
-                  المورد: <strong>{linkedRequest.supplierName || 'مشتريات نقدية مباشرة'}</strong>
+                  المورد: <strong className="text-[#141714]">{linkedRequest.supplierName || 'مشتريات نقدية مباشرة'}</strong>
                 </span>
                 {linkedRequest.purchaserName && (
                   <span>
-                    اشترى بواسطة: <strong>{linkedRequest.purchaserName}</strong>
+                    اشترى بواسطة: <strong className="text-[#141714]">{linkedRequest.purchaserName}</strong>
                   </span>
                 )}
                 {linkedRequest.paymentMethod && (
                   <span>
-                    السداد: <strong>{paymentMethodArabic(linkedRequest.paymentMethod)}</strong>
+                    السداد: <strong className="text-[#141714]">{paymentMethodArabic(linkedRequest.paymentMethod)}</strong>
                     {remainingDue > 0 ? ` (متبقي آجل: ${formatEGPCurrency(remainingDue)})` : ''}
                   </span>
                 )}
                 {linkedRequest.invoiceNumber && (
                   <span className="tabular-nums">
-                    فاتورة: <strong>#{linkedRequest.invoiceNumber}</strong>
+                    فاتورة: <strong className="text-[#141714]">#{linkedRequest.invoiceNumber}</strong>
                   </span>
                 )}
                 {linkedRequest.invoiceDate && (
@@ -1271,10 +1279,10 @@ function WarehouseNotificationCard({
                 )}
               </div>
             ) : (
-              <p className="text-sm text-muted-foreground">{notification.message}</p>
+              <p className="text-sm text-[#5C635A]">{notification.message}</p>
             )}
 
-            <p className="text-xs text-muted-foreground tabular-nums">
+            <p className="text-xs text-[#8A9287] tabular-nums">
               توقيت الإشعار: {new Date(notification.createdAt).toLocaleString('en-US')}
             </p>
           </div>
@@ -1296,7 +1304,8 @@ function WarehouseNotificationCard({
               <Button
                 type="button"
                 size="sm"
-                className="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold"
+                variant="dark"
+                className="text-xs font-bold"
                 onClick={onJumpToReceipt}
               >
                 مراجعة واستلام الآن

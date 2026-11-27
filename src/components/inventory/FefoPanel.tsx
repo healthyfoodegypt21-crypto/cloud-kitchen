@@ -88,7 +88,7 @@ export default function FefoPanel({ batches, items, onRecordWaste }: Props) {
       return <Badge variant="destructive">منتهي منذ {Math.abs(view.daysRemaining ?? 0)} يوم</Badge>;
     }
     if (view.state === 'soon') {
-      return <Badge className="bg-amber-500 text-white hover:bg-amber-500">متبقي {view.daysRemaining} يوم</Badge>;
+      return <Badge variant="warning">متبقي {view.daysRemaining} يوم</Badge>;
     }
     if (view.state === 'no-expiry') {
       return <Badge variant="secondary">بدون تاريخ صلاحية</Badge>;
@@ -99,34 +99,34 @@ export default function FefoPanel({ batches, items, onRecordWaste }: Props) {
   return (
     <section dir="rtl" className="space-y-4">
       <div>
-        <h2 className="text-xl font-bold">ترتيب الصرف بالصلاحية (FEFO)</h2>
-        <p className="text-sm text-muted-foreground">الدفعات مرتبة حسب الأقرب انتهاءً لكل صنف؛ اصرف الأقرب أولاً.</p>
+        <h2 className="text-xl font-bold text-[#141714]">ترتيب الصرف بالصلاحية (FEFO)</h2>
+        <p className="text-sm text-[#5C635A]">الدفعات مرتبة حسب الأقرب انتهاءً لكل صنف؛ اصرف الأقرب أولاً.</p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3.5 sm:grid-cols-3">
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-1"><PackageX className="h-4 w-4" /> دفعات منتهية</CardDescription>
-            <CardTitle className="text-2xl text-destructive">{expiredCount}</CardTitle>
+            <CardDescription className="flex items-center gap-1"><PackageX className="h-4 w-4 text-[#B42318]" /> دفعات منتهية</CardDescription>
+            <CardTitle className="text-2xl font-extrabold text-[#B42318]">{expiredCount}</CardTitle>
           </CardHeader>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-1"><CalendarClock className="h-4 w-4" /> تنتهي خلال {EXPIRING_SOON_DAYS} أيام</CardDescription>
-            <CardTitle className="text-2xl text-amber-600">{soonCount}</CardTitle>
+            <CardDescription className="flex items-center gap-1"><CalendarClock className="h-4 w-4 text-[#D97706]" /> تنتهي خلال {EXPIRING_SOON_DAYS} أيام</CardDescription>
+            <CardTitle className="text-2xl font-extrabold text-[#9A5B04]">{soonCount}</CardTitle>
           </CardHeader>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription className="flex items-center gap-1"><AlertTriangle className="h-4 w-4" /> قيمة الهالك المتوقعة</CardDescription>
-            <CardTitle className="text-2xl">{formatEGPCurrency(wasteValue)}</CardTitle>
+            <CardDescription className="flex items-center gap-1"><AlertTriangle className="h-4 w-4 text-[#5C635A]" /> قيمة الهالك المتوقعة</CardDescription>
+            <CardTitle className="text-2xl font-extrabold text-[#141714]">{formatEGPCurrency(wasteValue)}</CardTitle>
           </CardHeader>
         </Card>
       </div>
 
       {groups.length === 0 ? (
         <Card>
-          <CardContent className="py-10 text-center text-muted-foreground">لا توجد دفعات مسجلة حالياً.</CardContent>
+          <CardContent className="py-10 text-center text-[#5C635A]">لا توجد دفعات مسجلة حالياً.</CardContent>
         </Card>
       ) : (
         groups.map((group) => (
@@ -139,12 +139,12 @@ export default function FefoPanel({ batches, items, onRecordWaste }: Props) {
               {group.rows.map((view) => (
                 <div
                   key={view.batch.id}
-                  className={`grid gap-2 rounded-xl border p-3 md:grid-cols-6 ${
+                  className={`grid gap-2 rounded-2xl border p-3.5 md:grid-cols-6 ${
                     view.state === 'expired'
-                      ? 'border-destructive/60 bg-destructive/5'
+                      ? 'border-[#F5C2BE] bg-[#FDF0EF]'
                       : view.state === 'soon'
-                        ? 'border-amber-400/60 bg-amber-50'
-                        : ''
+                        ? 'border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6]'
+                        : 'border-[#E5E7DF] bg-[#FAFAF7]'
                   }`}
                 >
                   <div>

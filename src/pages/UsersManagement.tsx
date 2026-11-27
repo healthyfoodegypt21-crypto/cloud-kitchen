@@ -64,12 +64,12 @@ const EMPTY_FORM: UserForm = {
 };
 
 const ROLE_TEMPLATES: { value: string; label: string; color: string; pages: AppPageId[] }[] = [
-  { value: 'owner', label: 'مدير نظام', color: 'bg-primary text-primary-foreground', pages: DEFAULT_PAGES.owner },
-  { value: 'branch_manager', label: 'مدير فرع', color: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-200', pages: ['dashboard', 'orders', 'kitchen', 'customers', 'inventory', 'purchases', 'hr'] },
-  { value: 'inventory_manager', label: 'مدير مخزن', color: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200', pages: ['dashboard', 'inventory', 'purchases'] },
-  { value: 'cashier', label: 'كاشير وإغلاق', color: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200', pages: ['dashboard', 'orders', 'customers'] },
-  { value: 'chef', label: 'شيف', color: 'bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-200', pages: ['kitchen', 'inventory'] },
-  { value: 'purchasing', label: 'مشتريات', color: 'bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-200', pages: ['inventory', 'purchases'] },
+  { value: 'owner', label: 'مدير نظام', color: 'bg-[#141714] text-[#96D43B] border-[#303730]', pages: DEFAULT_PAGES.owner },
+  { value: 'branch_manager', label: 'مدير فرع', color: 'bg-[#EEF4FF] text-[#1D4ED8] border-[#C7DBFE]', pages: ['dashboard', 'orders', 'kitchen', 'customers', 'inventory', 'purchases', 'hr'] },
+  { value: 'inventory_manager', label: 'مدير مخزن', color: 'bg-[#FEF7E6] text-[#9A5B04] border-[#F5D08A]', pages: ['dashboard', 'inventory', 'purchases'] },
+  { value: 'cashier', label: 'كاشير وإغلاق', color: 'bg-[#EDF7DC] text-[#3B630E] border-[#CBE59E]', pages: ['dashboard', 'orders', 'customers'] },
+  { value: 'chef', label: 'شيف', color: 'bg-[#FEF7E6] text-[#D97706] border-[#F5D08A]', pages: ['kitchen', 'inventory'] },
+  { value: 'purchasing', label: 'مشتريات', color: 'bg-[#EEF4FF] text-[#1D4ED8] border-[#C7DBFE]', pages: ['inventory', 'purchases'] },
 ];
 
 const LEGACY_ROLE_LABELS: Record<string, string> = {
@@ -84,10 +84,10 @@ function roleLabel(role: string) {
 
 function roleStyle(role: string) {
   return ROLE_TEMPLATES.find((item) => item.value === role)?.color
-    ?? (role === 'call_center' ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-200'
-      : role === 'kitchen' ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200'
-        : role === 'delivery' ? 'bg-secondary text-secondary-foreground'
-          : 'bg-secondary text-secondary-foreground');
+    ?? (role === 'call_center' ? 'bg-[#EEF4FF] text-[#1D4ED8] border-[#C7DBFE]'
+      : role === 'kitchen' ? 'bg-[#FEF7E6] text-[#9A5B04] border-[#F5D08A]'
+        : role === 'delivery' ? 'bg-[#FAFAF7] text-[#141714] border-[#E5E7DF]'
+          : 'bg-[#FAFAF7] text-[#141714] border-[#E5E7DF]');
 }
 
 const REALTIME_TABLES = [
@@ -106,9 +106,9 @@ const STATUS_LABELS: Record<UserStatus, string> = {
 };
 
 const STATUS_STYLES: Record<UserStatus, string> = {
-  active: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200',
-  inactive: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
-  pending: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200',
+  active: 'bg-[#EDF7DC] text-[#3B630E] border-[#CBE59E]',
+  inactive: 'bg-[#FAFAF7] text-[#5C635A] border-[#E5E7DF]',
+  pending: 'bg-[#FEF7E6] text-[#9A5B04] border-[#F5D08A]',
 };
 
 function localDemoUser(): UserRecord {
@@ -497,13 +497,13 @@ export default function UsersManagement() {
     <div className="space-y-5" dir="rtl">
       <AppLayoutHeaderPortal>
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" variant="outline" className="h-9 text-xs font-semibold gap-1.5 rounded-lg" onClick={() => void exportRows(filteredUsers)} disabled={loading || isSupabaseUnavailable()}>
-            <Download className="h-3.5 w-3.5" /> تصدير Excel
+          <Button size="sm" variant="dark" className="text-xs font-semibold gap-1.5" onClick={() => void exportRows(filteredUsers)} disabled={loading || isSupabaseUnavailable()}>
+            <Download className="h-3.5 w-3.5 text-[#96D43B]" /> تصدير Excel
           </Button>
-          <Button size="sm" variant="outline" className="h-9 text-xs font-semibold gap-1.5 rounded-lg" onClick={() => setHubDialogOpen(true)} disabled={isSupabaseUnavailable()}>
+          <Button size="sm" variant="outline" className="text-xs font-semibold gap-1.5" onClick={() => setHubDialogOpen(true)} disabled={isSupabaseUnavailable()}>
             <Store className="h-3.5 w-3.5" /> إضافة مطبخ
           </Button>
-          <Button size="sm" className="h-9 text-xs font-semibold gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white" onClick={openCreate} disabled={isSupabaseUnavailable()}>
+          <Button size="sm" className="text-xs font-bold gap-1.5" onClick={openCreate} disabled={isSupabaseUnavailable()}>
             <Plus className="h-3.5 w-3.5" /> إضافة مستخدم
           </Button>
         </div>
@@ -511,28 +511,28 @@ export default function UsersManagement() {
 
       <section className="grid gap-4 sm:grid-cols-3 items-stretch">
         {([
-          { title: 'المستخدمون النشطون', count: activeCount, badge: 'bg-emerald-50 text-emerald-700 border-emerald-200/60', icon: Users },
-          { title: 'الحسابات المعطلة', count: inactiveCount, badge: 'bg-slate-100 text-slate-600 border-slate-200/80', icon: Shield },
-          { title: 'بانتظار التفعيل', count: pendingCount, badge: 'bg-amber-50 text-amber-700 border-amber-200/80', icon: Clock3 },
+          { title: 'المستخدمون النشطون', count: activeCount, badge: 'bg-[#EDF7DC] text-[#3B630E] border-[#CBE59E]', icon: Users },
+          { title: 'الحسابات المعطلة', count: inactiveCount, badge: 'bg-[#F3F5EE] text-[#5C635A] border-[#E5E7DF]', icon: Shield },
+          { title: 'بانتظار التفعيل', count: pendingCount, badge: 'bg-[#FEF7E6] text-[#9A5B04] border-[#F5D08A]', icon: Clock3 },
         ]).map(({ title, count, badge, icon: Icon }) => (
-          <Card key={title} className="p-5 flex flex-col justify-between">
+          <Card key={title} className="p-5 sm:p-6 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-slate-500">{title}</p>
-              <span className={`flex h-8 w-8 items-center justify-center rounded-lg border ${badge}`}>
+              <p className="text-[13px] font-semibold text-[#5C635A]">{title}</p>
+              <span className={`flex h-10 w-10 items-center justify-center rounded-xl border ${badge}`}>
                 <Icon className="h-4 w-4" />
               </span>
             </div>
-            <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums tracking-tight">{count.toLocaleString('en-US')}</p>
+            <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">{count.toLocaleString('en-US')}</p>
           </Card>
         ))}
       </section>
 
       <Card>
-        <CardContent className="space-y-4 p-4">
+        <CardContent className="space-y-4 p-5">
           <div className="flex flex-col gap-3 xl:flex-row">
             <div className="relative min-w-56 flex-1">
-              <Search className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="ابحث بالاسم أو البريد أو الهاتف..." className="pr-9" aria-label="البحث عن مستخدم" />
+              <Search className="absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9287]" />
+              <Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="ابحث بالاسم أو البريد أو الهاتف..." className="pr-10" aria-label="البحث عن مستخدم" />
             </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:w-[680px]">
               <Select value={roleFilter} onValueChange={setRoleFilter}>
@@ -577,38 +577,38 @@ export default function UsersManagement() {
             </div>
           )}
 
-          <div className="overflow-x-auto rounded-lg border">
+          <div className="overflow-x-auto rounded-[20px] border border-[#E5E7DF]">
             <table className="w-full min-w-[1050px] text-sm">
-              <thead className="bg-muted/50 text-muted-foreground">
-                <tr className="border-b">
-                  <th className="w-12 p-3"><Checkbox aria-label="تحديد مستخدمي الصفحة" checked={allPageSelected ? true : somePageSelected ? 'indeterminate' : false} onCheckedChange={(checked) => {
+              <thead className="bg-[#F7F8F4] text-[#5C635A] text-[12px] font-bold">
+                <tr className="border-b border-[#E5E7DF]">
+                  <th className="w-12 px-4 py-3.5"><Checkbox aria-label="تحديد مستخدمي الصفحة" checked={allPageSelected ? true : somePageSelected ? 'indeterminate' : false} onCheckedChange={(checked) => {
                     const ids = selectablePageUsers.map((item) => item.id);
                     setSelected((current) => checked ? [...new Set([...current, ...ids])] : current.filter((id) => !ids.includes(id)));
                   }} /></th>
-                  <th className="p-3 text-right font-medium">الموظف</th>
-                  <th className="p-3 text-right font-medium">الدور</th>
-                  <th className="p-3 text-right font-medium">المطابخ والعلامات</th>
-                  <th className="p-3 text-right font-medium">الحالة</th>
-                  <th className="p-3 text-right font-medium">آخر ظهور</th>
-                  <th className="w-14 p-3 text-center font-medium">إجراءات</th>
+                  <th className="px-4 py-3.5 text-right">الموظف</th>
+                  <th className="px-4 py-3.5 text-right">الدور</th>
+                  <th className="px-4 py-3.5 text-right">المطابخ والعلامات</th>
+                  <th className="px-4 py-3.5 text-right">الحالة</th>
+                  <th className="px-4 py-3.5 text-right">آخر ظهور</th>
+                  <th className="w-14 px-4 py-3.5 text-center">إجراءات</th>
                 </tr>
               </thead>
               <tbody>
                 {loading ? Array.from({ length: 5 }, (_, index) => (
-                  <tr key={index} className="border-b">
-                    <td className="p-3"><Skeleton className="h-4 w-4" /></td>
-                    <td className="p-3"><div className="flex items-center gap-3"><Skeleton className="h-10 w-10 rounded-full" /><div className="space-y-2"><Skeleton className="h-4 w-32" /><Skeleton className="h-3 w-44" /></div></div></td>
-                    <td className="p-3"><Skeleton className="h-6 w-24 rounded-full" /></td>
-                    <td className="p-3"><Skeleton className="h-6 w-36 rounded-full" /></td>
-                    <td className="p-3"><Skeleton className="h-6 w-16 rounded-full" /></td>
-                    <td className="p-3"><Skeleton className="h-4 w-20" /></td>
-                    <td className="p-3"><Skeleton className="mx-auto h-8 w-8" /></td>
+                  <tr key={index} className="border-b border-[#EFF1EB]">
+                    <td className="px-4 py-3.5"><Skeleton className="h-4 w-4" /></td>
+                    <td className="px-4 py-3.5"><div className="flex items-center gap-3"><Skeleton className="h-10 w-10 rounded-full" /><div className="space-y-2"><Skeleton className="h-4 w-32" /><Skeleton className="h-3 w-44" /></div></div></td>
+                    <td className="px-4 py-3.5"><Skeleton className="h-6 w-24 rounded-full" /></td>
+                    <td className="px-4 py-3.5"><Skeleton className="h-6 w-36 rounded-full" /></td>
+                    <td className="px-4 py-3.5"><Skeleton className="h-6 w-16 rounded-full" /></td>
+                    <td className="px-4 py-3.5"><Skeleton className="h-4 w-20" /></td>
+                    <td className="px-4 py-3.5"><Skeleton className="mx-auto h-8 w-8" /></td>
                   </tr>
                 )) : pageUsers.map((record) => {
                   const isProtected = record.role === 'owner' || record.id === currentUser?.id;
                   return (
-                    <tr key={record.id} className="border-b last:border-0 hover:bg-muted/30">
-                      <td className="p-3">
+                    <tr key={record.id} className="border-b border-[#EFF1EB] last:border-0 hover:bg-[#F7FBF0] transition-colors">
+                      <td className="px-4 py-3.5">
                         <Checkbox
                           aria-label={`تحديد ${record.name}`}
                           checked={selected.includes(record.id)}
@@ -616,24 +616,24 @@ export default function UsersManagement() {
                           onCheckedChange={(checked) => setSelected((current) => checked ? [...current, record.id] : current.filter((id) => id !== record.id))}
                         />
                       </td>
-                      <td className="p-3">
+                      <td className="px-4 py-3.5">
                         <div className="flex min-w-48 items-center gap-3">
-                          <Avatar className="h-10 w-10 border"><AvatarFallback className="bg-primary/10 font-semibold text-primary">{record.name.trim().slice(0, 2) || <UserRound className="h-4 w-4" />}</AvatarFallback></Avatar>
+                          <Avatar className="h-10 w-10 border border-[#CBE59E]"><AvatarFallback className="bg-[#EDF7DC] font-bold text-[#3F6610]">{record.name.trim().slice(0, 2) || <UserRound className="h-4 w-4" />}</AvatarFallback></Avatar>
                           <div className="min-w-0">
-                            <p className="truncate font-semibold text-foreground">{record.name}</p>
-                            <p className="flex items-center gap-1 truncate text-xs text-muted-foreground"><Mail className="h-3 w-3 shrink-0" />{record.email || 'لا يوجد بريد مسجل'}</p>
-                            {record.phone && <p className="mt-0.5 text-xs text-muted-foreground" dir="ltr">{record.phone}</p>}
+                            <p className="truncate font-bold text-[#141714]">{record.name}</p>
+                            <p className="flex items-center gap-1 truncate text-xs text-[#5C635A]"><Mail className="h-3 w-3 shrink-0" />{record.email || 'لا يوجد بريد مسجل'}</p>
+                            {record.phone && <p className="mt-0.5 text-xs text-[#5C635A]" dir="ltr">{record.phone}</p>}
                           </div>
                         </div>
                       </td>
-                      <td className="p-3"><Badge className={roleStyle(record.role)}>{roleLabel(record.role)}</Badge></td>
-                      <td className="max-w-64 space-y-1.5 p-3">
+                      <td className="px-4 py-3.5"><Badge variant="outline" className={roleStyle(record.role)}>{roleLabel(record.role)}</Badge></td>
+                      <td className="max-w-64 space-y-1.5 px-4 py-3.5">
                         {record.role === 'owner'
                           ? <Badge variant="secondary">صلاحيات مدير النظام الكاملة</Badge>
                           : <><AssignmentBadges ids={record.branches} labels={hubLabels} kind="hub" /><AssignmentBadges ids={record.brands} labels={brandLabels} kind="brand" /></>}
                       </td>
-                      <td className="p-3"><Badge variant="outline" className={`gap-1.5 ${STATUS_STYLES[record.status]}`}><span className={`h-1.5 w-1.5 rounded-full ${record.status === 'active' ? 'bg-emerald-500' : record.status === 'inactive' ? 'bg-slate-400' : 'bg-amber-500'}`} />{STATUS_LABELS[record.status]}</Badge></td>
-                      <td className="whitespace-nowrap p-3 text-muted-foreground"><span title={record.last_login ?? undefined}>{relativeActivity(record.last_login)}</span></td>
+                      <td className="px-4 py-3.5"><Badge variant="outline" className={`gap-1.5 ${STATUS_STYLES[record.status]}`}><span className={`h-1.5 w-1.5 rounded-full ${record.status === 'active' ? 'bg-[#82BD2F]' : record.status === 'inactive' ? 'bg-[#8A9287]' : 'bg-[#D97706]'}`} />{STATUS_LABELS[record.status]}</Badge></td>
+                      <td className="whitespace-nowrap px-4 py-3.5 text-[#5C635A]"><span title={record.last_login ?? undefined}>{relativeActivity(record.last_login)}</span></td>
                       <td className="p-3 text-center">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label={`إجراءات ${record.name}`}><Ellipsis className="h-4 w-4" /></Button></DropdownMenuTrigger>
@@ -728,7 +728,7 @@ export default function UsersManagement() {
                       </SelectContent>
                     </Select>
                     {(!ROLE_TEMPLATES.some((item) => item.value === form.role)) && <Input className="mt-2" maxLength={80} required placeholder="اكتب المسمى الوظيفي" value={form.role} onChange={(event) => setForm((current) => ({ ...current, role: event.target.value }))} />}
-                    {form.role === 'owner' && <p className="text-xs text-amber-700">هذا الدور يمنح صلاحيات مدير النظام الكاملة.</p>}
+                    {form.role === 'owner' && <p className="text-xs text-[#9A5B04]">هذا الدور يمنح صلاحيات مدير النظام الكاملة.</p>}
                   </div>
                 </div>
               </TabsContent>

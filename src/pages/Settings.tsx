@@ -117,74 +117,74 @@ export default function Settings() {
   return (
     <div className="space-y-5">
       <AppLayoutHeaderPortal>
-        <span className="inline-flex items-center rounded-full bg-slate-100 border border-slate-200/80 px-3 py-1 text-xs font-semibold text-slate-600">
+        <span className="inline-flex items-center rounded-full bg-[#FAFAF7] border border-[#E5E7DF] px-3.5 py-1 text-xs font-semibold text-[#5C635A]">
           الحساب: {displayName || 'مستخدم'}
         </span>
       </AppLayoutHeaderPortal>
 
       <div className="grid gap-4 lg:grid-cols-12 items-stretch">
-        <Card className="lg:col-span-7 p-5 flex flex-col justify-between">
+        <Card className="lg:col-span-7 p-5 sm:p-6 flex flex-col justify-between">
           <div>
             <div className="mb-4 flex items-start justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200/60 flex items-center justify-center text-emerald-700">
-                    <Target className="h-4 w-4" />
+                <div className="flex items-center gap-2.5">
+                  <div className="w-10 h-10 rounded-xl bg-[#F3F5EE] flex items-center justify-center text-[#6FA524]">
+                    <Target className="h-5 w-5" />
                   </div>
-                  <h2 className="text-base font-bold text-slate-900">أهداف التشغيل والربح</h2>
+                  <h2 className="text-base font-bold text-[#141714]">أهداف التشغيل والربح</h2>
                 </div>
-                <p className="mt-1.5 text-xs text-slate-500">غيّر الأهداف التي تتحرك عليها لوحة التحكم ولوحة الصدارة حتى يظل الفريق يلعب على أرقام حقيقية.</p>
+                <p className="mt-1.5 text-xs text-[#5C635A]">غيّر الأهداف التي تتحرك عليها لوحة التحكم ولوحة الصدارة حتى يظل الفريق يلعب على أرقام حقيقية.</p>
               </div>
             </div>
 
             <form id="targets-form" onSubmit={handleSaveTargets} className="space-y-4">
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-3.5 md:grid-cols-2">
                 {TARGET_FIELDS.map(({ key, label, hint, icon: Icon }) => (
-                  <div key={key} className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 space-y-2">
+                  <div key={key} className="rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] p-4 space-y-2">
                     <div className="flex items-center gap-2">
-                      <Icon className="h-4 w-4 text-emerald-600" />
-                      <Label htmlFor={key} className="text-xs font-semibold text-slate-800">{label}</Label>
+                      <Icon className="h-4 w-4 text-[#6FA524]" />
+                      <Label htmlFor={key} className="text-xs font-bold text-[#141714]">{label}</Label>
                     </div>
                     <Input
                       id={key}
                       inputMode="numeric"
                       min="0"
                       step="1"
-                      className="bg-white tabular-nums tracking-tight font-semibold"
+                      className="bg-white tabular-nums tracking-tight font-bold"
                       value={targetValues[key]}
                       onChange={(e) => handleTargetValueChange(key, e.target.value)}
                       placeholder="0"
                     />
-                    <p className="text-[11px] leading-relaxed text-slate-500">{hint}</p>
+                    <p className="text-[11px] leading-relaxed text-[#5C635A]">{hint}</p>
                   </div>
                 ))}
               </div>
-              <Button type="submit" className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold" disabled={targetsLoading}>
+              <Button type="submit" disabled={targetsLoading}>
                 {targetsLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'حفظ أهداف التشغيل'}
               </Button>
             </form>
           </div>
         </Card>
 
-        <Card className="lg:col-span-5 p-5 flex flex-col justify-between">
+        <Card className="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-2 mb-3">
-              <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200/60 flex items-center justify-center text-slate-600">
-                <KeyRound className="h-4 w-4" />
+            <div className="flex items-center gap-2.5 mb-3">
+              <div className="w-10 h-10 rounded-xl bg-[#F3F5EE] flex items-center justify-center text-[#141714]">
+                <KeyRound className="h-5 w-5" />
               </div>
-              <h2 className="text-base font-bold text-slate-900">تغيير كلمة المرور</h2>
+              <h2 className="text-base font-bold text-[#141714]">تغيير كلمة المرور</h2>
             </div>
-            <p className="text-xs text-slate-500 mb-4">مسجل الدخول باسم <strong className="text-slate-800">{displayName}</strong></p>
+            <p className="text-xs text-[#5C635A] mb-4">مسجل الدخول باسم <strong className="text-[#141714]">{displayName}</strong></p>
             <form onSubmit={handleChangePassword} className="space-y-4">
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-slate-700">كلمة المرور الجديدة</Label>
+                <Label className="text-xs font-semibold text-[#141714]">كلمة المرور الجديدة</Label>
                 <Input type="password" dir="ltr" className="text-left" value={newPassword} onChange={e => setNewPassword(e.target.value)} placeholder="6 أحرف على الأقل" />
               </div>
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-slate-700">تأكيد كلمة المرور</Label>
+                <Label className="text-xs font-semibold text-[#141714]">تأكيد كلمة المرور</Label>
                 <Input type="password" dir="ltr" className="text-left" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} placeholder="أعد كتابة كلمة المرور" />
               </div>
-              <Button type="submit" className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold" disabled={passwordLoading}>
+              <Button type="submit" variant="dark" disabled={passwordLoading}>
                 {passwordLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'تحديث كلمة المرور'}
               </Button>
             </form>
@@ -192,16 +192,16 @@ export default function Settings() {
         </Card>
       </div>
 
-      <Card className="p-5">
+      <Card className="p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200/60 flex items-center justify-center text-emerald-700">
-                <Sparkles className="h-4 w-4" />
+            <div className="flex items-center gap-2.5">
+              <div className="w-10 h-10 rounded-xl bg-[#EDF7DC] border border-[#CBE59E] flex items-center justify-center text-[#3F6610]">
+                <Sparkles className="h-5 w-5" />
               </div>
-              <h2 className="text-base font-bold text-slate-900">محرك الذكاء الاصطناعي للإدخال السريع وقراءة خط اليد (AI Vision)</h2>
+              <h2 className="text-base font-bold text-[#141714]">محرك الذكاء الاصطناعي للإدخال السريع وقراءة خط اليد (AI Vision)</h2>
             </div>
-            <p className="mt-1.5 text-xs text-slate-500">
+            <p className="mt-1.5 text-xs text-[#5C635A]">
               يُستخدم في فواتير المشتريات، استيراد الطلبات من الصور، وورقة مسحوبات المخزن المكتوبة بخط اليد لرفع دقة التعرف على الأصناف والأرقام إلى أقصى درجة.
             </p>
           </div>

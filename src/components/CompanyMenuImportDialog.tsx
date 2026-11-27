@@ -309,8 +309,8 @@ export default function CompanyMenuImportDialog({
   return (
     <Dialog open={open} onOpenChange={nextOpen => { setOpen(nextOpen); if (!nextOpen) reset(); }}>
       <DialogTrigger asChild>
-        <Button size="sm" variant="outline" className="h-9 gap-1.5 rounded-lg text-xs font-semibold">
-          <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-600" />
+        <Button size="sm" variant="outline" className="gap-1.5 text-xs font-semibold">
+          <FileSpreadsheet className="h-3.5 w-3.5 text-[#6FA524]" />
           <span>استيراد Excel</span>
         </Button>
       </DialogTrigger>
@@ -332,14 +332,14 @@ export default function CompanyMenuImportDialog({
         </div>
 
         {result && (
-          <div className="grid gap-2 rounded-xl border border-slate-200 p-3 text-xs">
-            <div className="flex items-center gap-2 text-emerald-700 font-semibold tabular-nums">
+          <div className="grid gap-2 rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] p-4 text-xs">
+            <div className="flex items-center gap-2 text-[#3B630E] font-bold tabular-nums">
               <CheckCircle2 className="h-4 w-4" />
               تم حفظ {result.imported.toLocaleString('en-US')} وجبة
               {result.packagesImported > 0 ? ` و ${result.packagesImported.toLocaleString('en-US')} باقة` : ''}.
             </div>
             {result.skipped.length > 0 && (
-              <div className="text-rose-600">
+              <div className="text-[#B42318]">
                 <div className="mb-1 flex items-center gap-2 font-semibold">
                   <AlertCircle className="h-4 w-4" />تم تجاهل {result.skipped.length.toLocaleString('en-US')} صف:
                 </div>
@@ -353,7 +353,7 @@ export default function CompanyMenuImportDialog({
 
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)}>إغلاق</Button>
-          <Button onClick={() => void runImport()} disabled={!workbook || importing} className="gap-2 bg-emerald-600 hover:bg-emerald-700 text-white">
+          <Button onClick={() => void runImport()} disabled={!workbook || importing} className="gap-2">
             {importing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
             تأكيد الاستيراد والمزامنة
           </Button>

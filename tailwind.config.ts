@@ -15,10 +15,13 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["'IBM Plex Sans Arabic'", "'Cairo'", "sans-serif"],
+        sans: ["'Cairo'", "'IBM Plex Sans Arabic'", "sans-serif"],
       },
       boxShadow: {
-        xs: "0 1px 2px 0 rgba(15, 23, 42, 0.05)",
+        xs: "0 1px 2px 0 rgba(20, 23, 20, 0.04)",
+        card: "0 2px 12px rgba(20, 23, 20, 0.03)",
+        "card-hover": "0 8px 24px rgba(20, 23, 20, 0.06)",
+        lime: "0 6px 18px rgba(130, 189, 47, 0.28)",
       },
       colors: {
         border: "hsl(var(--border))",

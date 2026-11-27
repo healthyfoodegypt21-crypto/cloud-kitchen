@@ -100,70 +100,76 @@ export default function Login() {
   };
 
   return (
-    <div dir="rtl" className="min-h-screen bg-slate-50/80 text-slate-900 antialiased flex items-center justify-center p-4">
-      <Card className="w-full max-w-sm p-6 space-y-6 border-slate-200/80 rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-        <div className="text-center space-y-3">
-          <div className="flex items-center justify-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-xs">
-              <BrandLogo compact iconClassName="w-6 h-6 text-white" />
+    <div dir="rtl" className="min-h-screen bg-[#F5F6F1] text-[#141714] antialiased flex items-center justify-center p-4">
+      <div className="w-full max-w-md rounded-3xl border border-[#E5E7DF] bg-white overflow-hidden shadow-[0_18px_50px_rgba(20,23,20,0.08)]">
+        {/* Luxury Deep Obsidian Brand Header */}
+        <div className="bg-[#141714] px-7 py-7 text-center space-y-3 border-b border-[#262C26]">
+          <div className="inline-flex items-center justify-center gap-3">
+            <div className="w-11 h-11 rounded-2xl bg-[#82BD2F] text-[#141714] flex items-center justify-center shadow-[0_6px_18px_rgba(130,189,47,0.32)]">
+              <BrandLogo compact iconClassName="w-6 h-6 text-[#141714]" />
             </div>
-            <span className="text-base font-bold tracking-wider text-slate-900">CLOUD KITCHENS</span>
+            <div className="text-right">
+              <span className="block text-base font-extrabold tracking-wider text-white">CLOUD KITCHENS</span>
+              <span className="block text-[10px] font-bold tracking-widest text-[#96D43B] uppercase">Protein Box OS</span>
+            </div>
           </div>
-          <p className="text-xs text-slate-500">
-            {mode === 'login' ? 'سجّل الدخول لإدارة العلامات والطلبات' : 'أنشئ حساب المالك للبدء'}
+          <p className="text-xs text-[#A7B0A4]">
+            {mode === 'login' ? 'سجّل الدخول لإدارة العلامات والطلبات والمطبخ' : 'أنشئ حساب المالك للبدء'}
           </p>
         </div>
 
-        {mode === 'login' ? (
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="email" className="text-xs font-semibold text-slate-700">البريد الإلكتروني</Label>
-              <Input id="email" type="email" dir="ltr" className="text-left" value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com" autoComplete="email" />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="password" className="text-xs font-semibold text-slate-700">كلمة المرور</Label>
-              <Input id="password" type="password" dir="ltr" className="text-left" value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" autoComplete="current-password" />
-            </div>
-            <Button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold" disabled={loading}>
-              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'تسجيل الدخول'}
-            </Button>
-            {import.meta.env.DEV && (
-              <Button type="button" variant="outline" className="w-full text-xs" onClick={signInAsLocalDemo}>
-                دخول تجريبي محلي
+        <div className="p-7">
+          {mode === 'login' ? (
+            <form onSubmit={handleLogin} className="space-y-4">
+              <div className="space-y-1.5">
+                <Label htmlFor="email" className="text-xs font-bold text-[#141714]">البريد الإلكتروني</Label>
+                <Input id="email" type="email" dir="ltr" className="text-left" value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com" autoComplete="email" />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="password" className="text-xs font-bold text-[#141714]">كلمة المرور</Label>
+                <Input id="password" type="password" dir="ltr" className="text-left" value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" autoComplete="current-password" />
+              </div>
+              <Button type="submit" className="w-full" disabled={loading}>
+                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'تسجيل الدخول'}
               </Button>
-            )}
-            <button type="button" onClick={() => setMode('setup')} className="w-full text-xs font-medium text-slate-500 hover:text-emerald-700 transition-colors">
-              أول مرة؟ أنشئ حساب المالك
-            </button>
-          </form>
-        ) : (
-          <form onSubmit={handleSetup} className="space-y-4">
-            <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-slate-700">الاسم</Label>
-              <Input value={displayName} onChange={e => setDisplayName(e.target.value)} placeholder="اسم المالك" />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-slate-700">البريد الإلكتروني</Label>
-              <Input type="email" dir="ltr" className="text-left" value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com" />
-            </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-slate-700">كلمة المرور</Label>
-              <Input type="password" dir="ltr" className="text-left" value={password} onChange={e => setPassword(e.target.value)} placeholder="6 أحرف على الأقل" />
-            </div>
-            <Button type="submit" className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold" disabled={loading}>
-              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'إنشاء حساب المالك'}
-            </Button>
-            {import.meta.env.DEV && (
-              <Button type="button" variant="outline" className="w-full text-xs" onClick={signInAsLocalDemo}>
-                دخول تجريبي محلي
+              {import.meta.env.DEV && (
+                <Button type="button" variant="dark" className="w-full text-xs" onClick={signInAsLocalDemo}>
+                  دخول تجريبي محلي
+                </Button>
+              )}
+              <button type="button" onClick={() => setMode('setup')} className="w-full text-xs font-semibold text-[#5C635A] hover:text-[#6FA524] transition-colors cursor-pointer pt-1">
+                أول مرة؟ أنشئ حساب المالك
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleSetup} className="space-y-4">
+              <div className="space-y-1.5">
+                <Label className="text-xs font-bold text-[#141714]">الاسم</Label>
+                <Input value={displayName} onChange={e => setDisplayName(e.target.value)} placeholder="اسم المالك" />
+              </div>
+              <div className="space-y-1.5">
+                <Label className="text-xs font-bold text-[#141714]">البريد الإلكتروني</Label>
+                <Input type="email" dir="ltr" className="text-left" value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com" />
+              </div>
+              <div className="space-y-1.5">
+                <Label className="text-xs font-bold text-[#141714]">كلمة المرور</Label>
+                <Input type="password" dir="ltr" className="text-left" value={password} onChange={e => setPassword(e.target.value)} placeholder="6 أحرف على الأقل" />
+              </div>
+              <Button type="submit" className="w-full" disabled={loading}>
+                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'إنشاء حساب المالك'}
               </Button>
-            )}
-            <button type="button" onClick={() => setMode('login')} className="w-full text-xs font-medium text-slate-500 hover:text-emerald-700 transition-colors">
-              لديك حساب بالفعل؟ سجّل الدخول
-            </button>
-          </form>
-        )}
-      </Card>
+              {import.meta.env.DEV && (
+                <Button type="button" variant="dark" className="w-full text-xs" onClick={signInAsLocalDemo}>
+                  دخول تجريبي محلي
+                </Button>
+              )}
+              <button type="button" onClick={() => setMode('login')} className="w-full text-xs font-semibold text-[#5C635A] hover:text-[#6FA524] transition-colors cursor-pointer pt-1">
+                لديك حساب بالفعل؟ سجّل الدخول
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

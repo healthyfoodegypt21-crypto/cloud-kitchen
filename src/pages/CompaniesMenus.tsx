@@ -347,15 +347,15 @@ export default function CompaniesMenus() {
 
         <Card className="p-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <Button variant="outline" size="sm" className="gap-1.5 h-8 text-xs" onClick={() => setSelectedCompanyId(null)}>
+            <Button variant="outline" size="sm" className="gap-1.5 text-xs" onClick={() => setSelectedCompanyId(null)}>
               <ArrowRight className="h-3.5 w-3.5" />
               <span>كل الشركات</span>
             </Button>
             <div>
-              <h2 className="text-base font-bold text-slate-900">{selectedCompany.name}</h2>
-              <p className="text-xs text-slate-500 tabular-nums">{selectedCompany.phone}{selectedCompany.contact_person ? ` · ${selectedCompany.contact_person}` : ''}</p>
+              <h2 className="text-base font-bold text-[#141714]">{selectedCompany.name}</h2>
+              <p className="text-xs text-[#5C635A] tabular-nums">{selectedCompany.phone}{selectedCompany.contact_person ? ` · ${selectedCompany.contact_person}` : ''}</p>
             </div>
-            <Badge variant={selectedCompany.status === 'active' ? 'default' : 'secondary'} className="text-[11px]">
+            <Badge variant={selectedCompany.status === 'active' ? 'success' : 'secondary'} className="text-[11px]">
               {selectedCompany.status === 'active' ? 'مفعّلة' : 'معطّلة'}
             </Badge>
           </div>
@@ -547,41 +547,41 @@ export default function CompaniesMenus() {
     <div className="space-y-5">
       {canManage && (
         <AppLayoutHeaderPortal>
-          <Button size="sm" className="h-9 gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold" onClick={() => openCompanyDialog()}>
+          <Button size="sm" className="gap-1.5 text-xs font-bold" onClick={() => openCompanyDialog()}>
             <Plus className="h-3.5 w-3.5" />
             <span>شركة جديدة</span>
           </Button>
         </AppLayoutHeaderPortal>
       )}
 
-      <Card className="p-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-slate-600">كل شركة لها منيو مستقل بالكامل: فئات، وجبات، وقيم غذائية ومكونات.</p>
+      <Card className="p-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-[#5C635A]">كل شركة لها منيو مستقل بالكامل: فئات، وجبات، وقيم غذائية ومكونات.</p>
         <div className="relative w-full sm:w-72">
-          <Search className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <Input value={companySearch} onChange={event => setCompanySearch(event.target.value)} placeholder="ابحث بالاسم أو رقم الهاتف" className="pr-9 h-9 text-xs" />
+          <Search className="absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9287]" />
+          <Input value={companySearch} onChange={event => setCompanySearch(event.target.value)} placeholder="ابحث بالاسم أو رقم الهاتف" className="pr-10 h-11 text-xs" />
         </div>
       </Card>
 
       {filteredCompanies.length === 0 ? (
-        <Card className="border-dashed"><CardContent className="p-10 text-center text-sm text-slate-500">لا توجد شركات مطابقة بعد.</CardContent></Card>
+        <Card className="border-dashed"><CardContent className="p-10 text-center text-sm text-[#5C635A]">لا توجد شركات مطابقة بعد.</CardContent></Card>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 items-stretch">
           {filteredCompanies.map(company => (
-            <Card key={company.id} className="p-5 flex flex-col justify-between hover:border-slate-300 hover:shadow-xs transition-all duration-150">
+            <Card key={company.id} className="p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:border-[#CBE59E] transition-all duration-200">
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2"><Building2 className="h-4 w-4 text-emerald-600" /><h3 className="font-bold text-sm text-slate-900">{company.name}</h3></div>
-                  <Badge variant={company.status === 'active' ? 'default' : 'secondary'} className="text-[11px]">{company.status === 'active' ? 'مفعّلة' : 'معطّلة'}</Badge>
+                  <div className="flex items-center gap-2"><Building2 className="h-4 w-4 text-[#6FA524]" /><h3 className="font-bold text-sm text-[#141714]">{company.name}</h3></div>
+                  <Badge variant={company.status === 'active' ? 'success' : 'secondary'} className="text-[11px]">{company.status === 'active' ? 'مفعّلة' : 'معطّلة'}</Badge>
                 </div>
-                <p className="text-xs text-slate-500 tabular-nums">{company.phone || 'بدون هاتف'}{company.contact_person ? ` · ${company.contact_person}` : ''}</p>
-                {company.phone_numbers.length > 0 && <p className="text-xs text-slate-500 tabular-nums">أرقام إضافية: {company.phone_numbers.join('، ')}</p>}
-                {company.notes && <p className="text-xs text-slate-500">"{company.notes}"</p>}
+                <p className="text-xs text-[#5C635A] tabular-nums">{company.phone || 'بدون هاتف'}{company.contact_person ? ` · ${company.contact_person}` : ''}</p>
+                {company.phone_numbers.length > 0 && <p className="text-xs text-[#5C635A] tabular-nums">أرقام إضافية: {company.phone_numbers.join('، ')}</p>}
+                {company.notes && <p className="text-xs text-[#5C635A]">"{company.notes}"</p>}
               </div>
-              <div className="flex flex-wrap gap-2 pt-3 mt-3 border-t border-slate-100">
-                <Button size="sm" className="h-8 text-xs bg-emerald-600 hover:bg-emerald-700 text-white" onClick={() => openCompany(company)}>فتح المنيو</Button>
+              <div className="flex flex-wrap gap-2 pt-3 mt-3 border-t border-[#EFF1EB]">
+                <Button size="sm" className="text-xs" onClick={() => openCompany(company)}>فتح المنيو</Button>
                 {canManage && <>
-                  <Button size="sm" variant="outline" className="h-8 gap-1 text-xs" onClick={() => openCompanyDialog(company)}><Pencil className="h-3.5 w-3.5" />تعديل</Button>
-                  <Button size="sm" variant="outline" className="h-8 text-xs" onClick={() => void saveCompany({ id: company.id, name: company.name, phone: company.phone, phone_numbers: company.phone_numbers, contact_person: company.contact_person, notes: company.notes, status: company.status === 'active' ? 'inactive' : 'active' })}>
+                  <Button size="sm" variant="outline" className="gap-1 text-xs" onClick={() => openCompanyDialog(company)}><Pencil className="h-3.5 w-3.5" />تعديل</Button>
+                  <Button size="sm" variant="outline" className="text-xs" onClick={() => void saveCompany({ id: company.id, name: company.name, phone: company.phone, phone_numbers: company.phone_numbers, contact_person: company.contact_person, notes: company.notes, status: company.status === 'active' ? 'inactive' : 'active' })}>
                     {company.status === 'active' ? 'تعطيل' : 'تفعيل'}
                   </Button>
                   <ConfirmDeleteButton title={`حذف "${company.name}"؟`} description="سيتم حذف كل فئات ووجبات هذه الشركة نهائيًا." onConfirm={() => void deleteCompany(company.id)} />

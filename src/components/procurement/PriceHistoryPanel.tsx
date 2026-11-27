@@ -184,32 +184,32 @@ export default function PriceHistoryPanel({ brandId, items }: {
             ) : null}
 
             {sparkline ? (
-              <div className="rounded-lg border p-3">
-                <div className="mb-2 text-xs text-muted-foreground">تطور السعر عبر الزمن (من الأقدم إلى الأحدث)</div>
+              <div className="rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] p-4">
+                <div className="mb-2 text-xs text-[#5C635A] font-semibold">تطور السعر عبر الزمن (من الأقدم إلى الأحدث)</div>
                 <svg viewBox={`0 0 ${sparkline.width} ${sparkline.height}`} className="h-16 w-full" preserveAspectRatio="none" role="img" aria-label="مخطط تطور السعر">
-                  <polyline points={sparkline.points} fill="none" stroke="currentColor" strokeWidth="1.5" className="text-emerald-600" vectorEffect="non-scaling-stroke" />
+                  <polyline points={sparkline.points} fill="none" stroke="currentColor" strokeWidth="2" className="text-[#82BD2F]" vectorEffect="non-scaling-stroke" />
                 </svg>
               </div>
             ) : null}
 
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto rounded-2xl border border-[#E5E7DF]">
               <table className="w-full text-right text-sm">
                 <thead>
-                  <tr className="border-b text-muted-foreground">
+                  <tr className="border-b border-[#E5E7DF] bg-[#F7F8F4] text-[12px] font-bold text-[#5C635A]">
                     {['التاريخ', 'المورد', 'الكمية', 'سعر الوحدة'].map((head) => (
-                      <th className="p-2" key={head}>{head}</th>
+                      <th className="px-4 py-3" key={head}>{head}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {entries.map((entry) => (
-                    <tr className={`border-b ${spikeIds.has(entry.id) ? 'bg-amber-50' : ''}`} key={entry.id}>
-                      <td className="p-2">{formatDate(entry.purchasedAt)}</td>
-                      <td className="p-2">{entry.supplierName || '—'}</td>
-                      <td className="p-2">{entry.quantity}</td>
-                      <td className="p-2 font-semibold">
+                    <tr className={`border-b border-[#EFF1EB] last:border-0 ${spikeIds.has(entry.id) ? 'bg-[#FEF7E6]' : 'hover:bg-[#F7FBF0]'}`} key={entry.id}>
+                      <td className="px-4 py-3 tabular-nums">{formatDate(entry.purchasedAt)}</td>
+                      <td className="px-4 py-3">{entry.supplierName || '—'}</td>
+                      <td className="px-4 py-3 tabular-nums">{entry.quantity}</td>
+                      <td className="px-4 py-3 font-bold tabular-nums">
                         {formatEGPCurrency(entry.unitPrice)}
-                        {spikeIds.has(entry.id) ? <span className="mr-2 text-xs text-amber-700">ارتفاع مفاجئ</span> : null}
+                        {spikeIds.has(entry.id) ? <span className="mr-2 rounded-full bg-white border border-[#F5D08A] px-2 py-0.5 text-xs font-bold text-[#9A5B04]">ارتفاع مفاجئ</span> : null}
                       </td>
                     </tr>
                   ))}

@@ -212,7 +212,7 @@ export default function RecurringExpenses() {
           <Button
             size="sm"
             variant="outline"
-            className="h-9 rounded-lg gap-1.5 text-xs font-semibold"
+            className="gap-1.5 text-xs font-semibold"
             onClick={() => navigate('/expenses')}
           >
             <ArrowRight className="h-3.5 w-3.5" />
@@ -221,7 +221,7 @@ export default function RecurringExpenses() {
           {!isDemoMode && (
             <Button
               size="sm"
-              className="h-9 rounded-lg gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
+              className="gap-1.5 text-xs font-bold"
               onClick={openCreateModal}
             >
               <Plus className="h-4 w-4" />
@@ -233,16 +233,16 @@ export default function RecurringExpenses() {
 
       {/* Alert Banner for Due Soon (<= 3 days) or Overdue */}
       {urgentItems.length > 0 && (
-        <Card className="p-4 bg-amber-50/70 border border-amber-200 border-r-4 border-r-amber-500 flex flex-wrap items-center justify-between gap-3">
+        <Card className="p-4 sm:p-5 bg-[#FEF7E6] border border-[#F5D08A] border-r-[3px] border-r-[#D97706] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-white border border-[#F5D08A] text-[#D97706] flex items-center justify-center shrink-0">
               <BellRing className="h-4 w-4" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-amber-950 tabular-nums">
+              <h2 className="text-sm font-bold text-[#9A5B04] tabular-nums">
                 تنبيه استحقاق: لديك {urgentItems.length.toLocaleString('en-US')} التزامات وفواتير مستحقة خلال 3 أيام أو متأخرة!
               </h2>
-              <p className="text-xs text-amber-800 mt-0.5">
+              <p className="text-xs text-[#9A5B04]/90 mt-0.5">
                 {urgentItems.map((u) => u.title).join(' · ')} — اضغط &quot;تسجيل الفاتورة / تأكيد السداد&quot; لترحيل القيمة الفعلية وتحديث موعد الشهر القادم.
               </p>
             </div>
@@ -252,42 +252,44 @@ export default function RecurringExpenses() {
 
       {/* Summary Strip */}
       <div className="grid gap-4 sm:grid-cols-3 items-stretch">
-        <Card className="p-5 flex flex-col justify-between">
-          <span className="text-xs font-medium text-slate-500">إجمالي الالتزامات النشطة</span>
-          <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums tracking-tight">
+        <Card className="p-5 sm:p-6 flex flex-col justify-between">
+          <span className="text-[13px] font-semibold text-[#5C635A]">إجمالي الالتزامات النشطة</span>
+          <p className="mt-2 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">
             {recurringExpenses.filter((i) => i.is_active).length.toLocaleString('en-US')} التزام
           </p>
-          <span className="text-[11px] text-slate-400">إيجار، مرافق، رواتب ثابتة، واشتراكات</span>
+          <span className="text-[11px] text-[#8A9287]">إيجار، مرافق، رواتب ثابتة، واشتراكات</span>
         </Card>
 
-        <Card className="p-5 flex flex-col justify-between border-t-2 border-t-emerald-500">
-          <span className="text-xs font-medium text-slate-500">التكلفة الشهرية التقديرية الثابتة</span>
-          <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums tracking-tight">
+        <Card className="p-5 sm:p-6 flex flex-col justify-between bg-[#1B2E16] border-[#4E7D1E] text-white">
+          <span className="text-[13px] font-semibold text-[#A7B0A4]">التكلفة الشهرية التقديرية الثابتة</span>
+          <p className="mt-2 text-[28px] leading-tight font-extrabold text-[#96D43B] tabular-nums tracking-tight">
             {formatEGPCurrency(monthlyObligationsSum)}
           </p>
-          <span className="text-[11px] text-slate-400">يتم تعديل القيمة الفعلية عند تسجيل كل فاتورة</span>
+          <span className="text-[11px] text-[#A7B0A4]">يتم تعديل القيمة الفعلية عند تسجيل كل فاتورة</span>
         </Card>
 
-        <Card className="p-5 flex flex-col justify-between">
-          <span className="text-xs font-medium text-slate-500">فواتير مستحقة حالياً</span>
+        <Card className="p-5 sm:p-6 flex flex-col justify-between">
+          <span className="text-[13px] font-semibold text-[#5C635A]">فواتير مستحقة حالياً</span>
           <p
             className={cn(
-              'mt-2 text-2xl font-bold tabular-nums tracking-tight',
-              urgentItems.length > 0 ? 'text-amber-700' : 'text-emerald-700',
+              'mt-2 text-[28px] leading-tight font-extrabold tabular-nums tracking-tight',
+              urgentItems.length > 0 ? 'text-[#9A5B04]' : 'text-[#3B630E]',
             )}
           >
             {urgentItems.length.toLocaleString('en-US')} فاتورة
           </p>
-          <span className="text-[11px] text-slate-400">تذكير استباقي قبل موعد الاستحقاق</span>
+          <span className="text-[11px] text-[#8A9287]">تذكير استباقي قبل موعد الاستحقاق</span>
         </Card>
       </div>
 
       {/* Obligations Table */}
       <Card className="overflow-hidden">
-        <div className="p-4 border-b border-slate-100 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <CalendarClock className="h-4 w-4 text-emerald-600" />
-            <h2 className="text-sm font-bold text-slate-900">
+        <div className="p-5 border-b border-[#E5E7DF] flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-[#F3F5EE] flex items-center justify-center text-[#6FA524]">
+              <CalendarClock className="h-4 w-4" />
+            </div>
+            <h2 className="text-sm font-bold text-[#141714]">
               جدول الالتزامات الثابتة والفواتير المتكررة
             </h2>
           </div>
@@ -296,14 +298,14 @@ export default function RecurringExpenses() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[900px] text-right text-xs">
             <thead>
-              <tr className="border-b border-slate-100 bg-slate-50/80 text-slate-500 font-semibold">
-                <th className="px-4 py-3">البند / الالتزام</th>
-                <th className="px-4 py-3">التصنيف</th>
-                <th className="px-4 py-3">التوجيه المحاسبي</th>
-                <th className="px-4 py-3">الدورية</th>
-                <th className="px-4 py-3">القيمة التقديرية</th>
-                <th className="px-4 py-3">الاستحقاق القادم</th>
-                <th className="px-4 py-3 text-left">الإجراء</th>
+              <tr className="border-b border-[#E5E7DF] bg-[#F7F8F4] text-[#5C635A] text-[12px] font-bold">
+                <th className="px-4 py-3.5">البند / الالتزام</th>
+                <th className="px-4 py-3.5">التصنيف</th>
+                <th className="px-4 py-3.5">التوجيه المحاسبي</th>
+                <th className="px-4 py-3.5">الدورية</th>
+                <th className="px-4 py-3.5">القيمة التقديرية</th>
+                <th className="px-4 py-3.5">الاستحقاق القادم</th>
+                <th className="px-4 py-3.5 text-left">الإجراء</th>
               </tr>
             </thead>
             <tbody>
@@ -318,58 +320,58 @@ export default function RecurringExpenses() {
                   <tr
                     key={item.id}
                     className={cn(
-                      'border-b border-slate-100 last:border-0 hover:bg-slate-50/60',
-                      isOverdue && 'bg-rose-50/30',
-                      isDueSoon && 'bg-amber-50/30',
+                      'border-b border-[#EFF1EB] last:border-0 hover:bg-[#F7FBF0] transition-colors',
+                      isOverdue && 'bg-[#FDF0EF]/50',
+                      isDueSoon && 'bg-[#FEF7E6]/50',
                     )}
                   >
-                    <td className="px-4 py-3 font-bold text-slate-900">{item.title}</td>
-                    <td className="px-4 py-3 text-slate-600">{cat?.name ?? 'مرافق وتشغيل'}</td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3.5 font-bold text-[#141714]">{item.title}</td>
+                    <td className="px-4 py-3.5 text-[#5C635A]">{cat?.name ?? 'مرافق وتشغيل'}</td>
+                    <td className="px-4 py-3.5">
                       {brand ? (
                         <Badge variant="outline" className="text-[11px]">
                           مباشر: {brand.name}
                         </Badge>
                       ) : (
-                        <span className="text-[11px] text-slate-500">
+                        <span className="text-[11px] text-[#5C635A]">
                           {ALLOCATION_TYPE_LABELS[item.allocation_rule as AllocationType]}
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-slate-600">
+                    <td className="px-4 py-3.5 text-[#5C635A]">
                       {FREQUENCY_LABELS[item.frequency]} (يوم {item.due_day})
                     </td>
-                    <td className="px-4 py-3 font-bold text-slate-900 tabular-nums">
+                    <td className="px-4 py-3.5 font-extrabold text-[#141714] tabular-nums">
                       {formatEGPCurrency(item.estimated_amount)}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3.5">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-semibold tabular-nums text-slate-800">
+                        <span className="font-semibold tabular-nums text-[#141714]">
                           {item.next_due_date}
                         </span>
                         {isOverdue && (
-                          <span className="inline-flex items-center gap-0.5 rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700 tabular-nums">
+                          <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FDF0EF] border border-[#F5C2BE] px-2 py-0.5 text-[10px] font-bold text-[#B42318] tabular-nums">
                             <AlertTriangle className="h-2.5 w-2.5" />
                             متأخر {Math.abs(daysLeft)} يوم
                           </span>
                         )}
                         {isDueSoon && (
-                          <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 tabular-nums">
+                          <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FEF7E6] border border-[#F5D08A] px-2 py-0.5 text-[10px] font-bold text-[#9A5B04] tabular-nums">
                             خلال {daysLeft} يوم
                           </span>
                         )}
                         {!isOverdue && !isDueSoon && (
-                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                          <CheckCircle2 className="h-3.5 w-3.5 text-[#6FA524]" />
                         )}
                       </div>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3.5">
                       <div className="flex items-center justify-end gap-1.5">
                         {!isDemoMode && (
                           <>
                             <Button
                               size="sm"
-                              className="h-8 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold gap-1.5"
+                              className="h-8 text-xs font-bold gap-1.5"
                               onClick={() => openConfirmPayModal(item)}
                             >
                               <Receipt className="h-3.5 w-3.5" />
@@ -378,15 +380,15 @@ export default function RecurringExpenses() {
                             <Button
                               size="icon"
                               variant="outline"
-                              className="h-8 w-8"
+                              className="h-8 w-8 rounded-full"
                               onClick={() => openEditModal(item)}
                             >
                               <Pencil className="h-3.5 w-3.5" />
                             </Button>
                             <Button
                               size="icon"
-                              variant="ghost"
-                              className="h-8 w-8 text-rose-600 hover:bg-rose-50"
+                              variant="destructive"
+                              className="h-8 w-8 rounded-full"
                               onClick={() => void deleteRecurringObligation(item.id)}
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -544,14 +546,13 @@ export default function RecurringExpenses() {
               />
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex justify-end gap-2 pt-2.5 border-t border-[#EFF1EB]">
               <Button type="button" variant="outline" onClick={() => setModalOpen(false)}>
                 إلغاء
               </Button>
               <Button
                 type="submit"
                 disabled={saving}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white"
               >
                 {saving ? 'جاري الحفظ...' : 'حفظ الالتزام'}
               </Button>
@@ -570,7 +571,7 @@ export default function RecurringExpenses() {
           </DialogHeader>
 
           <form onSubmit={handleConfirmPay} className="space-y-4">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#5C635A]">
               أدخل القيمة الفعلية للفاتورة الحالية (خاصة لفواتير الكهرباء والغاز المتغيرة). سيتم ترحيلها فوراً لسجل المصروفات الموحد وتحديث الاستحقاق القادم تلقائياً.
             </p>
 
@@ -634,8 +635,8 @@ export default function RecurringExpenses() {
 
             <div className="space-y-1.5">
               <Label className="text-xs font-semibold">إرفاق صورة الفاتورة (اختياري)</Label>
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100">
-                <Upload className="h-3.5 w-3.5 text-emerald-600" />
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DCE0D5] bg-[#FAFAF7] px-4 py-2 text-xs font-semibold text-[#141714] hover:bg-[#F5F6F1] hover:border-[#82BD2F]">
+                <Upload className="h-3.5 w-3.5 text-[#6FA524]" />
                 <span>
                   {uploading
                     ? 'جاري الرفع...'
@@ -668,14 +669,13 @@ export default function RecurringExpenses() {
               />
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+            <div className="flex justify-end gap-2 pt-2.5 border-t border-[#EFF1EB]">
               <Button type="button" variant="outline" onClick={() => setPayTarget(null)}>
                 إلغاء
               </Button>
               <Button
                 type="submit"
                 disabled={confirming || uploading}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white"
               >
                 {confirming ? 'جاري الترحيل...' : 'تأكيد السداد والترحيل للدفتر'}
               </Button>

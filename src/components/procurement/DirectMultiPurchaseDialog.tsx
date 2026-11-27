@@ -356,18 +356,18 @@ export default function DirectMultiPurchaseDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-4xl" dir="rtl">
-        <DialogHeader className="space-y-2 border-b border-slate-100 pb-3">
+        <DialogHeader className="space-y-2 border-b border-[#E5E7DF] pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <DialogTitle className="flex items-center gap-2 text-lg font-extrabold text-slate-900">
-              <PackagePlus className="h-5 w-5 text-emerald-600" />
+            <DialogTitle className="flex items-center gap-2 text-lg font-extrabold text-[#141714]">
+              <PackagePlus className="h-5 w-5 text-[#6FA524]" />
               تسجيل فاتورة شراء مباشر (متعددة الأصناف)
             </DialogTitle>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-bold text-emerald-800">
-              <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-3 py-1 text-xs font-bold text-[#3F6610]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#6FA524]" />
               مُسجّل العملية تلقائياً: {authenticatedAccountName || 'حسابك الحالي'}
             </span>
           </div>
-          <DialogDescription className="text-xs text-slate-500">
+          <DialogDescription className="text-xs text-[#5C635A]">
             سجّل فاتورة مورد كاملة بصنف واحد أو عدة أصناف دفعة واحدة، مع حساب تلقائي للإجمالي وإضافة الكميات مباشرة للرصيد المتاح بالمخزن.
           </DialogDescription>
         </DialogHeader>
@@ -377,7 +377,7 @@ export default function DirectMultiPurchaseDialog({
           <div className="space-y-1.5">
             <Label className="text-xs font-semibold">المورد المسجل</Label>
             <select
-              className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium"
+              className="h-10 w-full rounded-xl border border-[#DCE0D5] bg-white px-3 text-xs font-medium text-[#141714]"
               value={supplierId}
               onChange={(e) => {
                 setSupplierId(e.target.value);
@@ -397,7 +397,7 @@ export default function DirectMultiPurchaseDialog({
             <div className="space-y-1.5">
               <Label className="text-xs font-semibold">اسم مورد خارجي / نقدي</Label>
               <Input
-                className="h-9 text-xs"
+                className="h-10 text-xs"
                 placeholder="مثال: سوق العبور / مورد خضار"
                 value={customSupplierName}
                 onChange={(e) => setCustomSupplierName(e.target.value)}
@@ -408,7 +408,7 @@ export default function DirectMultiPurchaseDialog({
           <div className="space-y-1.5">
             <Label className="text-xs font-semibold">القائم بالشراء / المندوب</Label>
             <Input
-              className="h-9 text-xs"
+              className="h-10 text-xs"
               value={purchaserName}
               onChange={(e) => setPurchaserName(e.target.value)}
             />
@@ -417,7 +417,7 @@ export default function DirectMultiPurchaseDialog({
           <div className="space-y-1.5">
             <Label className="text-xs font-semibold">رقم الفاتورة (اختياري)</Label>
             <Input
-              className="h-9 text-xs"
+              className="h-10 text-xs"
               placeholder="INV-..."
               value={invoiceNumber}
               onChange={(e) => setInvoiceNumber(e.target.value)}
@@ -428,7 +428,7 @@ export default function DirectMultiPurchaseDialog({
             <Label className="text-xs font-semibold">تاريخ الفاتورة</Label>
             <Input
               type="date"
-              className="h-9 text-xs tabular-nums"
+              className="h-10 text-xs tabular-nums"
               value={invoiceDate}
               onChange={(e) => setInvoiceDate(e.target.value)}
             />
@@ -436,16 +436,16 @@ export default function DirectMultiPurchaseDialog({
         </div>
 
         {/* Invoice Lines */}
-        <div className="space-y-3 rounded-xl border border-slate-200/80 bg-slate-50/50 p-3.5">
+        <div className="space-y-3 rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h4 className="text-xs font-extrabold text-slate-800">
+            <h4 className="text-xs font-extrabold text-[#141714]">
               بنود وأصناف الفاتورة ({lines.length})
             </h4>
             <Button
               type="button"
               size="sm"
               variant="outline"
-              className="h-8 gap-1.5 rounded-lg bg-white text-xs font-bold border-emerald-300 text-emerald-700 hover:bg-emerald-50"
+              className="h-8 gap-1.5 bg-white text-xs font-bold border-[#CBE59E] text-[#3F6610] hover:bg-[#EDF7DC]"
               onClick={() => setLines((prev) => [...prev, makeRow()])}
             >
               <Plus className="h-3.5 w-3.5" />
@@ -476,11 +476,11 @@ export default function DirectMultiPurchaseDialog({
               return (
                 <div
                   key={row.rowId}
-                  className="rounded-xl border border-slate-200 bg-white p-3 shadow-2xs space-y-2.5"
+                  className="rounded-2xl border border-[#E5E7DF] bg-white p-3.5 space-y-2.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-slate-900 text-[11px] font-bold text-white tabular-nums">
+                      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#141714] text-[11px] font-bold text-[#96D43B] tabular-nums">
                         {idx + 1}
                       </span>
                       <button
@@ -493,8 +493,8 @@ export default function DirectMultiPurchaseDialog({
                         className={cn(
                           'rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer',
                           row.mode === 'new'
-                            ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                            : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100',
+                            ? 'border-[#CBE59E] bg-[#EDF7DC] text-[#3F6610]'
+                            : 'border-[#DCE0D5] bg-[#FAFAF7] text-[#5C635A] hover:bg-[#F5F6F1]',
                         )}
                       >
                         {row.mode === 'existing' ? '+ تعريف كصنف جديد غير مسجل' : '← اختيار من أصناف المخزن'}
@@ -504,9 +504,9 @@ export default function DirectMultiPurchaseDialog({
                     {lines.length > 1 && (
                       <Button
                         type="button"
-                        variant="ghost"
+                        variant="destructive"
                         size="icon"
-                        className="h-7 w-7 text-rose-600 hover:bg-rose-50"
+                        className="h-7 w-7 rounded-full"
                         onClick={() => setLines((prev) => prev.filter((r) => r.rowId !== row.rowId))}
                         aria-label="حذف السطر"
                       >
@@ -522,16 +522,16 @@ export default function DirectMultiPurchaseDialog({
                           <Label className="text-[11px] font-semibold">الصنف (ابحث واختر)</Label>
                           <div className="space-y-1.5">
                             <div className="relative">
-                              <Search className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                              <Search className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#8A9287]" />
                               <Input
-                                className="h-8 pr-8 text-xs"
+                                className="h-9 pr-8 text-xs"
                                 placeholder="ابحث بالاسم أو الكود..."
                                 value={row.searchQuery}
                                 onChange={(e) => updateRow(row.rowId, { searchQuery: e.target.value })}
                               />
                             </div>
                             <select
-                              className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold"
+                              className="h-10 w-full rounded-xl border border-[#DCE0D5] bg-white px-2.5 text-xs font-semibold"
                               value={row.itemId}
                               onChange={(e) => handleSelectItem(row.rowId, e.target.value)}
                             >
@@ -564,7 +564,7 @@ export default function DirectMultiPurchaseDialog({
                           <Label className="text-[11px] font-semibold">الوحدة (تبديل ذكي)</Label>
                           <select
                             aria-label="وحدة الشراء في السطر"
-                            className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold"
+                            className="h-9 w-full rounded-xl border border-[#DCE0D5] bg-white px-2 text-xs font-semibold"
                             value={row.selectedUnit}
                             disabled={!selectedItem}
                             onChange={(e) =>
@@ -600,7 +600,7 @@ export default function DirectMultiPurchaseDialog({
 
                         <div className="space-y-1">
                           <Label className="text-[11px] font-semibold">إجمالي السطر</Label>
-                          <div className="flex h-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-extrabold text-slate-900 tabular-nums">
+                          <div className="flex h-9 items-center justify-center rounded-xl border border-[#E5E7DF] bg-[#FAFAF7] px-2 text-xs font-extrabold text-[#141714] tabular-nums">
                             {formatEGPCurrency(lineTotal)}
                           </div>
                         </div>
@@ -614,7 +614,7 @@ export default function DirectMultiPurchaseDialog({
                         );
                         if (!conv || conv.usageQuantity === undefined) return null;
                         return (
-                          <p className="text-[11px] font-medium text-emerald-800 bg-emerald-50/60 border border-emerald-200/70 rounded-lg px-2.5 py-1 tabular-nums">
+                          <p className="text-[11px] font-medium text-[#3F6610] bg-[#EDF7DC] border border-[#CBE59E] rounded-xl px-3 py-1.5 tabular-nums">
                             سيُضاف لرصيد المخزن: <strong>{conv.usageQuantity.toLocaleString('en-US', { maximumFractionDigits: 4 })} {getUnitLabel(selectedItem.usageUnit)}</strong>
                             {normalizePurchaseUnit(selectedItem.purchaseUnit) !== row.selectedUnit && (
                               <span> (يعادل {conv.quantity.toLocaleString('en-US', { maximumFractionDigits: 4 })} {getUnitLabel(selectedItem.purchaseUnit)})</span>
@@ -628,7 +628,7 @@ export default function DirectMultiPurchaseDialog({
                       <div className="grid gap-2.5 md:grid-cols-[1.2fr_0.8fr_0.7fr_0.6fr_0.7fr]">
                         <div className="space-y-1">
                           <Label className="text-[11px] font-semibold flex items-center gap-1">
-                            <Sparkles className="h-3 w-3 text-emerald-600" /> اسم الصنف الجديد *
+                            <Sparkles className="h-3 w-3 text-[#6FA524]" /> اسم الصنف الجديد *
                           </Label>
                           <Input
                             className="h-9 text-xs"
@@ -647,7 +647,7 @@ export default function DirectMultiPurchaseDialog({
                         <div className="space-y-1">
                           <Label className="text-[11px] font-semibold">الفئة (تلقائي)</Label>
                           <select
-                            className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs"
+                            className="h-9 w-full rounded-xl border border-[#DCE0D5] bg-white px-2 text-xs"
                             value={row.newItemCategory}
                             onChange={(e) =>
                               updateRow(row.rowId, {
@@ -672,7 +672,7 @@ export default function DirectMultiPurchaseDialog({
                         <div className="space-y-1">
                           <Label className="text-[11px] font-semibold">وحدة الشراء</Label>
                           <select
-                            className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2 text-xs"
+                            className="h-9 w-full rounded-xl border border-[#DCE0D5] bg-white px-2 text-xs"
                             value={row.newItemUnit}
                             onChange={(e) => {
                               const nextPurchase = e.target.value as InventoryUnit;
@@ -720,11 +720,11 @@ export default function DirectMultiPurchaseDialog({
                         </div>
                       </div>
 
-                      <div className="grid gap-2.5 rounded-lg border border-slate-200/70 bg-slate-50/70 p-2.5 sm:grid-cols-3">
+                      <div className="grid gap-2.5 rounded-xl border border-[#E5E7DF] bg-[#FAFAF7] p-3 sm:grid-cols-3">
                         <div className="space-y-1">
                           <Label className="text-[11px] font-semibold">وحدة السحب بالمخزن</Label>
                           <select
-                            className="h-8 w-full rounded-md border border-slate-200 bg-white px-2 text-xs"
+                            className="h-9 w-full rounded-xl border border-[#DCE0D5] bg-white px-2 text-xs"
                             value={row.newItemUsageUnit}
                             onChange={(e) => {
                               const nextUsage = e.target.value as InventoryUnit;
@@ -781,7 +781,7 @@ export default function DirectMultiPurchaseDialog({
                                 }
                               />
                               <select
-                                className="h-8 w-20 rounded-md border border-slate-200 bg-white px-1.5 text-xs font-semibold"
+                                className="h-8 w-20 rounded-xl border border-[#DCE0D5] bg-white px-1.5 text-xs font-semibold"
                                 value={row.newItemPackSizeUnit}
                                 onChange={(e) =>
                                   updateRow(row.rowId, {
@@ -802,14 +802,14 @@ export default function DirectMultiPurchaseDialog({
                   )}
 
                   {row.mode === 'new' && matchedCatalogItem && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-300 bg-amber-50/80 px-3 py-2 text-xs">
-                      <span className="font-semibold text-amber-950">
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6] px-3 py-2 text-xs">
+                      <span className="font-semibold text-[#9A5B04]">
                         تم التعرف تلقائياً على صنف مسجل في المخزن باسم «{matchedCatalogItem.name}» لمنع تكرار الصنف باسمين.
                       </span>
                       <Button
                         type="button"
                         size="sm"
-                        className="h-7 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                        className="h-8 text-xs font-bold"
                         onClick={() => {
                           const factor =
                             matchedCatalogItem.conversionFactor > 0
@@ -851,7 +851,7 @@ export default function DirectMultiPurchaseDialog({
           <div className="space-y-1.5">
             <Label className="text-xs font-semibold">نظام السداد</Label>
             <select
-              className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold"
+              className="h-10 w-full rounded-xl border border-[#DCE0D5] bg-white px-3 text-xs font-bold"
               value={paymentMode}
               onChange={(e) =>
                 setPaymentMode(e.target.value as 'cash' | 'bank_transfer' | 'credit' | 'partial')
@@ -872,7 +872,7 @@ export default function DirectMultiPurchaseDialog({
                 min="0"
                 max={grandTotal}
                 step="0.01"
-                className="h-9 text-xs font-bold tabular-nums"
+                className="h-10 text-xs font-bold tabular-nums"
                 value={partialPaidAmount}
                 onChange={(e) => setPartialPaidAmount(e.target.value)}
               />
@@ -881,10 +881,10 @@ export default function DirectMultiPurchaseDialog({
 
           {remainingDue > 0 && (
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold text-amber-800">تاريخ استحقاق الباقي *</Label>
+              <Label className="text-xs font-semibold text-[#9A5B04]">تاريخ استحقاق الباقي *</Label>
               <Input
                 type="date"
-                className="h-9 text-xs tabular-nums border-amber-300"
+                className="h-10 text-xs tabular-nums border-[#F5D08A]"
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
               />
@@ -897,7 +897,7 @@ export default function DirectMultiPurchaseDialog({
               type="number"
               min="0"
               step="0.01"
-              className="h-9 text-xs tabular-nums"
+              className="h-10 text-xs tabular-nums"
               value={discountAmount}
               onChange={(e) => setDiscountAmount(e.target.value)}
             />
@@ -909,7 +909,7 @@ export default function DirectMultiPurchaseDialog({
               type="number"
               min="0"
               step="0.01"
-              className="h-9 text-xs tabular-nums"
+              className="h-10 text-xs tabular-nums"
               value={taxAmount}
               onChange={(e) => setTaxAmount(e.target.value)}
             />
@@ -917,7 +917,7 @@ export default function DirectMultiPurchaseDialog({
 
           <div className="space-y-1.5 sm:col-span-2">
             <Label className="text-xs font-semibold flex items-center gap-1">
-              <Upload className="h-3.5 w-3.5 text-slate-500" /> إرفاق صورة الفاتورة أو PDF (اختياري)
+              <Upload className="h-3.5 w-3.5 text-[#5C635A]" /> إرفاق صورة الفاتورة أو PDF (اختياري)
             </Label>
             <Input
               type="file"
@@ -940,21 +940,21 @@ export default function DirectMultiPurchaseDialog({
         </div>
 
         {/* Summary Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/50 px-4 py-3 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#4E7D1E] bg-[#1B2E16] px-4 py-3.5 text-xs text-white">
           <div className="flex flex-wrap items-center gap-4 tabular-nums">
             <span>
-              إجمالي البنود: <strong>{formatEGPCurrency(subtotal)}</strong>
+              إجمالي البنود: <strong className="text-[#96D43B]">{formatEGPCurrency(subtotal)}</strong>
             </span>
             {discountNum > 0 && (
-              <span className="text-emerald-700">خصم: -{formatEGPCurrency(discountNum)}</span>
+              <span className="text-[#96D43B]">خصم: -{formatEGPCurrency(discountNum)}</span>
             )}
             {taxNum > 0 && <span>ضريبة: +{formatEGPCurrency(taxNum)}</span>}
           </div>
           <div className="flex flex-wrap items-center gap-3 tabular-nums">
-            <Badge variant="outline" className="bg-white text-slate-900 font-extrabold text-xs px-3 py-1">
+            <Badge variant="outline" className="bg-white text-[#141714] font-extrabold text-xs px-3 py-1">
               الصافي: {formatEGPCurrency(grandTotal)}
             </Badge>
-            <Badge className="bg-emerald-600 text-white font-bold text-xs px-2.5 py-1">
+            <Badge variant="success" className="font-bold text-xs px-2.5 py-1">
               مدفوع: {formatEGPCurrency(effectivePaidAmount)}
             </Badge>
             {remainingDue > 0 && (
@@ -965,16 +965,16 @@ export default function DirectMultiPurchaseDialog({
           </div>
         </div>
 
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/40 p-3 text-right">
+        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#CBE59E] bg-[#EDF7DC]/60 p-3.5 text-right">
           <input
             type="checkbox"
-            className="mt-1 h-4 w-4 accent-emerald-600"
+            className="mt-1 h-4 w-4 accent-[#82BD2F]"
             checked={autoReceive}
             onChange={(e) => setAutoReceive(e.target.checked)}
           />
           <div className="space-y-0.5 text-xs">
-            <div className="font-bold text-emerald-950">إضافة الأصناف إلى رصيد المخزون المتاح فوراً عند الحفظ</div>
-            <p className="text-emerald-800/90">
+            <div className="font-bold text-[#3F6610]">إضافة الأصناف إلى رصيد المخزون المتاح فوراً عند الحفظ</div>
+            <p className="text-[#3F6610]/90">
               تُضاف الكميات المشتراة تلقائياً إلى رصيد المخزن المركزي ومتوسط التكلفة؛ ألغِ التحديد فقط إذا كانت البضاعة لم تصل بعد.
             </p>
           </div>
@@ -991,7 +991,7 @@ export default function DirectMultiPurchaseDialog({
           </Button>
           <Button
             type="button"
-            className="gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
+            className="gap-1.5 font-bold"
             disabled={saving}
             onClick={() => void handleSubmit()}
           >

@@ -348,65 +348,65 @@ export default function Orders({
 
         {/* KPI Row */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 items-stretch">
-          <Card className="p-5 flex flex-col justify-between">
+          <Card className="p-5 sm:p-6 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-slate-500">عدد الطلبات المعروضة</p>
-              <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200/60 flex items-center justify-center text-slate-600">
-                <ClipboardList className="w-4 h-4" />
+              <p className="text-[13px] font-semibold text-[#5C635A]">عدد الطلبات المعروضة</p>
+              <div className="w-10 h-10 rounded-xl bg-[#F3F5EE] flex items-center justify-center text-[#141714]">
+                <ClipboardList className="w-5 h-5" />
               </div>
             </div>
-            <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums tracking-tight">
+            <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">
               {summary.orderCount.toLocaleString('en-US')}
             </p>
           </Card>
 
-          <Card className="p-5 flex flex-col justify-between">
+          <Card className="p-5 sm:p-6 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-slate-500">إجمالي عدد الوجبات</p>
-              <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200/60 flex items-center justify-center text-slate-600">
-                <CookingPot className="w-4 h-4" />
+              <p className="text-[13px] font-semibold text-[#5C635A]">إجمالي عدد الوجبات</p>
+              <div className="w-10 h-10 rounded-xl bg-[#F3F5EE] flex items-center justify-center text-[#6FA524]">
+                <CookingPot className="w-5 h-5" />
               </div>
             </div>
-            <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums tracking-tight">
+            <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">
               {summary.totalMeals.toLocaleString('en-US')}
             </p>
           </Card>
 
-          <Card className="p-5 flex flex-col justify-between border-t-2 border-t-emerald-500">
+          <Card className="p-5 sm:p-6 flex flex-col justify-between bg-[#1B2E16] border-[#4E7D1E] text-white shadow-[0_10px_28px_rgba(27,46,22,0.16)]">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-slate-500">إجمالي المبيعات الصافية</p>
-              <div className="w-8 h-8 rounded-lg bg-emerald-50 border border-emerald-200/60 flex items-center justify-center text-emerald-700">
-                <DollarSign className="w-4 h-4" />
+              <p className="text-[13px] font-semibold text-[#A7B0A4]">إجمالي المبيعات الصافية</p>
+              <div className="w-10 h-10 rounded-xl bg-[#141714]/60 border border-[#4E7D1E] flex items-center justify-center text-[#96D43B]">
+                <DollarSign className="w-5 h-5" />
               </div>
             </div>
-            <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums tracking-tight">
+            <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#96D43B] tabular-nums tracking-tight">
               {formatEGPCurrency(summary.totalSales)}
             </p>
           </Card>
 
           <Card
             className={cn(
-              'p-5 flex flex-col justify-between',
-              (statusCounts.delayed || 0) > 0 && 'bg-amber-50/40 border-amber-200/90 border-r-4 border-r-amber-500',
+              'p-5 sm:p-6 flex flex-col justify-between',
+              (statusCounts.delayed || 0) > 0 && 'bg-[#FEF7E6] border-[#F5D08A] border-r-[3px] border-r-[#D97706]',
             )}
           >
             <div className="flex items-center justify-between">
-              <p className={cn('text-xs font-medium', (statusCounts.delayed || 0) > 0 ? 'text-amber-900' : 'text-slate-500')}>
+              <p className={cn('text-[13px] font-semibold', (statusCounts.delayed || 0) > 0 ? 'text-[#9A5B04]' : 'text-[#5C635A]')}>
                 متأخرة أكثر من 6 ساعات
               </p>
               <div
                 className={cn(
-                  'w-8 h-8 rounded-lg flex items-center justify-center',
+                  'w-10 h-10 rounded-xl flex items-center justify-center',
                   (statusCounts.delayed || 0) > 0
-                    ? 'bg-amber-100/80 text-amber-700'
-                    : 'bg-slate-50 border border-slate-200/60 text-slate-600',
+                    ? 'bg-white/70 border border-[#F5D08A] text-[#9A5B04]'
+                    : 'bg-[#F3F5EE] text-[#5C635A]',
                 )}
               >
-                <AlertTriangle className="w-4 h-4" />
+                <AlertTriangle className="w-5 h-5" />
               </div>
             </div>
-            <div className="mt-2 flex items-end justify-between gap-2">
-              <p className={cn('text-2xl font-bold tabular-nums tracking-tight', (statusCounts.delayed || 0) > 0 ? 'text-amber-950' : 'text-slate-900')}>
+            <div className="mt-3 flex items-end justify-between gap-2">
+              <p className={cn('text-[28px] leading-tight font-extrabold tabular-nums tracking-tight', (statusCounts.delayed || 0) > 0 ? 'text-[#9A5B04]' : 'text-[#141714]')}>
                 {(statusCounts.delayed || 0).toLocaleString('en-US')}
               </p>
               {(statusCounts.delayed || 0) > 0 && (
@@ -414,10 +414,10 @@ export default function Orders({
                   type="button"
                   onClick={() => updateFilter('delayedOnly', !filters.delayedOnly)}
                   className={cn(
-                    'px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer',
+                    'px-3 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer',
                     filters.delayedOnly
-                      ? 'bg-amber-600 text-white'
-                      : 'bg-amber-100 text-amber-800 hover:bg-amber-200',
+                      ? 'bg-[#D97706] text-white'
+                      : 'bg-white border border-[#F5D08A] text-[#9A5B04] hover:bg-[#FDEFD0]',
                   )}
                 >
                   {filters.delayedOnly ? 'إلغاء فلتر التأخير' : 'عرض المتأخرة فقط'}
@@ -428,10 +428,10 @@ export default function Orders({
         </div>
 
         {/* Unified Instant Filter & View Mode Workspace Bar */}
-        <Card className="p-4 space-y-3.5">
+        <Card className="p-5 space-y-4">
           {/* Top row: Quick Date Presets + View Switcher */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="inline-flex flex-wrap items-center rounded-xl bg-[#EAECE4] p-1 gap-1">
               {(
                 [
                   { id: 'today', label: 'اليوم' },
@@ -446,10 +446,10 @@ export default function Orders({
                   type="button"
                   onClick={() => applyPreset(p.id)}
                   className={cn(
-                    'px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer',
+                    'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer',
                     filters.preset === p.id
-                      ? 'bg-emerald-600 text-white shadow-xs'
-                      : 'bg-slate-50 text-slate-600 border border-slate-200/80 hover:bg-slate-100 hover:text-slate-900',
+                      ? 'bg-[#82BD2F] text-white shadow-xs'
+                      : 'text-[#5C635A] hover:text-[#141714]',
                   )}
                 >
                   {p.label}
@@ -458,13 +458,13 @@ export default function Orders({
             </div>
 
             {/* 3-Mode View Switcher */}
-            <div className="inline-flex items-center rounded-lg border border-slate-200/80 bg-slate-50 p-0.5">
+            <div className="inline-flex items-center rounded-xl bg-[#EAECE4] p-1 gap-1">
               <button
                 type="button"
                 onClick={() => setViewMode('cards')}
                 className={cn(
-                  'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer',
-                  viewMode === 'cards' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800',
+                  'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer',
+                  viewMode === 'cards' ? 'bg-[#141714] text-white shadow-xs' : 'text-[#5C635A] hover:text-[#141714]',
                 )}
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
@@ -474,8 +474,8 @@ export default function Orders({
                 type="button"
                 onClick={() => setViewMode('table')}
                 className={cn(
-                  'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer',
-                  viewMode === 'table' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800',
+                  'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer',
+                  viewMode === 'table' ? 'bg-[#141714] text-white shadow-xs' : 'text-[#5C635A] hover:text-[#141714]',
                 )}
               >
                 <Table2 className="h-3.5 w-3.5" />
@@ -485,8 +485,8 @@ export default function Orders({
                 type="button"
                 onClick={() => setViewMode('kanban')}
                 className={cn(
-                  'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer',
-                  viewMode === 'kanban' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800',
+                  'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer',
+                  viewMode === 'kanban' ? 'bg-[#141714] text-white shadow-xs' : 'text-[#5C635A] hover:text-[#141714]',
                 )}
               >
                 <Kanban className="h-3.5 w-3.5" />
@@ -496,18 +496,18 @@ export default function Orders({
           </div>
 
           {/* Middle row: Search + Date range + Brand + Status Select */}
-          <div className="grid gap-2.5 lg:grid-cols-[1fr_165px_165px_170px_170px]">
+          <div className="grid gap-2.5 lg:grid-cols-[1fr_170px_170px_175px_175px]">
             <div className="relative">
-              <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A9287]" />
               <Input
                 value={filters.search}
                 onChange={(e) => updateFilter('search', e.target.value)}
                 placeholder="بحث فوري بالاسم، الهاتف، رقم الطلب، أو العنوان..."
-                className="pr-9 h-9 text-xs"
+                className="pr-10 h-11 text-xs"
               />
             </div>
             <div className="relative">
-              <CalendarDays className="absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 pointer-events-none" />
+              <CalendarDays className="absolute right-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#8A9287] pointer-events-none" />
               <Input
                 type="date"
                 aria-label="من تاريخ"
@@ -516,11 +516,11 @@ export default function Orders({
                   setVisibleLimit(PAGE_CHUNK);
                   setFilters((c) => ({ ...c, startDate: e.target.value, preset: 'custom' }));
                 }}
-                className="pr-8 h-9 text-xs tabular-nums"
+                className="pr-9 h-11 text-xs tabular-nums"
               />
             </div>
             <div className="relative">
-              <CalendarDays className="absolute right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 pointer-events-none" />
+              <CalendarDays className="absolute right-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#8A9287] pointer-events-none" />
               <Input
                 type="date"
                 aria-label="إلى تاريخ"
@@ -529,11 +529,11 @@ export default function Orders({
                   setVisibleLimit(PAGE_CHUNK);
                   setFilters((c) => ({ ...c, endDate: e.target.value, preset: 'custom' }));
                 }}
-                className="pr-8 h-9 text-xs tabular-nums"
+                className="pr-9 h-11 text-xs tabular-nums"
               />
             </div>
             <Select value={filters.brandId} onValueChange={(value) => updateFilter('brandId', value)}>
-              <SelectTrigger className="h-9 text-xs">
+              <SelectTrigger className="h-11 text-xs">
                 <SelectValue placeholder="كل العلامات" />
               </SelectTrigger>
               <SelectContent>
@@ -546,7 +546,7 @@ export default function Orders({
               </SelectContent>
             </Select>
             <Select value={filters.status} onValueChange={(value) => updateFilter('status', value)}>
-              <SelectTrigger className="h-9 text-xs">
+              <SelectTrigger className="h-11 text-xs">
                 <SelectValue placeholder="كل الحالات" />
               </SelectTrigger>
               <SelectContent>
@@ -562,20 +562,20 @@ export default function Orders({
           </div>
 
           {/* Bottom row: Live Status Count Pills + Operational Bulk Actions */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-[#EFF1EB]">
             <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => updateFilter('status', 'all')}
                 className={cn(
-                  'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer tabular-nums',
+                  'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer tabular-nums',
                   filters.status === 'all' && !filters.delayedOnly
-                    ? 'bg-slate-900 text-white'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
+                    ? 'bg-[#141714] text-white'
+                    : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F5F6F1] hover:border-[#82BD2F]',
                 )}
               >
                 <span>الكل</span>
-                <span className="opacity-80">{(statusCounts.all || 0).toLocaleString('en-US')}</span>
+                <span className="opacity-85">{(statusCounts.all || 0).toLocaleString('en-US')}</span>
               </button>
               {(Object.entries(STATUS_LABELS) as [OrderStatus, string][]).map(([statusKey, label]) => {
                 const count = statusCounts[statusKey] || 0;
@@ -586,14 +586,14 @@ export default function Orders({
                     type="button"
                     onClick={() => updateFilter('status', statusKey)}
                     className={cn(
-                      'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer tabular-nums',
+                      'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer tabular-nums',
                       active
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-slate-50 border border-slate-200/80 text-slate-600 hover:bg-slate-100',
+                        ? 'bg-[#82BD2F] text-white font-bold shadow-xs'
+                        : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F5F6F1] hover:border-[#82BD2F]',
                     )}
                   >
                     <span>{label}</span>
-                    <span className={cn('px-1.5 rounded-full text-[10px]', active ? 'bg-white/20' : 'bg-slate-200/70 text-slate-700')}>
+                    <span className={cn('px-1.5 rounded-full text-[10px] font-bold', active ? 'bg-white/25 text-white' : 'bg-[#EAECE4] text-[#141714]')}>
                       {count.toLocaleString('en-US')}
                     </span>
                   </button>
@@ -606,7 +606,7 @@ export default function Orders({
                 <Button
                   size="sm"
                   variant="outline"
-                  className="h-8 rounded-lg gap-1.5 text-xs font-semibold border-emerald-200 text-emerald-700 hover:bg-emerald-50"
+                  className="h-9 gap-1.5 text-xs font-bold border-[#CBE59E] bg-[#EDF7DC] text-[#3F6610] hover:bg-[#E2F2C8]"
                   onClick={() => setBulkConfirmOpen(true)}
                   disabled={ordersToBulkConfirm.length === 0 || bulkUpdating}
                 >
@@ -616,15 +616,15 @@ export default function Orders({
               )}
               <Button
                 size="sm"
-                variant="outline"
-                className="h-8 rounded-lg gap-1.5 text-xs font-semibold"
+                variant="dark"
+                className="h-9 gap-1.5 text-xs font-semibold"
                 onClick={() => window.print()}
                 disabled={printableOrders.length === 0}
               >
                 <Printer className="h-3.5 w-3.5" />
                 طباعة فواتير اليوم
               </Button>
-              <Button size="sm" variant="ghost" className="h-8 rounded-lg gap-1 text-xs text-slate-500 hover:text-slate-900" onClick={resetFilters}>
+              <Button size="sm" variant="ghost" className="h-9 gap-1 text-xs" onClick={resetFilters}>
                 <RotateCcw className="h-3.5 w-3.5" />
                 إعادة تعيين
               </Button>
@@ -636,11 +636,11 @@ export default function Orders({
         {loading ? (
           <div className="space-y-3">
             {[1, 2, 3, 4].map((i) => (
-              <Skeleton key={i} className="h-32 w-full rounded-xl" />
+              <Skeleton key={i} className="h-32 w-full rounded-[20px]" />
             ))}
           </div>
         ) : filtered.length === 0 ? (
-          <Card className="border-dashed py-12 text-center text-sm text-slate-500">
+          <Card className="border-dashed py-12 text-center text-sm text-[#5C635A]">
             {orders.length === 0 ? 'لا توجد طلبات بعد. أنشئ أول طلب الآن.' : 'لا توجد طلبات مطابقة للفلاتر الحالية.'}
           </Card>
         ) : viewMode === 'table' ? (
@@ -649,15 +649,15 @@ export default function Orders({
             <div className="overflow-x-auto">
               <table className="w-full min-w-[880px] text-right text-xs">
                 <thead>
-                  <tr className="border-b border-slate-100 bg-slate-50/80 text-slate-500 font-semibold">
-                    <th className="px-4 py-3">رقم الطلب</th>
-                    <th className="px-4 py-3">العميل</th>
-                    <th className="px-4 py-3">البراند</th>
-                    <th className="px-4 py-3">الباقة / الوجبات</th>
-                    <th className="px-4 py-3">تاريخ التنفيذ</th>
-                    <th className="px-4 py-3">القيمة</th>
-                    <th className="px-4 py-3">الحالة</th>
-                    <th className="px-4 py-3 text-left">إجراءات سريعة</th>
+                  <tr className="border-b border-[#E5E7DF] bg-[#F7F8F4] text-[#5C635A] text-[12px] font-bold">
+                    <th className="px-4 py-3.5">رقم الطلب</th>
+                    <th className="px-4 py-3.5">العميل</th>
+                    <th className="px-4 py-3.5">البراند</th>
+                    <th className="px-4 py-3.5">الباقة / الوجبات</th>
+                    <th className="px-4 py-3.5">تاريخ التنفيذ</th>
+                    <th className="px-4 py-3.5">القيمة</th>
+                    <th className="px-4 py-3.5">الحالة</th>
+                    <th className="px-4 py-3.5 text-left">إجراءات سريعة</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -666,56 +666,56 @@ export default function Orders({
                     const nextStatus = NEXT_STATUS[order.status];
                     const mealCount = getOrderMealCount(order, meals, packages);
                     return (
-                      <tr key={order.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/70 transition-colors">
-                        <td className="px-4 py-3 font-semibold text-slate-500 tabular-nums">{order.order_number}</td>
-                        <td className="px-4 py-3">
-                          <div className="font-bold text-slate-900">{order.customer_name}</div>
-                          <div className="text-[11px] text-slate-500 tabular-nums">{order.phone}</div>
+                      <tr key={order.id} className="border-b border-[#EFF1EB] last:border-0 hover:bg-[#F7FBF0] transition-colors">
+                        <td className="px-4 py-3.5 font-semibold text-[#5C635A] tabular-nums">{order.order_number}</td>
+                        <td className="px-4 py-3.5">
+                          <div className="font-bold text-[#141714]">{order.customer_name}</div>
+                          <div className="text-[11px] text-[#5C635A] tabular-nums">{order.phone}</div>
                         </td>
-                        <td className="px-4 py-3">
+                        <td className="px-4 py-3.5">
                           {brand ? (
                             <span
-                              className="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold border"
+                              className="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold border"
                               style={{ backgroundColor: `${brand.color}14`, borderColor: `${brand.color}38`, color: brand.color }}
                             >
                               {brand.name}
                             </span>
                           ) : (
-                            <span className="text-slate-400">—</span>
+                            <span className="text-[#8A9287]">—</span>
                           )}
                         </td>
-                        <td className="px-4 py-3">
-                          <div className="font-medium text-slate-800 truncate max-w-[180px]">{order.package || 'وجبات من المنيو'}</div>
-                          <div className="text-[11px] text-slate-500 tabular-nums">{mealCount.toLocaleString('en-US')} وجبة</div>
+                        <td className="px-4 py-3.5">
+                          <div className="font-semibold text-[#141714] truncate max-w-[180px]">{order.package || 'وجبات من المنيو'}</div>
+                          <div className="text-[11px] text-[#5C635A] tabular-nums">{mealCount.toLocaleString('en-US')} وجبة</div>
                         </td>
-                        <td className="px-4 py-3 tabular-nums text-slate-600">{order.execution_date}</td>
-                        <td className="px-4 py-3 font-bold text-emerald-700 tabular-nums tracking-tight">{formatEGPCurrency(order.price)}</td>
-                        <td className="px-4 py-3">
+                        <td className="px-4 py-3.5 tabular-nums text-[#5C635A]">{order.execution_date}</td>
+                        <td className="px-4 py-3.5 font-extrabold text-[#3F6610] tabular-nums tracking-tight">{formatEGPCurrency(order.price)}</td>
+                        <td className="px-4 py-3.5">
                           <OrderStatusBadge status={order.status} />
                         </td>
-                        <td className="px-4 py-3">
+                        <td className="px-4 py-3.5">
                           <div className="flex items-center justify-end gap-1.5">
                             {nextStatus && (
                               <Button
                                 size="sm"
-                                className="h-7 px-2.5 text-[11px] bg-emerald-600 hover:bg-emerald-700 text-white gap-1"
+                                className="h-8 px-3 text-[11px] gap-1"
                                 onClick={() => void quickAdvanceStatus(order)}
                               >
                                 <span>{STATUS_LABELS[nextStatus]}</span>
                                 <ArrowLeft className="h-3 w-3" />
                               </Button>
                             )}
-                            <Button size="sm" variant="outline" className="h-7 px-2 text-[11px]" onClick={() => setEditingOrder(order)}>
+                            <Button size="sm" variant="outline" className="h-8 px-2.5 text-[11px] rounded-xl" onClick={() => setEditingOrder(order)}>
                               <Pencil className="h-3 w-3" />
                             </Button>
                             <a
                               href={buildOrderLocationUrl(order)}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#DCE0D5] bg-white text-[#5C635A] hover:bg-[#F5F6F1] hover:border-[#82BD2F] hover:text-[#141714] transition-colors"
                               title="فتح الخريطة"
                             >
-                              <ExternalLink className="h-3 w-3" />
+                              <ExternalLink className="h-3.5 w-3.5" />
                             </a>
                           </div>
                         </td>
@@ -728,21 +728,21 @@ export default function Orders({
           </Card>
         ) : viewMode === 'kanban' ? (
           /* Live Kitchen & Delivery Kanban Board */
-          <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-5 items-start">
+          <div className="grid gap-3.5 md:grid-cols-3 xl:grid-cols-5 items-start">
             {KANBAN_COLUMNS.map((colStatus) => {
               const colOrders = filtered.filter((o) => o.status === colStatus);
               const colTotal = colOrders.reduce((s, o) => s + o.price, 0);
               return (
-                <div key={colStatus} className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/70">
+                <div key={colStatus} className="rounded-[20px] border border-[#E5E7DF] bg-[#FAFAF7] p-3.5 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E5E7DF]">
                     <OrderStatusBadge status={colStatus} />
-                    <span className="text-[11px] font-bold text-slate-600 tabular-nums">
+                    <span className="text-[11px] font-bold text-[#5C635A] tabular-nums">
                       {colOrders.length.toLocaleString('en-US')} · {formatEGPCurrency(colTotal)}
                     </span>
                   </div>
-                  <div className="space-y-2 max-h-[65vh] overflow-y-auto pl-0.5">
+                  <div className="space-y-2.5 max-h-[65vh] overflow-y-auto pl-0.5">
                     {colOrders.length === 0 ? (
-                      <p className="py-6 text-center text-[11px] text-slate-400">لا توجد طلبات</p>
+                      <p className="py-6 text-center text-[11px] text-[#8A9287]">لا توجد طلبات</p>
                     ) : (
                       colOrders.map((order) => {
                         const nextStatus = NEXT_STATUS[order.status];
@@ -750,24 +750,24 @@ export default function Orders({
                         return (
                           <div
                             key={order.id}
-                            className="rounded-lg border border-slate-200/80 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-2"
+                            className="rounded-2xl border border-[#E5E7DF] bg-white p-3.5 shadow-[0_2px_12px_rgba(20,23,20,0.03)] hover:border-[#CBE59E] transition-all space-y-2"
                           >
                             <div className="flex items-start justify-between gap-2">
-                              <span className="text-xs font-bold text-slate-900 truncate">{order.customer_name}</span>
-                              <span className="text-[11px] font-bold text-emerald-700 tabular-nums shrink-0">
+                              <span className="text-xs font-bold text-[#141714] truncate">{order.customer_name}</span>
+                              <span className="text-[11px] font-extrabold text-[#3F6610] tabular-nums shrink-0">
                                 {formatEGPCurrency(order.price)}
                               </span>
                             </div>
-                            <div className="flex items-center justify-between text-[11px] text-slate-500 tabular-nums">
+                            <div className="flex items-center justify-between text-[11px] text-[#5C635A] tabular-nums">
                               <span>{order.phone}</span>
-                              {brand && <span className="truncate max-w-[90px] font-medium" style={{ color: brand.color }}>{brand.name}</span>}
+                              {brand && <span className="truncate max-w-[90px] font-semibold" style={{ color: brand.color }}>{brand.name}</span>}
                             </div>
-                            <p className="text-[11px] text-slate-600 line-clamp-1">{order.package}</p>
-                            <div className="flex items-center justify-between gap-1.5 pt-1 border-t border-slate-100">
+                            <p className="text-[11px] text-[#5C635A] line-clamp-1">{order.package}</p>
+                            <div className="flex items-center justify-between gap-1.5 pt-2 border-t border-[#EFF1EB]">
                               <button
                                 type="button"
                                 onClick={() => setEditingOrder(order)}
-                                className="text-[11px] font-medium text-slate-500 hover:text-slate-900 cursor-pointer"
+                                className="text-[11px] font-semibold text-[#5C635A] hover:text-[#141714] cursor-pointer"
                               >
                                 تعديل
                               </button>
@@ -775,7 +775,7 @@ export default function Orders({
                                 <button
                                   type="button"
                                   onClick={() => void quickAdvanceStatus(order)}
-                                  className="inline-flex items-center gap-1 rounded-md bg-emerald-50 border border-emerald-200/60 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-100 cursor-pointer"
+                                  className="inline-flex items-center gap-1 rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-2.5 py-0.5 text-[11px] font-bold text-[#3F6610] hover:bg-[#E2F2C8] cursor-pointer"
                                 >
                                   <span>{STATUS_LABELS[nextStatus]}</span>
                                   <ArrowLeft className="h-3 w-3" />
@@ -814,7 +814,7 @@ export default function Orders({
             <Button
               variant="outline"
               size="sm"
-              className="rounded-lg text-xs font-semibold tabular-nums"
+              className="text-xs font-semibold tabular-nums"
               onClick={() => setVisibleLimit((prev) => prev + PAGE_CHUNK)}
             >
               عرض المزيد ({(filtered.length - visibleLimit).toLocaleString('en-US')} طلب متبقي)
@@ -834,7 +834,6 @@ export default function Orders({
           <AlertDialogFooter>
             <AlertDialogCancel disabled={bulkUpdating}>رجوع</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-emerald-600 hover:bg-emerald-700 text-white"
               onClick={() => void confirmVisibleOrders()}
               disabled={bulkUpdating || ordersToBulkConfirm.length === 0}
             >

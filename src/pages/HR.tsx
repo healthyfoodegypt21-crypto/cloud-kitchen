@@ -144,23 +144,23 @@ export default function HR() {
   return (
     <div className="space-y-5">
       <AppLayoutHeaderPortal>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200/60 px-3 py-1 text-xs font-semibold text-emerald-700 tabular-nums">
-          <UsersRound className="h-3.5 w-3.5" />
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-3.5 py-1 text-xs font-bold text-[#3F6610] tabular-nums">
+          <UsersRound className="h-3.5 w-3.5 text-[#6FA524]" />
           <span>{activeEmployees.length.toLocaleString('en-US')} موظف نشط</span>
         </span>
       </AppLayoutHeaderPortal>
 
       <Tabs defaultValue="dashboard" dir="rtl" className="w-full space-y-4">
         <div className="overflow-x-auto pb-1">
-          <TabsList className="inline-flex h-auto min-w-full sm:min-w-0 justify-start gap-1 rounded-xl border border-slate-200/80 bg-white p-1">
-            <TabsTrigger value="dashboard" className="rounded-lg text-xs font-semibold data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700"><TrendingUp className="ml-1.5 h-3.5 w-3.5" />المؤشرات</TabsTrigger>
-            <TabsTrigger value="directory" className="rounded-lg text-xs font-semibold data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700"><UsersRound className="ml-1.5 h-3.5 w-3.5" />الموظفون</TabsTrigger>
-            <TabsTrigger value="attendance" className="rounded-lg text-xs font-semibold data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700"><CalendarClock className="ml-1.5 h-3.5 w-3.5" />الحضور</TabsTrigger>
-            <TabsTrigger value="advances" className="rounded-lg text-xs font-semibold data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700"><WalletCards className="ml-1.5 h-3.5 w-3.5" />السلف</TabsTrigger>
-            <TabsTrigger value="deductions" className="rounded-lg text-xs font-semibold data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700"><Scissors className="ml-1.5 h-3.5 w-3.5" />الخصومات</TabsTrigger>
-            <TabsTrigger value="bonuses" className="rounded-lg text-xs font-semibold data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700"><Gift className="ml-1.5 h-3.5 w-3.5" />المكافآت</TabsTrigger>
-            <TabsTrigger value="payroll" className="rounded-lg text-xs font-semibold data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700"><Wallet className="ml-1.5 h-3.5 w-3.5" />المرتبات</TabsTrigger>
-            <TabsTrigger value="activity" className="rounded-lg text-xs font-semibold data-[state=active]:bg-emerald-50 data-[state=active]:text-emerald-700"><Activity className="ml-1.5 h-3.5 w-3.5" />سجل العمليات</TabsTrigger>
+          <TabsList className="inline-flex h-auto min-w-full sm:min-w-0 justify-start gap-1 rounded-xl bg-[#EAECE4] p-1">
+            <TabsTrigger value="dashboard" className="rounded-lg text-xs font-semibold"><TrendingUp className="ml-1.5 h-3.5 w-3.5" />المؤشرات</TabsTrigger>
+            <TabsTrigger value="directory" className="rounded-lg text-xs font-semibold"><UsersRound className="ml-1.5 h-3.5 w-3.5" />الموظفون</TabsTrigger>
+            <TabsTrigger value="attendance" className="rounded-lg text-xs font-semibold"><CalendarClock className="ml-1.5 h-3.5 w-3.5" />الحضور</TabsTrigger>
+            <TabsTrigger value="advances" className="rounded-lg text-xs font-semibold"><WalletCards className="ml-1.5 h-3.5 w-3.5" />السلف</TabsTrigger>
+            <TabsTrigger value="deductions" className="rounded-lg text-xs font-semibold"><Scissors className="ml-1.5 h-3.5 w-3.5" />الخصومات</TabsTrigger>
+            <TabsTrigger value="bonuses" className="rounded-lg text-xs font-semibold"><Gift className="ml-1.5 h-3.5 w-3.5" />المكافآت</TabsTrigger>
+            <TabsTrigger value="payroll" className="rounded-lg text-xs font-semibold"><Wallet className="ml-1.5 h-3.5 w-3.5" />المرتبات</TabsTrigger>
+            <TabsTrigger value="activity" className="rounded-lg text-xs font-semibold"><Activity className="ml-1.5 h-3.5 w-3.5" />سجل العمليات</TabsTrigger>
           </TabsList>
         </div>
 
@@ -198,15 +198,15 @@ type LogFn = (action: string, entity: string, oldData?: unknown, newData?: unkno
 
 function Metric({ icon: Icon, title, value, hint, danger = false }: { icon: React.ElementType; title: string; value: string; hint?: string; danger?: boolean }) {
   return (
-    <Card className={`p-5 flex flex-col justify-between h-full ${danger ? 'bg-rose-50/40 border-rose-200/80 border-r-4 border-r-rose-500' : ''}`}>
+    <Card className={`p-5 sm:p-6 flex flex-col justify-between h-full ${danger ? 'bg-[#FDF0EF] border-[#F5C2BE] border-r-[3px] border-r-[#B42318]' : ''}`}>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-slate-500">{title}</span>
-        <div className={`w-8 h-8 rounded-lg flex items-center justify-center border shrink-0 ${danger ? 'bg-rose-50 text-rose-600 border-rose-200/60' : 'bg-slate-50 text-slate-600 border-slate-200/60'}`}>
+        <span className={`text-[13px] font-semibold ${danger ? 'text-[#B42318]' : 'text-[#5C635A]'}`}>{title}</span>
+        <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${danger ? 'bg-white text-[#B42318] border border-[#F5C2BE]' : 'bg-[#F3F5EE] text-[#6FA524]'}`}>
           <Icon className="h-4 w-4" />
         </div>
       </div>
-      <div className={`text-2xl font-bold tabular-nums tracking-tight my-2 ${danger ? 'text-rose-700' : 'text-slate-900'}`}>{value}</div>
-      {hint ? <p className="text-[11px] text-slate-500">{hint}</p> : <span className="h-3" />}
+      <div className={`text-[28px] leading-tight font-extrabold tabular-nums tracking-tight my-2 ${danger ? 'text-[#B42318]' : 'text-[#141714]'}`}>{value}</div>
+      {hint ? <p className="text-[11px] text-[#5C635A]">{hint}</p> : <span className="h-3" />}
     </Card>
   );
 }
@@ -254,9 +254,9 @@ function DashboardTab({ employees, attendance, deductions, bonuses, advances }: 
         <Metric icon={Gift} title="مكافآت الشهر" value={formatEGPCurrency(monthBonuses)} />
         <Metric icon={WalletCards} title="سلف قائمة" value={formatEGPCurrency(outstandingAdvances)} />
       </div>
-      <Card>
-        <CardHeader className="pb-2"><CardDescription><TrendingUp className="ml-1 inline h-4 w-4" />تكلفة العمالة لهذا الشهر</CardDescription><CardTitle>{formatEGPCurrency(laborCost)}</CardTitle></CardHeader>
-        <CardContent className="text-sm text-muted-foreground">الأساسي + المكافآت − الخصومات. يمكن مراجعة الصافي الدقيق لكل موظف من تبويب المرتبات.</CardContent>
+      <Card className="bg-[#1B2E16] border-[#4E7D1E] text-white">
+        <CardHeader className="pb-2"><CardDescription className="text-[#A7B0A4]"><TrendingUp className="ml-1 inline h-4 w-4 text-[#96D43B]" />تكلفة العمالة لهذا الشهر</CardDescription><CardTitle className="text-[28px] font-extrabold text-[#96D43B] tabular-nums">{formatEGPCurrency(laborCost)}</CardTitle></CardHeader>
+        <CardContent className="text-sm text-[#A7B0A4]">الأساسي + المكافآت − الخصومات. يمكن مراجعة الصافي الدقيق لكل موظف من تبويب المرتبات.</CardContent>
       </Card>
       <div className="grid gap-4 lg:grid-cols-3">
         <RankCard title="الأكثر غياباً" icon={AlarmClockOff} rows={topAbsent.map((row) => ({ name: row.employee.full_name, value: `${row.absents} يوم` }))} />
@@ -604,7 +604,7 @@ function AdvancesTab({ advances, activeEmployees, employeeName, actor, actorUser
                 <TableCell>{employeeName(item.employee_id)}</TableCell>
                 <TableCell>{item.date}</TableCell>
                 <TableCell>{formatEGPCurrency(item.amount)}</TableCell>
-                <TableCell className={advanceRemaining(item) > 0 ? 'text-destructive' : 'text-emerald-600'}>{formatEGPCurrency(advanceRemaining(item))}</TableCell>
+                <TableCell className={advanceRemaining(item) > 0 ? 'text-[#B42318] font-bold' : 'text-[#3B630E] font-bold'}>{formatEGPCurrency(advanceRemaining(item))}</TableCell>
                 <TableCell>{REPAYMENT_LABELS[item.repayment_method]}{item.installments ? ` (${item.installments})` : ''}</TableCell>
                 <TableCell className="max-w-[160px] truncate">{item.reason || '—'}</TableCell>
                 <TableCell><div className="flex justify-end gap-1">
@@ -737,7 +737,7 @@ function BonusesTab({ bonuses, activeEmployees, employeeName, actor, actorUserId
           <TableBody>
             {bonuses.map((item) => (
               <TableRow key={item.id}>
-                <TableCell>{employeeName(item.employee_id)}</TableCell><TableCell>{item.date}</TableCell><TableCell className="text-emerald-600">{formatEGPCurrency(item.amount)}</TableCell>
+                <TableCell>{employeeName(item.employee_id)}</TableCell><TableCell>{item.date}</TableCell><TableCell className="text-[#3B630E] font-bold">{formatEGPCurrency(item.amount)}</TableCell>
                 <TableCell className="max-w-[220px] truncate">{item.reason || '—'}</TableCell><TableCell className="text-muted-foreground">{item.created_by || '—'}</TableCell>
                 <TableCell>{can('delete') ? <Button size="icon" variant="ghost" className="text-destructive" onClick={() => remove(item)}><Trash2 className="h-4 w-4" /></Button> : null}</TableCell>
               </TableRow>
@@ -844,10 +844,10 @@ function PayrollTab({ employees, attendance, advances, deductions, bonuses, sett
               <PayrollRow label="إجمالي الخصومات" value={`- ${formatEGPCurrency(payroll.totalDeductions)}`} negative />
               <PayrollRow label="السلف المستحقة" value={`- ${formatEGPCurrency(payroll.advancesDue)}`} negative />
             </div>
-            <div className="flex items-center justify-between rounded-lg bg-primary px-4 py-3 text-primary-foreground"><span className="text-lg font-bold">صافي المرتب</span><span className="text-2xl font-black">{formatEGPCurrency(payroll.netSalary)}</span></div>
+            <div className="flex items-center justify-between rounded-2xl bg-[#141714] border border-[#303730] px-5 py-4 text-white"><span className="text-lg font-bold">صافي المرتب</span><span className="text-2xl font-extrabold text-[#96D43B] tabular-nums">{formatEGPCurrency(payroll.netSalary)}</span></div>
           </CardContent>
         </Card>
-      ) : <Card><CardContent className="py-10 text-center text-muted-foreground">اختر موظفاً لعرض بيان مرتبه.</CardContent></Card>}
+      ) : <Card><CardContent className="py-10 text-center text-[#5C635A]">اختر موظفاً لعرض بيان مرتبه.</CardContent></Card>}
 
       <Card>
         <CardHeader><CardTitle>كشف مرتبات {MONTH_LABELS[month - 1]} {year}</CardTitle><CardDescription>ملخص صافي كل الموظفين النشطين.</CardDescription></CardHeader>
@@ -857,13 +857,13 @@ function PayrollTab({ employees, attendance, advances, deductions, bonuses, sett
             <TableBody>
               {allPayroll.map((row) => (
                 <TableRow key={row.employeeId}>
-                  <TableCell>{row.employeeName}</TableCell><TableCell>{formatEGPCurrency(row.baseSalary)}</TableCell><TableCell className="text-emerald-600">{formatEGPCurrency(row.overtimeValue)}</TableCell>
-                  <TableCell className="text-emerald-600">{formatEGPCurrency(row.totalBonuses)}</TableCell><TableCell className="text-destructive">{formatEGPCurrency(row.totalDeductions)}</TableCell>
-                  <TableCell className="text-destructive">{formatEGPCurrency(row.advancesDue)}</TableCell><TableCell className="font-bold">{formatEGPCurrency(row.netSalary)}</TableCell>
+                  <TableCell className="font-bold">{row.employeeName}</TableCell><TableCell>{formatEGPCurrency(row.baseSalary)}</TableCell><TableCell className="text-[#3B630E] font-semibold">{formatEGPCurrency(row.overtimeValue)}</TableCell>
+                  <TableCell className="text-[#3B630E] font-semibold">{formatEGPCurrency(row.totalBonuses)}</TableCell><TableCell className="text-[#B42318]">{formatEGPCurrency(row.totalDeductions)}</TableCell>
+                  <TableCell className="text-[#B42318]">{formatEGPCurrency(row.advancesDue)}</TableCell><TableCell className="font-extrabold text-[#141714]">{formatEGPCurrency(row.netSalary)}</TableCell>
                   <TableCell><Button size="icon" variant="ghost" onClick={() => printPayslip(row)}><Printer className="h-4 w-4" /></Button></TableCell>
                 </TableRow>
               ))}
-              {allPayroll.length === 0 ? <TableRow><TableCell colSpan={8} className="py-8 text-center text-muted-foreground">لا يوجد موظفون نشطون.</TableCell></TableRow> : null}
+              {allPayroll.length === 0 ? <TableRow><TableCell colSpan={8} className="py-8 text-center text-[#5C635A]">لا يوجد موظفون نشطون.</TableCell></TableRow> : null}
             </TableBody>
           </Table>
         </CardContent>
@@ -875,7 +875,7 @@ function PayrollTab({ employees, attendance, advances, deductions, bonuses, sett
 }
 
 function PayrollRow({ label, value, positive = false, negative = false }: { label: string; value: string; positive?: boolean; negative?: boolean }) {
-  return <div className="flex items-center justify-between rounded-lg border px-3 py-2 text-sm"><span className="text-muted-foreground">{label}</span><span className={positive ? 'text-emerald-600' : negative ? 'text-destructive' : 'font-medium'}>{value}</span></div>;
+  return <div className="flex items-center justify-between rounded-xl border border-[#E5E7DF] bg-[#FAFAF7] px-3.5 py-2.5 text-sm"><span className="text-[#5C635A]">{label}</span><span className={positive ? 'text-[#3B630E] font-bold tabular-nums' : negative ? 'text-[#B42318] font-bold tabular-nums' : 'font-bold text-[#141714] tabular-nums'}>{value}</span></div>;
 }
 
 // ---------------------------------------------------------------- Activity

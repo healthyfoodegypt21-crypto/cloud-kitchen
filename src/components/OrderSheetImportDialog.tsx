@@ -656,7 +656,7 @@ export default function OrderSheetImportDialog({ saveImportedOrder, onImported, 
   return (
     <Dialog open={open} onOpenChange={nextOpen => { setOpen(nextOpen); if (!nextOpen) reset(); }}>
       <DialogTrigger asChild>
-        <Button variant="outline" className="rounded-2xl gap-2"><Upload className="h-4 w-4" />استيراد طلبات</Button>
+        <Button variant="dark" className="gap-2"><Upload className="h-4 w-4" />استيراد طلبات</Button>
       </DialogTrigger>
       <DialogContent
         className="max-h-[90vh] max-w-3xl overflow-y-auto"
@@ -750,7 +750,7 @@ export default function OrderSheetImportDialog({ saveImportedOrder, onImported, 
           <p className="text-xs text-muted-foreground">الأعمدة المدعومة تشمل: اسم العميل، الهاتف، البراند، العنوان، تاريخ التنفيذ، الباقة، الوجبات، السعر، الحالة والملاحظات.</p>
         </div>}
 
-        {result && <div className="grid gap-2 rounded-lg border p-3 text-sm"><div className="flex items-center gap-2 text-green-700"><CheckCircle2 className="h-4 w-4" />تم استيراد {result.imported} {target === 'orders' ? 'طلب' : 'عميل'}.</div>{result.duplicates > 0 && <p className="text-amber-700">تم تجاهل {result.duplicates} طلب مكرر لتجنب تكرار التنفيذ.</p>}{result.skipped.length > 0 && <div className="text-destructive"><div className="mb-1 flex items-center gap-2"><AlertCircle className="h-4 w-4" />تعذر حفظ {result.skipped.length} صف:</div><ul className="max-h-28 list-disc overflow-y-auto pr-5">{result.skipped.map(reason => <li key={reason}>{reason}</li>)}</ul></div>}</div>}
+        {result && <div className="grid gap-2 rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] p-4 text-sm"><div className="flex items-center gap-2 text-[#3B630E] font-semibold"><CheckCircle2 className="h-4 w-4" />تم استيراد {result.imported} {target === 'orders' ? 'طلب' : 'عميل'}.</div>{result.duplicates > 0 && <p className="text-[#9A5B04]">تم تجاهل {result.duplicates} طلب مكرر لتجنب تكرار التنفيذ.</p>}{result.skipped.length > 0 && <div className="text-[#B42318]"><div className="mb-1 flex items-center gap-2"><AlertCircle className="h-4 w-4" />تعذر حفظ {result.skipped.length} صف:</div><ul className="max-h-28 list-disc overflow-y-auto pr-5">{result.skipped.map(reason => <li key={reason}>{reason}</li>)}</ul></div>}</div>}
 
         <DialogFooter><Button variant="outline" onClick={() => setOpen(false)}>إغلاق</Button><Button onClick={() => void importRows()} disabled={!target || !workbook || rows.length === 0 || !selectedBrandId || (target === 'orders' && method === 'excel' && !executionDate) || importing || readingImage} className="gap-2">{importing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}استيراد الطلبات دفعة واحدة</Button></DialogFooter>
       </DialogContent>

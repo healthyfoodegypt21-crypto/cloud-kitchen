@@ -52,10 +52,10 @@ interface Props {
 }
 
 const STATION_BADGE_STYLES: Record<IngredientStation, string> = {
-  carb: 'bg-amber-50 text-amber-800 border-amber-200/80',
-  protein: 'bg-rose-50 text-rose-800 border-rose-200/80',
-  vegetable: 'bg-emerald-50 text-emerald-800 border-emerald-200/80',
-  other: 'bg-slate-100 text-slate-700 border-slate-200/80',
+  carb: 'bg-[#FEF7E6] text-[#9A5B04] border-[#F5D08A]',
+  protein: 'bg-[#FDF0EF] text-[#B42318] border-[#F5C2BE]',
+  vegetable: 'bg-[#EDF7DC] text-[#3B630E] border-[#CBE59E]',
+  other: 'bg-[#FAFAF7] text-[#5C635A] border-[#E5E7DF]',
 };
 
 export default function KitchenIngredientsPanel({
@@ -236,14 +236,14 @@ export default function KitchenIngredientsPanel({
       <Fragment key={item.key}>
         <tr
           className={cn(
-            'border-b border-slate-100 transition-colors hover:bg-slate-50/80 cursor-pointer',
-            isExpanded && 'bg-emerald-50/30',
+            'border-b border-[#EFF1EB] transition-colors hover:bg-[#F7FBF0] cursor-pointer',
+            isExpanded && 'bg-[#EDF7DC]/45',
           )}
           onClick={() => toggleExpand(item.key)}
         >
-          <td className="px-4 py-3">
+          <td className="px-4 py-3.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-bold text-slate-900">{item.name}</span>
+              <span className="font-bold text-[#141714]">{item.name}</span>
               <span
                 className={cn(
                   'rounded-full border px-2 py-0.5 text-[10px] font-semibold',
@@ -253,35 +253,35 @@ export default function KitchenIngredientsPanel({
                 {INGREDIENT_STATION_LABELS[item.station]}
               </span>
               {item.removedPortionCount > 0 && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 border border-rose-200 px-2 py-0.5 text-[10px] font-semibold text-rose-700 tabular-nums">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#FDF0EF] border border-[#F5C2BE] px-2 py-0.5 text-[10px] font-semibold text-[#B42318] tabular-nums">
                   <MinusCircle className="h-3 w-3" />
                   -{item.removedPortionCount} مستبعد
                 </span>
               )}
               {item.addedBySubstitutionCount > 0 && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 border border-sky-200 px-2 py-0.5 text-[10px] font-semibold text-sky-700 tabular-nums">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#EEF4FF] border border-[#C7DBFE] px-2 py-0.5 text-[10px] font-semibold text-[#1D4ED8] tabular-nums">
                   <ArrowLeftRight className="h-3 w-3" />
                   +{item.addedBySubstitutionCount} بديل
                 </span>
               )}
               {item.extraPortionCount > 0 && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-violet-50 border border-violet-200 px-2 py-0.5 text-[10px] font-semibold text-violet-700 tabular-nums">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-2 py-0.5 text-[10px] font-semibold text-[#3F6610] tabular-nums">
                   <PlusCircle className="h-3 w-3" />
                   +{item.extraPortionCount} إضافي
                 </span>
               )}
             </div>
-            <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+            <p className="mt-0.5 text-[11px] text-[#5C635A] tabular-nums">
               معيار الحصة: {item.unitBeforeGrams} جم قبل ← {item.unitAfterGrams} جم بعد
               {hasNetModification && ` · الأساسي قبل الملاحظات: ${item.basePortionCount} حصة`}
             </p>
           </td>
 
-          <td className="px-4 py-3 text-center">
-            <span className="inline-flex items-center justify-center rounded-full bg-slate-900 px-3 py-1 text-xs font-bold text-white tabular-nums">
+          <td className="px-4 py-3.5 text-center">
+            <span className="inline-flex items-center justify-center rounded-full bg-[#141714] px-3 py-1 text-xs font-bold text-[#96D43B] tabular-nums">
               {item.portionCount.toLocaleString('en-US')} أوردر
             </span>
-            <span className="mt-1 block text-[10px] text-slate-400 tabular-nums">
+            <span className="mt-1 block text-[10px] text-[#8A9287] tabular-nums">
               في {item.orderCount.toLocaleString('en-US')} طلب عميل
             </span>
           </td>
@@ -291,41 +291,41 @@ export default function KitchenIngredientsPanel({
               const split = item.byBrand[brand.id];
               if (!split || split.portionCount === 0) {
                 return (
-                  <td key={brand.id} className="px-3 py-3 text-center text-xs text-slate-300 tabular-nums">
+                  <td key={brand.id} className="px-3 py-3.5 text-center text-xs text-[#8A9287] tabular-nums">
                     —
                   </td>
                 );
               }
               return (
-                <td key={brand.id} className="px-3 py-3 text-center tabular-nums">
-                  <div className="text-xs font-bold text-slate-800">
+                <td key={brand.id} className="px-3 py-3.5 text-center tabular-nums">
+                  <div className="text-xs font-bold text-[#141714]">
                     {split.portionCount.toLocaleString('en-US')} حصة
                   </div>
-                  <div className="text-[10px] text-amber-700 font-medium">
+                  <div className="text-[10px] text-[#9A5B04] font-medium">
                     قبل: {formatKitchenWeight(split.weightBeforeGrams).primary}
                   </div>
-                  <div className="text-[10px] text-emerald-700 font-medium">
+                  <div className="text-[10px] text-[#3F6610] font-medium">
                     بعد: {formatKitchenWeight(split.weightAfterGrams).primary}
                   </div>
                 </td>
               );
             })}
 
-          <td className="px-4 py-3 text-center tabular-nums bg-amber-50/35">
-            <div className="text-sm font-extrabold text-amber-900">{beforeFmt.primary}</div>
+          <td className="px-4 py-3.5 text-center tabular-nums bg-[#FEF7E6]/50">
+            <div className="text-sm font-extrabold text-[#9A5B04]">{beforeFmt.primary}</div>
             {beforeFmt.secondary && (
-              <div className="text-[11px] text-amber-700/80">{beforeFmt.secondary}</div>
+              <div className="text-[11px] text-[#9A5B04]/80">{beforeFmt.secondary}</div>
             )}
           </td>
 
-          <td className="px-4 py-3 text-center tabular-nums bg-emerald-50/35">
-            <div className="text-sm font-extrabold text-emerald-800">{afterFmt.primary}</div>
+          <td className="px-4 py-3.5 text-center tabular-nums bg-[#EDF7DC]/55">
+            <div className="text-sm font-extrabold text-[#3F6610]">{afterFmt.primary}</div>
             {afterFmt.secondary && (
-              <div className="text-[11px] text-emerald-700/80">{afterFmt.secondary}</div>
+              <div className="text-[11px] text-[#3F6610]/80">{afterFmt.secondary}</div>
             )}
           </td>
 
-          <td className="px-3 py-3 text-center">
+          <td className="px-3 py-3.5 text-center">
             <Button
               type="button"
               variant="ghost"
@@ -338,42 +338,42 @@ export default function KitchenIngredientsPanel({
               }}
             >
               {isExpanded ? (
-                <ChevronUp className="h-4 w-4 text-slate-600" />
+                <ChevronUp className="h-4 w-4 text-[#141714]" />
               ) : (
-                <ChevronDown className="h-4 w-4 text-slate-500" />
+                <ChevronDown className="h-4 w-4 text-[#5C635A]" />
               )}
             </Button>
           </td>
         </tr>
 
         {isExpanded && (
-          <tr className="border-b border-slate-200 bg-slate-50/70">
+          <tr className="border-b border-[#E5E7DF] bg-[#FAFAF7]">
             <td colSpan={showPerBrandColumns ? 5 + report.brands.length : 5} className="p-4">
               <div className="grid gap-4 lg:grid-cols-2">
-                <div className="rounded-xl border border-slate-200/80 bg-white p-3.5">
-                  <h4 className="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                    <UtensilsCrossed className="h-3.5 w-3.5 text-emerald-600" />
+                <div className="rounded-2xl border border-[#E5E7DF] bg-white p-4">
+                  <h4 className="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-[#141714]">
+                    <UtensilsCrossed className="h-3.5 w-3.5 text-[#6FA524]" />
                     الوجبات الداخلة في حساب «{item.name}» ({item.meals.length} صنف)
                   </h4>
                   <div className="space-y-1.5 max-h-52 overflow-y-auto">
                     {item.meals.map((m) => (
                       <div
                         key={m.mealKey}
-                        className="flex items-center justify-between gap-2 rounded-lg border border-slate-100 bg-slate-50/70 px-2.5 py-1.5 text-xs"
+                        className="flex items-center justify-between gap-2 rounded-xl border border-[#EFF1EB] bg-[#FAFAF7] px-3 py-2 text-xs"
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           <Badge variant="outline" className="text-[10px] shrink-0">
                             {describeMealCategoryLabel(m.category)}
                           </Badge>
-                          <span className="font-semibold text-slate-800 truncate">{m.mealLabel}</span>
+                          <span className="font-semibold text-[#141714] truncate">{m.mealLabel}</span>
                         </div>
                         <div className="flex items-center gap-2 shrink-0 tabular-nums text-[11px]">
-                          <span className="font-bold text-slate-900">{m.portionCount} حصة</span>
-                          <span className="text-amber-700">
+                          <span className="font-bold text-[#141714]">{m.portionCount} حصة</span>
+                          <span className="text-[#9A5B04]">
                             ({formatKitchenWeight(m.weightBeforeGrams).primary}
                           </span>
-                          <span className="text-slate-400">←</span>
-                          <span className="text-emerald-700">
+                          <span className="text-[#8A9287]">←</span>
+                          <span className="text-[#3F6610]">
                             {formatKitchenWeight(m.weightAfterGrams).primary})
                           </span>
                         </div>
@@ -382,13 +382,13 @@ export default function KitchenIngredientsPanel({
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-slate-200/80 bg-white p-3.5">
-                  <h4 className="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-slate-800">
-                    <Sparkles className="h-3.5 w-3.5 text-sky-600" />
+                <div className="rounded-2xl border border-[#E5E7DF] bg-white p-4">
+                  <h4 className="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-[#141714]">
+                    <Sparkles className="h-3.5 w-3.5 text-[#1D4ED8]" />
                     تعديلات العملاء الذكية على «{item.name}» ({item.adjustments.length})
                   </h4>
                   {item.adjustments.length === 0 ? (
-                    <p className="text-xs text-slate-400 py-4 text-center">
+                    <p className="text-xs text-[#8A9287] py-4 text-center">
                       لا توجد ملاحظات استبعاد أو استبدال من العملاء على هذا المكون في هذا النطاق.
                     </p>
                   ) : (
@@ -396,15 +396,15 @@ export default function KitchenIngredientsPanel({
                       {item.adjustments.map((adj) => (
                         <div
                           key={`${item.key}-${adj.id}`}
-                          className="rounded-lg border border-sky-100 bg-sky-50/40 px-2.5 py-2 text-xs"
+                          className="rounded-xl border border-[#C7DBFE] bg-[#EEF4FF]/50 px-3 py-2 text-xs"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-bold text-slate-800">{adj.summary}</span>
+                            <span className="font-bold text-[#141714]">{adj.summary}</span>
                             <Badge variant="outline" className="text-[10px] shrink-0">
                               {adj.brandName}
                             </Badge>
                           </div>
-                          <p className="mt-1 text-[11px] text-slate-600">
+                          <p className="mt-1 text-[11px] text-[#5C635A]">
                             العميل: {adj.customerName} ({adj.orderNumber}) · الملاحظة: «{adj.rawInstruction}»
                           </p>
                         </div>
@@ -422,21 +422,21 @@ export default function KitchenIngredientsPanel({
 
   return (
     <>
-      <Card className="overflow-hidden border-emerald-200/90 shadow-sm print:hidden">
-        <CardHeader className="space-y-4 border-b border-slate-100 bg-gradient-to-l from-emerald-50/60 via-white to-amber-50/40 pb-4">
+      <Card className="overflow-hidden border-[#CBE59E] print:hidden">
+        <CardHeader className="space-y-4 border-b border-[#E5E7DF] bg-[#FAFAF7] pb-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <CardTitle className="flex items-center gap-2 text-base font-extrabold text-slate-900">
-                  <Scale className="h-4 w-4 text-emerald-600" />
+                <CardTitle className="flex items-center gap-2 text-base font-extrabold text-[#141714]">
+                  <Scale className="h-4 w-4 text-[#6FA524]" />
                   حاسبة مكونات وخامات المطبخ الذكية
                 </CardTitle>
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100/80 border border-emerald-300/70 px-2.5 py-0.5 text-[11px] font-bold text-emerald-900">
-                  <Sparkles className="h-3 w-3 text-emerald-700" />
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-2.5 py-0.5 text-[11px] font-bold text-[#3F6610]">
+                  <Sparkles className="h-3 w-3 text-[#6FA524]" />
                   تحليل ذكي للاستبعاد والاستبدال
                 </span>
               </div>
-              <p className="mt-1 text-xs text-slate-600">
+              <p className="mt-1 text-xs text-[#5C635A]">
                 تجميع تلقائي للمكونات المشتركة (مثل الأرز، البطاطس، الخضار، البروتين) بأوزان ما قبل وما بعد التسوية لكل صفحة ومجمعة لكل الشركات — مع خصم واستبدال ملاحظات العملاء تلقائياً.
               </p>
             </div>
@@ -446,7 +446,7 @@ export default function KitchenIngredientsPanel({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-8 rounded-lg gap-1.5 text-xs font-semibold"
+                className="gap-1.5 text-xs font-semibold"
                 onClick={openWeightsDialog}
               >
                 <Settings2 className="h-3.5 w-3.5" />
@@ -456,7 +456,7 @@ export default function KitchenIngredientsPanel({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-8 rounded-lg gap-1.5 text-xs font-semibold"
+                className="gap-1.5 text-xs font-semibold"
                 onClick={() => void handleExportExcel()}
               >
                 <Download className="h-3.5 w-3.5" />
@@ -464,11 +464,12 @@ export default function KitchenIngredientsPanel({
               </Button>
               <Button
                 type="button"
+                variant="dark"
                 size="sm"
-                className="h-8 rounded-lg gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold"
+                className="gap-1.5 text-xs font-semibold"
                 onClick={() => onPrintIngredients(activeScope)}
               >
-                <Printer className="h-3.5 w-3.5" />
+                <Printer className="h-3.5 w-3.5 text-[#96D43B]" />
                 <span>طباعة كشف المكونات ({dateLabel})</span>
               </Button>
             </div>
@@ -476,25 +477,25 @@ export default function KitchenIngredientsPanel({
 
           {/* Scope Tabs: Combined All Companies vs Per-Brand / Per-Page */}
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <span className="text-xs font-bold text-slate-600 flex items-center gap-1">
-              <Building2 className="h-3.5 w-3.5 text-slate-500" />
+            <span className="text-xs font-bold text-[#5C635A] flex items-center gap-1">
+              <Building2 className="h-3.5 w-3.5 text-[#5C635A]" />
               نطاق الحسبة:
             </span>
             <button
               type="button"
               onClick={() => setActiveScope('all')}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold transition-all cursor-pointer',
+                'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-bold transition-all cursor-pointer',
                 activeScope === 'all'
-                  ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50',
+                  ? 'border-[#82BD2F] bg-[#82BD2F] text-white shadow-[0_6px_18px_rgba(130,189,47,0.25)]'
+                  : 'border-[#DCE0D5] bg-white text-[#141714] hover:bg-[#F5F6F1] hover:border-[#82BD2F]',
               )}
             >
               <span>مجمع كل الشركات</span>
               <span
                 className={cn(
                   'rounded-full px-1.5 py-0.2 text-[10px] tabular-nums',
-                  activeScope === 'all' ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-600',
+                  activeScope === 'all' ? 'bg-white/25 text-white' : 'bg-[#EAECE4] text-[#5C635A]',
                 )}
               >
                 {report.combined.cookedMealCount} وجبة
@@ -509,17 +510,17 @@ export default function KitchenIngredientsPanel({
                   type="button"
                   onClick={() => setActiveScope(brand.id)}
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold transition-all cursor-pointer',
+                    'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-bold transition-all cursor-pointer',
                     active
-                      ? 'border-slate-900 bg-slate-900 text-white shadow-sm'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50',
+                      ? 'border-[#141714] bg-[#141714] text-white shadow-xs'
+                      : 'border-[#DCE0D5] bg-white text-[#141714] hover:bg-[#F5F6F1] hover:border-[#82BD2F]',
                   )}
                 >
                   <span>{brand.name}</span>
                   <span
                     className={cn(
                       'rounded-full px-1.5 py-0.2 text-[10px] tabular-nums',
-                      active ? 'bg-slate-700 text-white' : 'bg-slate-100 text-slate-600',
+                      active ? 'bg-[#1F241F] text-[#96D43B]' : 'bg-[#EAECE4] text-[#5C635A]',
                     )}
                   >
                     {brand.cookedMealCount} وجبة
@@ -530,44 +531,44 @@ export default function KitchenIngredientsPanel({
           </div>
         </CardHeader>
 
-        <CardContent className="space-y-4 p-4 sm:p-5">
+        <CardContent className="space-y-4 p-4 sm:p-6">
           {/* KPI Mini Cards */}
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-amber-200/80 bg-amber-50/50 p-3.5">
-              <div className="flex items-center justify-between text-xs font-semibold text-amber-900">
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-2xl border border-[#F5D08A] bg-[#FEF7E6] p-4">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#9A5B04]">
                 <span>إجمالي الوزن قبل التسوية (خام)</span>
-                <Scale className="h-4 w-4 text-amber-600" />
+                <Scale className="h-4 w-4 text-[#D97706]" />
               </div>
-              <p className="mt-1.5 text-xl font-extrabold text-amber-950 tabular-nums">
+              <p className="mt-2 text-2xl font-extrabold text-[#9A5B04] tabular-nums">
                 {totalBeforeFmt.primary}
               </p>
               {totalBeforeFmt.secondary && (
-                <p className="text-[11px] text-amber-800/80 tabular-nums">{totalBeforeFmt.secondary}</p>
+                <p className="text-[11px] text-[#9A5B04]/80 tabular-nums">{totalBeforeFmt.secondary}</p>
               )}
             </div>
 
-            <div className="rounded-xl border border-emerald-200/80 bg-emerald-50/50 p-3.5">
-              <div className="flex items-center justify-between text-xs font-semibold text-emerald-900">
+            <div className="rounded-2xl border border-[#CBE59E] bg-[#EDF7DC] p-4">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#3F6610]">
                 <span>إجمالي الوزن بعد التسوية (صافي)</span>
-                <Flame className="h-4 w-4 text-emerald-600" />
+                <Flame className="h-4 w-4 text-[#6FA524]" />
               </div>
-              <p className="mt-1.5 text-xl font-extrabold text-emerald-950 tabular-nums">
+              <p className="mt-2 text-2xl font-extrabold text-[#3F6610] tabular-nums">
                 {totalAfterFmt.primary}
               </p>
               {totalAfterFmt.secondary && (
-                <p className="text-[11px] text-emerald-800/80 tabular-nums">{totalAfterFmt.secondary}</p>
+                <p className="text-[11px] text-[#3F6610]/80 tabular-nums">{totalAfterFmt.secondary}</p>
               )}
             </div>
 
-            <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3.5">
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+            <div className="rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] p-4">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#5C635A]">
                 <span>الأصناف والخامات النشطة</span>
-                <UtensilsCrossed className="h-4 w-4 text-slate-500" />
+                <UtensilsCrossed className="h-4 w-4 text-[#5C635A]" />
               </div>
-              <p className="mt-1.5 text-xl font-extrabold text-slate-900 tabular-nums">
+              <p className="mt-2 text-2xl font-extrabold text-[#141714] tabular-nums">
                 {activeSummary.items.filter((i) => i.portionCount > 0).length} مكون
               </p>
-              <p className="text-[11px] text-slate-500 tabular-nums">
+              <p className="text-[11px] text-[#5C635A] tabular-nums">
                 من إجمالي {activeSummary.cookedMealCount} وجبة مستوية
                 {activeSummary.frozenExcludedMealCount > 0 &&
                   ` (تم عزل ${activeSummary.frozenExcludedMealCount} فروزن)`}
@@ -577,16 +578,16 @@ export default function KitchenIngredientsPanel({
             <button
               type="button"
               onClick={() => setShowAdjustmentsDrawer((v) => !v)}
-              className="rounded-xl border border-sky-200/90 bg-sky-50/50 p-3.5 text-right transition-colors hover:bg-sky-100/50 cursor-pointer"
+              className="rounded-2xl border border-[#C7DBFE] bg-[#EEF4FF] p-4 text-right transition-colors hover:bg-[#E1ECFE] cursor-pointer"
             >
-              <div className="flex items-center justify-between text-xs font-semibold text-sky-900">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#1D4ED8]">
                 <span>تعديلات الملاحظات الذكية</span>
-                <Sparkles className="h-4 w-4 text-sky-600" />
+                <Sparkles className="h-4 w-4 text-[#1D4ED8]" />
               </div>
-              <p className="mt-1.5 text-xl font-extrabold text-sky-950 tabular-nums">
+              <p className="mt-2 text-2xl font-extrabold text-[#1D4ED8] tabular-nums">
                 {activeSummary.adjustments.length} تعديل تلقائي
               </p>
-              <p className="text-[11px] text-sky-700 underline">
+              <p className="text-[11px] text-[#1D4ED8] underline">
                 {activeSummary.adjustments.length > 0
                   ? showAdjustmentsDrawer
                     ? 'إخفاء سجل الاستبعاد والاستبدال'
@@ -598,17 +599,17 @@ export default function KitchenIngredientsPanel({
 
           {/* Expandable Smart Adjustments Audit Log */}
           {showAdjustmentsDrawer && activeSummary.adjustments.length > 0 && (
-            <div className="rounded-xl border border-sky-200 bg-sky-50/40 p-4 space-y-2.5">
+            <div className="rounded-2xl border border-[#C7DBFE] bg-[#EEF4FF]/60 p-4 space-y-2.5">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs font-extrabold text-sky-950 flex items-center gap-1.5">
-                  <Sparkles className="h-4 w-4 text-sky-600" />
+                <h4 className="text-xs font-extrabold text-[#1D4ED8] flex items-center gap-1.5">
+                  <Sparkles className="h-4 w-4 text-[#1D4ED8]" />
                   سجل التعديلات الذكية المنفذة على حسابات المكونات ({activeSummary.adjustments.length})
                 </h4>
                 <Button
                   type="button"
                   variant="ghost"
                   size="sm"
-                  className="h-7 text-xs text-sky-800"
+                  className="h-7 text-xs text-[#1D4ED8]"
                   onClick={() => setShowAdjustmentsDrawer(false)}
                 >
                   إغلاق
@@ -618,15 +619,15 @@ export default function KitchenIngredientsPanel({
                 {activeSummary.adjustments.map((adj) => (
                   <div
                     key={adj.id}
-                    className="rounded-lg border border-sky-200/70 bg-white p-2.5 text-xs shadow-2xs"
+                    className="rounded-xl border border-[#C7DBFE] bg-white p-3 text-xs"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-slate-900">{adj.summary}</span>
+                      <span className="font-bold text-[#141714]">{adj.summary}</span>
                       <Badge variant="outline" className="text-[10px] shrink-0">
                         {adj.brandName}
                       </Badge>
                     </div>
-                    <p className="mt-1 text-[11px] text-slate-500">
+                    <p className="mt-1 text-[11px] text-[#5C635A]">
                       {adj.customerName} ({adj.orderNumber}) · النص: «{adj.rawInstruction}»
                     </p>
                   </div>
@@ -642,7 +643,7 @@ export default function KitchenIngredientsPanel({
                 type="button"
                 size="sm"
                 variant={selectedStation === 'all' ? 'default' : 'outline'}
-                className="h-8 rounded-lg text-xs"
+                className="h-9 text-xs"
                 onClick={() => setSelectedStation('all')}
               >
                 كل الأقسام ({activeSummary.items.filter((i) => i.portionCount > 0).length})
@@ -658,7 +659,7 @@ export default function KitchenIngredientsPanel({
                     type="button"
                     size="sm"
                     variant={selectedStation === station ? 'default' : 'outline'}
-                    className="h-8 rounded-lg text-xs"
+                    className="h-9 text-xs"
                     onClick={() => setSelectedStation(station)}
                   >
                     {INGREDIENT_STATION_LABELS[station]} ({count})
@@ -668,36 +669,36 @@ export default function KitchenIngredientsPanel({
             </div>
 
             <div className="relative w-full sm:w-64">
-              <Search className="absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <Search className="absolute right-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8A9287]" />
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="ابحث عن أرز، بطاطس، استيك..."
-                className="h-8 pr-8 text-xs"
+                className="h-9 pr-9 text-xs"
               />
             </div>
           </div>
 
           {/* Main Ingredients Calculation Table */}
-          <div className="overflow-x-auto rounded-xl border border-slate-200/80">
+          <div className="overflow-x-auto rounded-[20px] border border-[#E5E7DF] bg-white">
             <table className="w-full min-w-[700px] border-collapse text-right text-sm">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-xs text-slate-600">
-                  <th className="px-4 py-3 font-bold">المكون / الخامة المشتركة</th>
-                  <th className="px-4 py-3 text-center font-bold">المطلوب (أوردر / حصة)</th>
+                <tr className="border-b border-[#E5E7DF] bg-[#F7F8F4] text-[12px] font-bold text-[#5C635A]">
+                  <th className="px-4 py-3.5">المكون / الخامة المشتركة</th>
+                  <th className="px-4 py-3.5 text-center">المطلوب (أوردر / حصة)</th>
                   {showPerBrandColumns &&
                     report.brands.map((brand) => (
-                      <th key={brand.id} className="px-3 py-3 text-center font-bold text-slate-700">
+                      <th key={brand.id} className="px-3 py-3.5 text-center text-[#141714]">
                         {brand.name}
                       </th>
                     ))}
-                  <th className="px-4 py-3 text-center font-bold bg-amber-50/70 text-amber-950">
+                  <th className="px-4 py-3.5 text-center bg-[#FEF7E6] text-[#9A5B04]">
                     الوزن قبل التسوية (خام)
                   </th>
-                  <th className="px-4 py-3 text-center font-bold bg-emerald-50/70 text-emerald-950">
+                  <th className="px-4 py-3.5 text-center bg-[#EDF7DC] text-[#3F6610]">
                     الوزن بعد التسوية (صافي)
                   </th>
-                  <th className="px-3 py-3 text-center font-bold w-12">تفاصيل</th>
+                  <th className="px-3 py-3.5 text-center w-12">تفاصيل</th>
                 </tr>
               </thead>
               <tbody>
@@ -705,7 +706,7 @@ export default function KitchenIngredientsPanel({
                   <tr>
                     <td
                       colSpan={showPerBrandColumns ? 5 + report.brands.length : 5}
-                      className="px-4 py-8 text-center text-xs text-slate-500"
+                      className="px-4 py-8 text-center text-xs text-[#5C635A]"
                     >
                       لا توجد مكونات مطابقة للبحث الحالي في هذا النطاق.
                     </td>
@@ -716,10 +717,10 @@ export default function KitchenIngredientsPanel({
 
                 {fullyExcludedItems.length > 0 && (
                   <>
-                    <tr className="bg-rose-50/50 border-t border-rose-200/60">
+                    <tr className="bg-[#FDF0EF] border-t border-[#F5C2BE]">
                       <td
                         colSpan={showPerBrandColumns ? 5 + report.brands.length : 5}
-                        className="px-4 py-2 text-[11px] font-bold text-rose-800"
+                        className="px-4 py-2.5 text-[11px] font-bold text-[#B42318]"
                       >
                         مكونات تم استبعادها بالكامل بناءً على ملاحظات العملاء (صافي المطلوب = 0):
                       </td>
@@ -752,20 +753,20 @@ export default function KitchenIngredientsPanel({
               return (
                 <div
                   key={item.key}
-                  className="grid grid-cols-[1fr_110px_110px] items-center gap-3 rounded-lg border border-slate-200/80 p-2.5"
+                  className="grid grid-cols-[1fr_110px_110px] items-center gap-3 rounded-xl border border-[#E5E7DF] bg-[#FAFAF7] p-3"
                 >
                   <div>
-                    <p className="text-xs font-bold text-slate-900">{item.name}</p>
-                    <p className="text-[10px] text-slate-500">
+                    <p className="text-xs font-bold text-[#141714]">{item.name}</p>
+                    <p className="text-[10px] text-[#5C635A]">
                       {INGREDIENT_STATION_LABELS[item.station]}
                     </p>
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-[10px] text-amber-800">قبل التسوية (جم)</Label>
+                    <Label className="text-[10px] text-[#9A5B04]">قبل التسوية (جم)</Label>
                     <Input
                       type="number"
                       min="1"
-                      className="h-8 text-xs tabular-nums"
+                      className="h-9 text-xs tabular-nums"
                       value={draft.beforeGrams}
                       onChange={(e) =>
                         setDraftWeights((prev) => ({
@@ -776,11 +777,11 @@ export default function KitchenIngredientsPanel({
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-[10px] text-emerald-800">بعد التسوية (جم)</Label>
+                    <Label className="text-[10px] text-[#3F6610]">بعد التسوية (جم)</Label>
                     <Input
                       type="number"
                       min="1"
-                      className="h-8 text-xs tabular-nums"
+                      className="h-9 text-xs tabular-nums"
                       value={draft.afterGrams}
                       onChange={(e) =>
                         setDraftWeights((prev) => ({
@@ -811,7 +812,6 @@ export default function KitchenIngredientsPanel({
               <Button
                 type="button"
                 size="sm"
-                className="bg-emerald-600 hover:bg-emerald-700 text-white"
                 onClick={handleSaveWeights}
               >
                 حفظ وإعادة الحساب

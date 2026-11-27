@@ -147,16 +147,16 @@ export default function SupplierStatementPanel({
   return (
     <div className="space-y-4" dir="rtl">
       {/* Controls & Supplier Statement Picker */}
-      <Card className="p-4">
+      <Card className="p-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-wrap items-end gap-3">
             <div className="space-y-1 min-w-[220px]">
-              <Label className="text-xs font-bold text-slate-700 flex items-center gap-1">
-                <Building2 className="h-3.5 w-3.5 text-emerald-600" />
+              <Label className="text-xs font-bold text-[#5C635A] flex items-center gap-1">
+                <Building2 className="h-3.5 w-3.5 text-[#6FA524]" />
                 كشف حساب المورد
               </Label>
               <select
-                className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold"
+                className="h-11 w-full rounded-xl border border-[#DCE0D5] bg-white px-3.5 text-xs font-semibold text-[#141714]"
                 value={selectedSupplierFilter}
                 onChange={(e) => setSelectedSupplierFilter(e.target.value)}
               >
@@ -169,7 +169,7 @@ export default function SupplierStatementPanel({
               </select>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="inline-flex items-center rounded-xl bg-[#EAECE4] p-1 gap-1">
               {[
                 { key: 'all' as const, label: 'كل الفواتير (المسددة والآجلة)' },
                 { key: 'unpaid' as const, label: 'مستحقة السداد فقط' },
@@ -180,10 +180,10 @@ export default function SupplierStatementPanel({
                   type="button"
                   onClick={() => setStatusFilter(pill.key)}
                   className={cn(
-                    'h-9 rounded-lg border px-3 text-xs font-bold transition-colors cursor-pointer',
+                    'h-9 rounded-lg px-3.5 text-xs font-bold transition-all cursor-pointer',
                     statusFilter === pill.key
-                      ? 'border-slate-900 bg-slate-900 text-white'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
+                      ? 'bg-[#141714] text-white shadow-xs'
+                      : 'text-[#5C635A] hover:text-[#141714]',
                   )}
                 >
                   {pill.label}
@@ -195,26 +195,26 @@ export default function SupplierStatementPanel({
           <div className="flex items-center gap-2 print:hidden">
             <Button
               type="button"
-              variant="outline"
+              variant="dark"
               size="sm"
-              className="h-9 gap-1.5 text-xs"
+              className="gap-1.5 text-xs"
               onClick={() => window.print()}
             >
-              <Printer className="h-3.5 w-3.5" />
+              <Printer className="h-3.5 w-3.5 text-[#96D43B]" />
               طباعة كشف الحساب
             </Button>
             <Button
               type="button"
               variant="outline"
               size="sm"
-              className="h-9 gap-1.5 text-xs"
+              className="gap-1.5 text-xs"
               disabled={cleaningOrphans}
               onClick={onCleanupOrphans}
             >
               {cleaningOrphans ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (
-                <Trash2 className="h-3.5 w-3.5 text-slate-500" />
+                <Trash2 className="h-3.5 w-3.5 text-[#5C635A]" />
               )}
               تنظيف مرفقات غير مرتبطة
             </Button>
@@ -223,53 +223,53 @@ export default function SupplierStatementPanel({
       </Card>
 
       {/* Account Statement Summary Strip */}
-      <div className="grid gap-3 sm:grid-cols-3">
-        <Card className="p-4 border-slate-200/80">
-          <div className="flex items-center justify-between text-xs text-slate-500 font-semibold">
+      <div className="grid gap-3.5 sm:grid-cols-3">
+        <Card className="p-5">
+          <div className="flex items-center justify-between text-[13px] text-[#5C635A] font-semibold">
             <span>إجمالي التعاملات والفواتير</span>
-            <FileText className="h-4 w-4 text-slate-500" />
+            <FileText className="h-4 w-4 text-[#5C635A]" />
           </div>
-          <p className="mt-1.5 text-xl font-extrabold text-slate-900 tabular-nums">
+          <p className="mt-2 text-2xl font-extrabold text-[#141714] tabular-nums">
             {formatEGPCurrency(statementTotals.totalPurchased)}
           </p>
-          <p className="text-[11px] text-slate-500 tabular-nums">
+          <p className="text-[11px] text-[#8A9287] tabular-nums mt-0.5">
             عدد الفواتير: {filteredInvoices.length}
           </p>
         </Card>
 
-        <Card className="p-4 border-emerald-200/80 bg-emerald-50/30">
-          <div className="flex items-center justify-between text-xs text-emerald-800 font-semibold">
+        <Card className="p-5 bg-[#1B2E16] border-[#4E7D1E] text-white">
+          <div className="flex items-center justify-between text-[13px] text-[#A7B0A4] font-semibold">
             <span>إجمالي المسدد للموردين</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+            <CheckCircle2 className="h-4 w-4 text-[#96D43B]" />
           </div>
-          <p className="mt-1.5 text-xl font-extrabold text-emerald-800 tabular-nums">
+          <p className="mt-2 text-2xl font-extrabold text-[#96D43B] tabular-nums">
             {formatEGPCurrency(statementTotals.totalPaid)}
           </p>
-          <p className="text-[11px] text-emerald-700/80">نقداً وتحويلات ودفعات مسجلة</p>
+          <p className="text-[11px] text-[#A7B0A4] mt-0.5">نقداً وتحويلات ودفعات مسجلة</p>
         </Card>
 
         <Card
           className={cn(
-            'p-4',
+            'p-5',
             statementTotals.totalRemaining > 0
-              ? 'border-rose-200 bg-rose-50/40'
-              : 'border-slate-200/80',
+              ? 'border-[#F5C2BE] bg-[#FDF0EF]'
+              : '',
           )}
         >
-          <div className="flex items-center justify-between text-xs font-semibold text-rose-900">
+          <div className="flex items-center justify-between text-[13px] font-semibold text-[#B42318]">
             <span>الرصيد المتبقي المستحق (مديونية)</span>
-            <CreditCard className="h-4 w-4 text-rose-600" />
+            <CreditCard className="h-4 w-4 text-[#B42318]" />
           </div>
-          <p className="mt-1.5 text-xl font-extrabold text-rose-800 tabular-nums">
+          <p className="mt-2 text-2xl font-extrabold text-[#B42318] tabular-nums">
             {formatEGPCurrency(statementTotals.totalRemaining)}
           </p>
-          <p className="text-[11px] text-slate-500">يُحدث فورياً عند تسجيل أي دفعة</p>
+          <p className="text-[11px] text-[#5C635A] mt-0.5">يُحدث فورياً عند تسجيل أي دفعة</p>
         </Card>
       </div>
 
       {/* Invoices List */}
       {filteredInvoices.length === 0 ? (
-        <Card className="border-dashed p-10 text-center text-sm text-slate-500">
+        <Card className="border-dashed p-10 text-center text-sm text-[#5C635A]">
           لا توجد فواتير مطابقة لفلتر كشف الحساب الحالي.
         </Card>
       ) : (
@@ -291,25 +291,18 @@ export default function SupplierStatementPanel({
                 key={inv.id}
                 className={cn(
                   'overflow-hidden transition-colors',
-                  !isPaid ? 'border-amber-200/90' : 'border-slate-200/80',
+                  !isPaid ? 'border-[#F5D08A] border-r-[3px] border-r-[#D97706]' : 'border-[#E5E7DF]',
                 )}
               >
-                <CardHeader className="p-4 pb-3 flex flex-row flex-wrap items-center justify-between gap-3 space-y-0 bg-slate-50/60 border-b border-slate-100">
+                <CardHeader className="p-4 pb-3 flex flex-row flex-wrap items-center justify-between gap-3 space-y-0 bg-[#FAFAF7] border-b border-[#E5E7DF]">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <CardTitle className="text-sm font-extrabold text-slate-900">
+                      <CardTitle className="text-sm font-extrabold text-[#141714]">
                         {inv.supplierName || 'مورد نقدي'} · فاتورة {inv.number || 'بدون رقم'}
                       </CardTitle>
                       <Badge
-                        variant="outline"
-                        className={cn(
-                          'text-[11px] font-bold',
-                          isPaid
-                            ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
-                            : isPartial
-                              ? 'border-amber-300 bg-amber-50 text-amber-800'
-                              : 'border-rose-300 bg-rose-50 text-rose-800',
-                        )}
+                        variant={isPaid ? 'success' : isPartial ? 'warning' : 'destructive'}
+                        className="text-[11px] font-bold"
                       >
                         {isPaid ? 'مسددة بالكامل' : isPartial ? 'مسددة جزئياً' : 'آجلة غير مسددة'}
                       </Badge>
@@ -322,14 +315,14 @@ export default function SupplierStatementPanel({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 tabular-nums text-xs">
-                    <span className="rounded-lg bg-white border border-slate-200 px-2.5 py-1 font-bold text-slate-800">
+                    <span className="rounded-full bg-white border border-[#DCE0D5] px-3 py-1 font-bold text-[#141714]">
                       الإجمالي: {formatEGPCurrency(inv.total)}
                     </span>
-                    <span className="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 font-bold text-emerald-800">
+                    <span className="rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-3 py-1 font-bold text-[#3B630E]">
                       المدفوع: {formatEGPCurrency(inv.paid)}
                     </span>
                     {!isPaid && (
-                      <span className="rounded-lg bg-rose-50 border border-rose-200 px-2.5 py-1 font-extrabold text-rose-800">
+                      <span className="rounded-full bg-[#FDF0EF] border border-[#F5C2BE] px-3 py-1 font-extrabold text-[#B42318]">
                         المتبقي: {formatEGPCurrency(remaining)}
                       </span>
                     )}
@@ -361,7 +354,7 @@ export default function SupplierStatementPanel({
                 {(!isPaid || isExpanded) && (
                   <CardContent className="p-4 space-y-3">
                     {!isPaid && !inv.id.startsWith('req-only-') && (
-                      <div className="grid gap-2.5 sm:grid-cols-4 items-end rounded-xl border border-amber-200/70 bg-amber-50/30 p-3">
+                      <div className="grid gap-2.5 sm:grid-cols-4 items-end rounded-2xl border border-[#F5D08A] bg-[#FEF7E6]/60 p-3.5">
                         <div className="space-y-1">
                           <Label className="text-[11px] font-semibold">مبلغ الدفعة الجديدة</Label>
                           <Input
@@ -369,7 +362,7 @@ export default function SupplierStatementPanel({
                             min="0.01"
                             max={remaining}
                             step="0.01"
-                            className="h-8 text-xs font-bold tabular-nums bg-white"
+                            className="h-9 text-xs font-bold tabular-nums bg-white"
                             value={draft.amount}
                             onChange={(e) =>
                               setPaymentDrafts((prev) => ({
@@ -382,7 +375,7 @@ export default function SupplierStatementPanel({
                         <div className="space-y-1">
                           <Label className="text-[11px] font-semibold">طريقة السداد</Label>
                           <select
-                            className="h-8 w-full rounded-md border border-slate-200 bg-white px-2 text-xs"
+                            className="h-9 w-full rounded-xl border border-[#DCE0D5] bg-white px-2.5 text-xs"
                             value={draft.method}
                             onChange={(e) =>
                               setPaymentDrafts((prev) => ({
@@ -401,7 +394,7 @@ export default function SupplierStatementPanel({
                         <div className="space-y-1">
                           <Label className="text-[11px] font-semibold">رقم مرجعي / إيصال</Label>
                           <Input
-                            className="h-8 text-xs bg-white"
+                            className="h-9 text-xs bg-white"
                             placeholder="اختياري..."
                             value={draft.reference}
                             onChange={(e) =>
@@ -415,7 +408,7 @@ export default function SupplierStatementPanel({
                         <Button
                           type="button"
                           size="sm"
-                          className="h-8 gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                          className="h-9 gap-1.5 text-xs font-bold"
                           disabled={payingId === inv.id}
                           onClick={() => void submitPayment(inv)}
                         >
@@ -431,32 +424,32 @@ export default function SupplierStatementPanel({
 
                     {isExpanded && (
                       <div className="space-y-1.5">
-                        <p className="text-xs font-bold text-slate-700">سجل الدفعات المسجلة:</p>
+                        <p className="text-xs font-bold text-[#141714]">سجل الدفعات المسجلة:</p>
                         {invPayments.length === 0 ? (
-                          <p className="text-xs text-slate-400">
+                          <p className="text-xs text-[#8A9287]">
                             {inv.paid > 0
                               ? `سُدد مبلغ ${formatEGPCurrency(inv.paid)} مباشرة عند تسجيل الفاتورة.`
                               : 'لم تُسجّل دفعات على هذه الفاتورة بعد.'}
                           </p>
                         ) : (
-                          <div className="divide-y rounded-lg border border-slate-200/80 bg-slate-50/40 text-xs">
+                          <div className="divide-y divide-[#EFF1EB] rounded-xl border border-[#E5E7DF] bg-[#FAFAF7] text-xs">
                             {invPayments.map((pmt) => (
                               <div
                                 key={pmt.id}
-                                className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 tabular-nums"
+                                className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 tabular-nums"
                               >
                                 <div className="flex items-center gap-2">
-                                  <span className="font-bold text-emerald-700">
+                                  <span className="font-bold text-[#3B630E]">
                                     {formatEGPCurrency(pmt.amount)}
                                   </span>
                                   <Badge variant="outline" className="text-[10px]">
                                     {PAYMENT_METHOD_LABELS[pmt.paymentMethod] ?? pmt.paymentMethod}
                                   </Badge>
                                   {pmt.referenceNo && (
-                                    <span className="text-slate-500">مرجع: {pmt.referenceNo}</span>
+                                    <span className="text-[#5C635A]">مرجع: {pmt.referenceNo}</span>
                                   )}
                                 </div>
-                                <div className="text-slate-500 text-[11px]">
+                                <div className="text-[#5C635A] text-[11px]">
                                   {pmt.paymentDate} · سجّلها: {pmt.recordedByName}
                                 </div>
                               </div>

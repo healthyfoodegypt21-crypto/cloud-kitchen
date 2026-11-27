@@ -106,9 +106,9 @@ function ConfirmDeleteButton({
       <AlertDialogTrigger asChild>
         <Button
           size="icon"
-          variant="outline"
+          variant="destructive"
           aria-label={ariaLabel}
-          className="h-8 w-8 rounded-lg text-destructive hover:text-destructive hover:bg-rose-50"
+          className="h-8 w-8 rounded-full"
         >
           <Trash2 className="h-3.5 w-3.5" />
         </Button>
@@ -121,7 +121,7 @@ function ConfirmDeleteButton({
         <AlertDialogFooter>
           <AlertDialogCancel>إلغاء</AlertDialogCancel>
           <AlertDialogAction
-            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            className="bg-[#FDF0EF] text-[#B42318] border border-[#F5C2BE] hover:bg-[#B42318] hover:text-white"
             onClick={onConfirm}
           >
             تأكيد الحذف
@@ -303,7 +303,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
   const [companyForm, setCompanyForm] = useState<CompanyProfileFormState>({
     brand_id: '',
     name: '',
-    color: '#10b981',
+    color: '#82BD2F',
     phone: '',
     phoneNumbersText: '',
     contact_person: '',
@@ -666,7 +666,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
       id: targetCompany?.id,
       brand_id: targetCompany?.brand_id ?? targetBrand?.id ?? '',
       name: targetCompany?.name ?? targetBrand?.name ?? '',
-      color: targetCompany?.color ?? targetBrand?.color ?? '#10b981',
+      color: targetCompany?.color ?? targetBrand?.color ?? '#82BD2F',
       phone: targetCompany?.phone ?? '',
       phoneNumbersText: targetCompany?.phone_numbers?.join('، ') ?? '',
       contact_person: targetCompany?.contact_person ?? '',
@@ -986,7 +986,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
   if (brands.length === 0) {
     return (
       <div className="space-y-5">
-        <Alert variant="destructive" className="rounded-xl border-rose-200 bg-rose-50 text-rose-800">
+        <Alert variant="destructive" className="rounded-[20px] border-[#F5C2BE] bg-[#FDF0EF] text-[#B42318]">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>لا توجد براندات متاحة</AlertTitle>
           <AlertDescription>
@@ -1016,27 +1016,27 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
             {catalogInsights.packageCount} باقة ظاهرة
           </Badge>
           {!canManage && (
-            <Badge className="bg-sky-50 text-sky-700 border border-sky-200/80 hover:bg-sky-50 text-[11px]">
+            <Badge variant="info" className="text-[11px]">
               عرض فقط
             </Badge>
           )}
           <Button
             variant="outline"
             size="sm"
-            className="h-9 rounded-lg gap-1.5 text-xs font-semibold"
+            className="gap-1.5 text-xs font-semibold"
             onClick={() => setShowcaseDialogOpen(true)}
           >
-            <Share2 className="h-3.5 w-3.5 text-emerald-600" />
+            <Share2 className="h-3.5 w-3.5 text-[#6FA524]" />
             <span>منيو العميل</span>
           </Button>
           <Button
-            variant="outline"
+            variant="dark"
             size="sm"
-            className="h-9 rounded-lg gap-1.5 text-xs font-semibold"
+            className="gap-1.5 text-xs font-semibold"
             onClick={() => void handleExportToExcel()}
             disabled={filteredMeals.length === 0 && filteredPackages.length === 0}
           >
-            <Download className="h-3.5 w-3.5" />
+            <Download className="h-3.5 w-3.5 text-[#96D43B]" />
             <span>تصدير Excel</span>
           </Button>
           {canManage && (
@@ -1057,17 +1057,17 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
             <Button
               variant="outline"
               size="sm"
-              className="h-9 rounded-lg gap-1.5 text-xs font-semibold"
+              className="gap-1.5 text-xs font-semibold"
               onClick={() => selectedBrand && void loadDemoCatalog(selectedBrand.id, selectedBrand.name)}
               disabled={!selectedBrand}
             >
-              <DatabaseZap className="h-3.5 w-3.5" /> تحميل نموذج كامل
+              <DatabaseZap className="h-3.5 w-3.5 text-[#6FA524]" /> تحميل نموذج كامل
             </Button>
           )}
           <Button
             variant="outline"
             size="sm"
-            className="h-9 rounded-lg gap-1.5 text-xs font-semibold"
+            className="gap-1.5 text-xs font-semibold"
             onClick={() => {
               if (onRefreshBrands) void onRefreshBrands();
               void refresh();
@@ -1081,7 +1081,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
 
       {/* Local / Demo / Unsynced Alerts */}
       {storageMode === 'local' && fallbackReason && (
-        <Alert className="rounded-xl border-amber-200 bg-amber-50/70 text-amber-950 [&>svg]:text-amber-600">
+        <Alert className="rounded-[20px] border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6] text-[#9A5B04] [&>svg]:text-[#D97706]">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>القسم يعمل الآن في وضع محلي مؤقت</AlertTitle>
           <AlertDescription className="space-y-2 text-xs">
@@ -1092,7 +1092,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
       )}
 
       {isDemoMode ? (
-        <Alert className="rounded-xl border-amber-200 bg-amber-50/70 text-amber-950 [&>svg]:text-amber-600">
+        <Alert className="rounded-[20px] border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6] text-[#9A5B04] [&>svg]:text-[#D97706]">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>الوضع التجريبي غير إداري</AlertTitle>
           <AlertDescription className="text-xs">
@@ -1102,20 +1102,21 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
       ) : null}
 
       {canManage && unsyncedCompanyMeals.length > 0 && (
-        <Card className="p-4 border-amber-200/90 bg-amber-50/40 border-r-4 border-r-amber-500 flex flex-wrap items-center justify-between gap-3">
+        <Card className="p-4 border-[#F5D08A] bg-[#FEF7E6] border-r-[3px] border-r-[#D97706] flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-bold text-amber-950">
+            <p className="text-xs font-bold text-[#9A5B04]">
               يوجد {unsyncedCompanyMeals.length.toLocaleString('en-US')} وجبة في أرشيف الشركة لم تُربط بعد بكتالوج الطلبات!
             </p>
-            <p className="text-[11px] text-amber-800 mt-0.5">
+            <p className="text-[11px] text-[#9A5B04]/90 mt-0.5">
               اضغط مزامنة الآن لتظهر هذه الوجبات ومكوناتها فوراً في شاشة الكول سنتر والمطبخ والباقات.
             </p>
           </div>
           <Button
             size="sm"
+            variant="dark"
             disabled={syncingFromCompany}
             onClick={() => void syncLegacyCompanyMealsToCatalog()}
-            className="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold h-8"
+            className="text-xs font-semibold h-9"
           >
             {syncingFromCompany ? 'جارٍ المزامنة...' : 'مزامنة الوجبات الآن'}
           </Button>
@@ -1123,10 +1124,10 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
       )}
 
       {/* Brand Selector + Company Identity Bar + Sub-Workspace Tabs */}
-      <Card className="p-4 space-y-3.5">
+      <Card className="p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-slate-600">فلترة حسب الشركة:</span>
+            <span className="text-xs font-semibold text-[#5C635A]">فلترة حسب الشركة:</span>
             {brands.map((brand) => {
               const active = brand.id === selectedBrandId;
               return (
@@ -1138,11 +1139,11 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                     setSelectedCategory('all');
                   }}
                   className={cn(
-                    'rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
-                    active ? 'shadow-xs' : 'bg-white hover:bg-slate-50',
+                    'rounded-full border px-4 py-1.5 text-xs font-bold transition-all cursor-pointer',
+                    active ? 'shadow-xs' : 'bg-white text-[#141714] hover:bg-[#F5F6F1]',
                   )}
                   style={{
-                    borderColor: active ? brand.color : 'hsl(var(--border))',
+                    borderColor: active ? brand.color : '#DCE0D5',
                     backgroundColor: active ? `${brand.color}18` : undefined,
                     color: active ? brand.color : undefined,
                   }}
@@ -1158,38 +1159,38 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
               <Button
                 size="sm"
                 variant="outline"
-                className="h-8 gap-1.5 text-xs"
+                className="h-9 gap-1.5 text-xs"
                 onClick={() => openCompanyProfileDialog(linkedCompany, selectedBrand)}
               >
-                <Building2 className="h-3.5 w-3.5 text-emerald-600" />
+                <Building2 className="h-3.5 w-3.5 text-[#6FA524]" />
                 <span>بيانات الشركة</span>
               </Button>
               <Button
                 size="sm"
                 variant="outline"
-                className="h-8 gap-1.5 text-xs"
+                className="h-9 gap-1.5 text-xs"
                 onClick={() => setIngredientsDialogOpen(true)}
               >
-                <Scale className="h-3.5 w-3.5 text-sky-600" />
+                <Scale className="h-3.5 w-3.5 text-[#1D4ED8]" />
                 <span>المكونات والتكلفة ({companyIngredients.length.toLocaleString('en-US')})</span>
               </Button>
               <Button
                 size="sm"
                 variant="outline"
-                className="h-8 gap-1.5 text-xs"
+                className="h-9 gap-1.5 text-xs"
                 onClick={() => setCategoriesDialogOpen(true)}
               >
-                <FolderKanban className="h-3.5 w-3.5 text-slate-600" />
+                <FolderKanban className="h-3.5 w-3.5 text-[#141714]" />
                 <span>الفئات</span>
               </Button>
               {brands.length > 1 && (
                 <Button
                   size="sm"
                   variant="outline"
-                  className="h-8 gap-1.5 text-xs"
+                  className="h-9 gap-1.5 text-xs"
                   onClick={() => setCloneDialogOpen(true)}
                 >
-                  <ArrowLeftRight className="h-3.5 w-3.5 text-amber-600" />
+                  <ArrowLeftRight className="h-3.5 w-3.5 text-[#D97706]" />
                   <span>نسخ لشركة أخرى</span>
                 </Button>
               )}
@@ -1199,21 +1200,21 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
 
         {/* Linked Company Quick Metadata */}
         {linkedCompany && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50/80 border border-slate-200/70 px-3 py-2 text-xs text-slate-600">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#FAFAF7] border border-[#E5E7DF] px-4 py-2.5 text-xs text-[#5C635A]">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-bold text-slate-900">{linkedCompany.name}</span>
-              <Badge variant={linkedCompany.status === 'active' ? 'default' : 'secondary'} className="text-[10px]">
+              <span className="font-bold text-[#141714]">{linkedCompany.name}</span>
+              <Badge variant={linkedCompany.status === 'active' ? 'success' : 'secondary'} className="text-[10px]">
                 {linkedCompany.status === 'active' ? 'شركة مفعّلة' : 'معطّلة'}
               </Badge>
               {linkedCompany.phone && (
                 <span className="inline-flex items-center gap-1 tabular-nums">
-                  <Phone className="h-3 w-3 text-slate-400" />
+                  <Phone className="h-3 w-3 text-[#8A9287]" />
                   {linkedCompany.phone}
                 </span>
               )}
               {linkedCompany.contact_person && <span>المسؤول: {linkedCompany.contact_person}</span>}
             </div>
-            {linkedCompany.notes && <span className="text-slate-500 truncate max-w-md">{linkedCompany.notes}</span>}
+            {linkedCompany.notes && <span className="text-[#5C635A] truncate max-w-md">{linkedCompany.notes}</span>}
           </div>
         )}
 
@@ -1223,14 +1224,14 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
           onValueChange={(v) => setActiveWorkspaceTab(v as typeof activeWorkspaceTab)}
           dir="rtl"
         >
-          <TabsList className="h-auto bg-slate-100/80 p-1 rounded-lg">
-            <TabsTrigger value="catalog" className="text-xs font-semibold rounded-md">
+          <TabsList className="h-auto bg-[#EAECE4] p-1 rounded-xl">
+            <TabsTrigger value="catalog" className="text-xs font-semibold rounded-lg">
               المنيو والمكونات والباقات
             </TabsTrigger>
-            <TabsTrigger value="companies" className="text-xs font-semibold rounded-md">
+            <TabsTrigger value="companies" className="text-xs font-semibold rounded-lg">
               دليل الشركات والبراندات ({Math.max(brands.length, companies.length).toLocaleString('en-US')})
             </TabsTrigger>
-            <TabsTrigger value="analytics" className="text-xs font-semibold rounded-md gap-1">
+            <TabsTrigger value="analytics" className="text-xs font-semibold rounded-lg gap-1">
               <BarChart3 className="h-3.5 w-3.5" />
               تحليلات هندسة المنيو
             </TabsTrigger>
@@ -1242,14 +1243,14 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
       {activeWorkspaceTab === 'companies' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#5C635A]">
               ملفات الشركات والبراندات الموحدة — أرقام التواصل، المسؤول، وحالة التفعيل.
             </p>
             {canManage && (
               <Button
                 size="sm"
                 onClick={() => openCompanyProfileDialog(null, null)}
-                className="h-8 gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
+                className="gap-1.5 text-xs font-bold"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>إضافة ملف شركة</span>
@@ -1266,18 +1267,18 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
               const bPkgsCount = packages.filter((p) => p.brand_id === brand.id).length;
 
               return (
-                <Card key={brand.id} className="p-5 flex flex-col justify-between">
+                <Card key={brand.id} className="p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:border-[#CBE59E] transition-all duration-200">
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: brand.color }} />
-                        <h3 className="font-bold text-sm text-slate-900">{brand.name}</h3>
+                        <h3 className="font-bold text-sm text-[#141714]">{brand.name}</h3>
                       </div>
-                      <Badge variant={comp?.status === 'inactive' ? 'secondary' : 'default'} className="text-[11px]">
+                      <Badge variant={comp?.status === 'inactive' ? 'secondary' : 'success'} className="text-[11px]">
                         {comp?.status === 'inactive' ? 'معطّلة' : 'مفعّلة'}
                       </Badge>
                     </div>
-                    <p className="text-xs text-slate-500 tabular-nums">
+                    <p className="text-xs text-[#5C635A] tabular-nums">
                       {comp?.phone || 'بدون هاتف مسجل'}
                       {comp?.contact_person ? ` · ${comp.contact_person}` : ''}
                     </p>
@@ -1291,10 +1292,10 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <div className="mt-4 pt-3 border-t border-[#EFF1EB] flex items-center justify-between gap-2">
                     <Button
                       size="sm"
-                      className="h-8 text-xs bg-emerald-600 hover:bg-emerald-700 text-white"
+                      className="text-xs"
                       onClick={() => {
                         setSelectedBrandId(brand.id);
                         setActiveWorkspaceTab('catalog');
@@ -1306,7 +1307,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                       <Button
                         size="sm"
                         variant="outline"
-                        className="h-8 gap-1 text-xs"
+                        className="gap-1 text-xs"
                         onClick={() => openCompanyProfileDialog(comp ?? null, brand)}
                       >
                         <Pencil className="h-3.5 w-3.5" />
@@ -1335,34 +1336,34 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
           {/* Category Stat Strip */}
           <div className="grid gap-3 grid-cols-2 md:grid-cols-4 xl:grid-cols-7 items-stretch">
             {categoryStatCards.map((item) => (
-              <Card key={item.category} className="p-3.5 flex flex-col justify-between text-center">
-                <p className="text-[11px] font-medium text-slate-500">{item.label}</p>
-                <p className="mt-1 text-xl font-bold text-slate-900 tabular-nums tracking-tight">
+              <Card key={item.category} className="p-4 flex flex-col justify-between text-center">
+                <p className="text-[12px] font-semibold text-[#5C635A]">{item.label}</p>
+                <p className="mt-1.5 text-2xl font-extrabold text-[#141714] tabular-nums tracking-tight">
                   {item.count.toLocaleString('en-US')}
                 </p>
-                <p className="text-[11px] text-slate-400 tabular-nums mt-0.5">
+                <p className="text-[11px] text-[#8A9287] tabular-nums mt-0.5">
                   من {item.expectedCount.toLocaleString('en-US')}
                 </p>
               </Card>
             ))}
-            <Card className="p-3.5 flex flex-col justify-between text-center border-t-2 border-t-emerald-500">
-              <p className="text-[11px] font-medium text-slate-500">الباقات</p>
-              <p className="mt-1 text-xl font-bold text-slate-900 tabular-nums tracking-tight">
+            <Card className="p-4 flex flex-col justify-between text-center bg-[#1B2E16] border-[#4E7D1E] text-white">
+              <p className="text-[12px] font-semibold text-[#A7B0A4]">الباقات</p>
+              <p className="mt-1.5 text-2xl font-extrabold text-[#96D43B] tabular-nums tracking-tight">
                 {filteredPackages.length.toLocaleString('en-US')}
               </p>
-              <p className="text-[11px] text-slate-400 tabular-nums mt-0.5">
+              <p className="text-[11px] text-[#A7B0A4] tabular-nums mt-0.5">
                 من {DEMO_EXPECTED_COUNTS.totalPackages.toLocaleString('en-US')}
               </p>
             </Card>
           </div>
 
           {loadError && (
-            <Alert variant="destructive" className="rounded-xl border-rose-200 bg-rose-50 text-rose-900">
+            <Alert variant="destructive" className="rounded-[20px] border-[#F5C2BE] bg-[#FDF0EF] text-[#B42318]">
               <AlertCircle className="h-4 w-4" />
               <AlertTitle>{loadError.title}</AlertTitle>
               <AlertDescription className="space-y-3 text-xs">
                 <p>{loadError.description}</p>
-                <div className="rounded-lg bg-white p-3 text-xs text-slate-600 border border-rose-200/60">
+                <div className="rounded-xl bg-white p-3 text-xs text-[#5C635A] border border-[#F5C2BE]">
                   {loadError.details.map((detail) => (
                     <p key={detail}>{detail}</p>
                   ))}
@@ -1372,14 +1373,14 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
           )}
 
           {/* Search & Category Pills */}
-          <Card className="p-4 space-y-3">
+          <Card className="p-5 space-y-3.5">
             <div className="grid gap-3 lg:grid-cols-[1.2fr_1fr] items-center">
               <div className="relative">
-                <Search className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <Search className="absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9287]" />
                 <Input
                   value={searchQuery}
                   onChange={(event) => setSearchQuery(event.target.value)}
-                  className="pr-9 h-9 text-xs"
+                  className="pr-10 h-11 text-xs"
                   placeholder="ابحث باسم وجبة أو باقة أو مكون داخل الباقة"
                 />
               </div>
@@ -1388,7 +1389,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                   type="button"
                   size="sm"
                   variant={selectedCategory === 'all' ? 'default' : 'outline'}
-                  className="h-8 rounded-lg text-xs"
+                  className="h-9 text-xs"
                   onClick={() => setSelectedCategory('all')}
                 >
                   كل الأقسام
@@ -1399,7 +1400,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                     type="button"
                     size="sm"
                     variant={selectedCategory === category ? 'default' : 'outline'}
-                    className="h-8 rounded-lg text-xs"
+                    className="h-9 text-xs"
                     onClick={() => setSelectedCategory(category)}
                   >
                     {MENU_CATEGORY_LABELS[category]}
@@ -1409,18 +1410,18 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
             </div>
 
             {customCategoryTabs.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">
-                <span className="text-[11px] text-slate-400 font-medium">فئات الشركة المخصصة:</span>
+              <div className="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[#EFF1EB]">
+                <span className="text-[11px] text-[#5C635A] font-semibold">فئات الشركة المخصصة:</span>
                 {customCategoryTabs.map((cName) => (
                   <button
                     key={cName}
                     type="button"
                     onClick={() => setSelectedCategory(selectedCategory === cName ? 'all' : cName)}
                     className={cn(
-                      'px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-colors cursor-pointer',
+                      'px-3 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer',
                       selectedCategory === cName
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
+                        ? 'bg-[#82BD2F] text-white'
+                        : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F5F6F1] hover:border-[#82BD2F]',
                     )}
                   >
                     {cName}
@@ -1432,31 +1433,31 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
 
           {/* Summary KPIs */}
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 items-stretch">
-            <Card className="p-5 flex flex-col justify-between">
-              <p className="text-xs font-medium text-slate-500">الوجبات بعد الفلترة</p>
-              <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums tracking-tight">
+            <Card className="p-5 sm:p-6 flex flex-col justify-between">
+              <p className="text-[13px] font-semibold text-[#5C635A]">الوجبات بعد الفلترة</p>
+              <p className="mt-2 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">
                 {catalogInsights.mealCount.toLocaleString('en-US')}
               </p>
             </Card>
-            <Card className="p-5 flex flex-col justify-between">
-              <p className="text-xs font-medium text-slate-500">الباقات بعد الفلترة</p>
-              <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums tracking-tight">
+            <Card className="p-5 sm:p-6 flex flex-col justify-between">
+              <p className="text-[13px] font-semibold text-[#5C635A]">الباقات بعد الفلترة</p>
+              <p className="mt-2 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">
                 {catalogInsights.packageCount.toLocaleString('en-US')}
               </p>
             </Card>
-            <Card className="p-5 flex flex-col justify-between border-t-2 border-t-emerald-500">
-              <p className="text-xs font-medium text-slate-500">متوسط سعر الباقة</p>
-              <p className="mt-2 text-2xl font-bold text-slate-900 tabular-nums tracking-tight">
+            <Card className="p-5 sm:p-6 flex flex-col justify-between bg-[#1B2E16] border-[#4E7D1E] text-white">
+              <p className="text-[13px] font-semibold text-[#A7B0A4]">متوسط سعر الباقة</p>
+              <p className="mt-2 text-[28px] leading-tight font-extrabold text-[#96D43B] tabular-nums tracking-tight">
                 {catalogInsights.packageCount === 0
                   ? 'غير متاح'
                   : formatEGPCurrency(catalogInsights.averagePackagePrice)}
               </p>
             </Card>
-            <Card className="p-5 flex flex-col justify-between">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                <Sparkles className="h-3.5 w-3.5 text-emerald-600" /> متوسط القيم الغذائية
+            <Card className="p-5 sm:p-6 flex flex-col justify-between">
+              <div className="flex items-center gap-1.5 text-[13px] font-semibold text-[#5C635A]">
+                <Sparkles className="h-4 w-4 text-[#6FA524]" /> متوسط القيم الغذائية
               </div>
-              <p className="mt-2 text-sm font-bold text-slate-900 tabular-nums tracking-tight">
+              <p className="mt-2 text-base font-extrabold text-[#141714] tabular-nums tracking-tight">
                 {catalogInsights.averageProtein}g Protein · {catalogInsights.averageCalories} kcal
               </p>
             </Card>
@@ -1468,17 +1469,17 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
               <section className="space-y-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-base font-bold text-slate-900">
+                    <h2 className="text-base font-bold text-[#141714]">
                       منيو {selectedBrand?.name ?? 'البراند'}
                     </h2>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#5C635A]">
                       يشمل القيم الغذائية، المكونات وأوزان التسوية، وحاسبة تكلفة الوجبة.
                     </p>
                   </div>
                   {canManage && (
                     <Button
                       size="sm"
-                      className="h-9 rounded-lg gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
+                      className="gap-1.5 text-xs font-bold"
                       onClick={() => openMealDialog()}
                       disabled={!selectedBrandId}
                     >
@@ -1498,19 +1499,19 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
 
                     return (
                       <Card key={category} className="overflow-hidden">
-                        <CardHeader className="py-3.5 px-4 border-b border-slate-100 bg-slate-50/60">
+                        <CardHeader className="py-3.5 px-4 border-b border-[#E5E7DF] bg-[#FAFAF7]">
                           <div className="flex items-center justify-between gap-3">
-                            <CardTitle className="text-sm font-bold text-slate-900">
+                            <CardTitle className="text-sm font-bold text-[#141714]">
                               {MENU_CATEGORY_LABELS[category]}
                             </CardTitle>
-                            <Badge variant="secondary" className="tabular-nums text-[11px]">
+                            <Badge variant="outline" className="tabular-nums text-[11px]">
                               {categoryMeals.length.toLocaleString('en-US')}
                             </Badge>
                           </div>
                         </CardHeader>
                         <CardContent className="p-3.5 space-y-2.5">
                           {categoryMeals.length === 0 ? (
-                            <div className="rounded-xl border border-dashed border-slate-200 p-5 text-center text-xs text-slate-400">
+                            <div className="rounded-xl border border-dashed border-[#DCE0D5] p-5 text-center text-xs text-[#8A9287]">
                               لا توجد وجبات في هذا القسم حتى الآن.
                             </div>
                           ) : (
@@ -1526,18 +1527,18 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                                 <div
                                   key={meal.id}
                                   className={cn(
-                                    'rounded-xl border p-3.5 space-y-2 transition-colors',
+                                    'rounded-2xl border p-3.5 space-y-2 transition-colors',
                                     unavailable
-                                      ? 'border-slate-200 bg-slate-50/70 opacity-75'
-                                      : 'border-slate-200/80 bg-white hover:border-slate-300',
+                                      ? 'border-[#E5E7DF] bg-[#FAFAF7] opacity-75'
+                                      : 'border-[#E5E7DF] bg-white hover:border-[#CBE59E]',
                                   )}
                                 >
                                   <div className="flex items-start justify-between gap-2">
                                     <div className="min-w-0 flex-1">
                                       <div className="flex items-center gap-1.5 flex-wrap">
-                                        <p className="font-bold text-sm text-slate-900">{meal.name}</p>
+                                        <p className="font-bold text-sm text-[#141714]">{meal.name}</p>
                                         {meal.price !== null && (
-                                          <span className="rounded-full bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 text-[11px] font-bold text-emerald-700 tabular-nums">
+                                          <span className="rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-2.5 py-0.5 text-[11px] font-bold text-[#3F6610] tabular-nums">
                                             {formatEGPCurrency(meal.price)}
                                           </span>
                                         )}
@@ -1547,14 +1548,14 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                                           </Badge>
                                         )}
                                         {unavailable && (
-                                          <span className="rounded-full bg-rose-50 border border-rose-200 px-2 py-0.5 text-[10px] font-semibold text-rose-600">
+                                          <span className="rounded-full bg-[#FDF0EF] border border-[#F5C2BE] px-2 py-0.5 text-[10px] font-semibold text-[#B42318]">
                                             متوقفة مؤقتاً
                                           </span>
                                         )}
                                       </div>
 
                                       {meal.description && (
-                                        <p className="mt-1 text-xs text-slate-500 leading-relaxed">
+                                        <p className="mt-1 text-xs text-[#5C635A] leading-relaxed">
                                           {meal.description}
                                         </p>
                                       )}
@@ -1567,7 +1568,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                                             <button
                                               type="button"
                                               onClick={() => void handleMoveMealOrder(categoryMeals, idx, -1)}
-                                              className="p-0.5 text-slate-400 hover:text-slate-800"
+                                              className="p-0.5 text-[#8A9287] hover:text-[#141714]"
                                               title="لأعلى"
                                             >
                                               <ArrowUp className="h-3 w-3" />
@@ -1575,7 +1576,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                                             <button
                                               type="button"
                                               onClick={() => void handleMoveMealOrder(categoryMeals, idx, 1)}
-                                              className="p-0.5 text-slate-400 hover:text-slate-800"
+                                              className="p-0.5 text-[#8A9287] hover:text-[#141714]"
                                               title="لأسفل"
                                             >
                                               <ArrowDown className="h-3 w-3" />
@@ -1587,19 +1588,19 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                                           variant="ghost"
                                           title={unavailable ? 'تفعيل الوجبة للطلب' : 'إيقاف مؤقت للوجبة'}
                                           onClick={() => void handleToggleMealAvailability(meal)}
-                                          className="h-8 w-8 rounded-lg text-slate-500 hover:text-slate-900"
+                                          className="h-8 w-8 rounded-full"
                                         >
                                           {unavailable ? (
-                                            <EyeOff className="h-3.5 w-3.5 text-rose-500" />
+                                            <EyeOff className="h-3.5 w-3.5 text-[#B42318]" />
                                           ) : (
-                                            <Eye className="h-3.5 w-3.5 text-emerald-600" />
+                                            <Eye className="h-3.5 w-3.5 text-[#6FA524]" />
                                           )}
                                         </Button>
                                         <Button
                                           size="icon"
                                           variant="outline"
                                           title="تكرار الوجبة"
-                                          className="h-8 w-8 rounded-lg"
+                                          className="h-8 w-8 rounded-full"
                                           onClick={() => void handleDuplicateMeal(meal)}
                                         >
                                           <Copy className="h-3.5 w-3.5" />
@@ -1607,7 +1608,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                                         <Button
                                           size="icon"
                                           variant="outline"
-                                          className="h-8 w-8 rounded-lg"
+                                          className="h-8 w-8 rounded-full"
                                           onClick={() => openMealDialog(meal)}
                                         >
                                           <Pencil className="h-3.5 w-3.5" />
@@ -1623,21 +1624,21 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                                   </div>
 
                                   {/* 5 Nutrition Macros */}
-                                  <div className="flex flex-wrap gap-1.5 text-[11px] text-slate-600 tabular-nums">
-                                    <span className="rounded bg-slate-100 px-2 py-0.5 font-medium">
+                                  <div className="flex flex-wrap gap-1.5 text-[11px] text-[#5C635A] tabular-nums">
+                                    <span className="rounded-full bg-[#F3F5EE] px-2.5 py-0.5 font-semibold text-[#141714]">
                                       {meal.calories} kcal
                                     </span>
-                                    <span className="rounded bg-slate-100 px-2 py-0.5">
+                                    <span className="rounded-full bg-[#F3F5EE] px-2.5 py-0.5">
                                       P: {meal.protein}g
                                     </span>
-                                    <span className="rounded bg-slate-100 px-2 py-0.5">
+                                    <span className="rounded-full bg-[#F3F5EE] px-2.5 py-0.5">
                                       C: {meal.carbs}g
                                     </span>
-                                    <span className="rounded bg-slate-100 px-2 py-0.5">
+                                    <span className="rounded-full bg-[#F3F5EE] px-2.5 py-0.5">
                                       F: {meal.fat}g
                                     </span>
                                     {meal.fiber !== null && meal.fiber !== undefined && (
-                                      <span className="rounded bg-slate-100 px-2 py-0.5">
+                                      <span className="rounded-full bg-[#F3F5EE] px-2.5 py-0.5">
                                         ألياف: {meal.fiber}g
                                       </span>
                                     )}
@@ -1649,12 +1650,12 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                                       {meal.ingredients.map((ing, ingIdx) => (
                                         <span
                                           key={`${ing.name}-${ingIdx}`}
-                                          className="rounded-md border border-slate-200/80 bg-slate-50 px-2 py-0.5 text-slate-700 tabular-nums"
+                                          className="rounded-full border border-[#E5E7DF] bg-[#FAFAF7] px-2.5 py-0.5 text-[#5C635A] tabular-nums"
                                         >
                                           {ing.name}
                                           {(ing.weight_before_grams !== null ||
                                             ing.weight_after_grams !== null) && (
-                                            <span className="text-slate-400">
+                                            <span className="text-[#8A9287]">
                                               {' '}
                                               ({ing.weight_before_grams ?? '—'}g→
                                               {ing.weight_after_grams ?? '—'}g)
@@ -1669,10 +1670,10 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                                   {costInfo.estimatedCost !== null && (
                                     <div
                                       className={cn(
-                                        'flex flex-wrap items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[11px] border tabular-nums',
+                                        'flex flex-wrap items-center justify-between gap-2 rounded-xl px-3 py-1.5 text-[11px] border tabular-nums',
                                         costInfo.isHighFoodCost
-                                          ? 'bg-rose-50/70 border-rose-200 text-rose-800'
-                                          : 'bg-emerald-50/50 border-emerald-200/70 text-emerald-800',
+                                          ? 'bg-[#FDF0EF] border-[#F5C2BE] text-[#B42318]'
+                                          : 'bg-[#EDF7DC] border-[#CBE59E] text-[#3B630E]',
                                       )}
                                     >
                                       <span>
@@ -1702,20 +1703,20 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
               <section className="space-y-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-base font-bold text-slate-900">الباقات والاشتراكات</h2>
-                    <p className="text-xs text-slate-500">
+                    <h2 className="text-base font-bold text-[#141714]">الباقات والاشتراكات</h2>
+                    <p className="text-xs text-[#5C635A]">
                       مرتبطة مباشرة بوجبات المنيو مع حساب سعر اليوم والوفر.
                     </p>
                   </div>
                   {canManage && (
                     <Button
                       size="sm"
-                      variant="outline"
-                      className="h-9 rounded-lg gap-1.5 text-xs font-semibold border-emerald-200 text-emerald-700 hover:bg-emerald-50"
+                      variant="dark"
+                      className="gap-1.5 text-xs font-semibold"
                       onClick={() => openPackageDialog()}
                       disabled={!selectedBrandId}
                     >
-                      <Plus className="h-4 w-4" /> إنشاء باقة
+                      <Plus className="h-4 w-4 text-[#96D43B]" /> إنشاء باقة
                     </Button>
                   )}
                 </div>
@@ -1723,7 +1724,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                 <div className="space-y-3">
                   {filteredPackages.length === 0 ? (
                     <Card className="border-dashed">
-                      <CardContent className="p-8 text-center text-xs text-slate-500">
+                      <CardContent className="p-8 text-center text-xs text-[#5C635A]">
                         لا توجد باقات لهذا البراند بعد.
                       </CardContent>
                     </Card>
@@ -1731,23 +1732,23 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                     visiblePackages.map((pkg) => {
                       const savings = computePackageSavings(pkg, filteredMeals);
                       return (
-                        <Card key={pkg.id} className="p-4 space-y-3 hover:border-slate-300 transition-colors">
+                        <Card key={pkg.id} className="p-5 space-y-3 hover:border-[#CBE59E] transition-colors">
                           <div className="flex items-start justify-between gap-3">
                             <div>
                               <div className="flex items-center gap-2 flex-wrap">
-                                <p className="text-sm font-bold text-slate-900">{pkg.name}</p>
+                                <p className="text-sm font-bold text-[#141714]">{pkg.name}</p>
                                 <Badge variant="outline" className="text-[11px] tabular-nums">
                                   {pkg.days_count.toLocaleString('en-US')} يوم
                                 </Badge>
-                                <span className="rounded-full bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 text-xs font-bold text-emerald-700 tabular-nums">
+                                <span className="rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-2.5 py-0.5 text-xs font-extrabold text-[#3F6610] tabular-nums">
                                   {formatEGPCurrency(pkg.price)}
                                 </span>
                               </div>
-                              <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-slate-500 tabular-nums">
+                              <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-[#5C635A] tabular-nums">
                                 <span>{pkg.items.length.toLocaleString('en-US')} عنصر</span>
                                 <span>· متوسط اليوم: {formatEGPCurrency(savings.dailyRate)}</span>
                                 {savings.savingsPct > 0 && (
-                                  <span className="text-emerald-700 font-semibold">
+                                  <span className="text-[#3B630E] font-bold">
                                     · توفير {savings.savingsPct}% ({formatEGPCurrency(savings.savingsAmount)})
                                   </span>
                                 )}
@@ -1760,7 +1761,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                                   size="icon"
                                   variant="outline"
                                   title="تكرار الباقة"
-                                  className="h-8 w-8 rounded-lg"
+                                  className="h-8 w-8 rounded-full"
                                   onClick={() => void handleDuplicatePackage(pkg)}
                                 >
                                   <Copy className="h-3.5 w-3.5" />
@@ -1768,7 +1769,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                                 <Button
                                   size="icon"
                                   variant="outline"
-                                  className="h-8 w-8 rounded-lg"
+                                  className="h-8 w-8 rounded-full"
                                   onClick={() => openPackageDialog(pkg)}
                                 >
                                   <Pencil className="h-3.5 w-3.5" />
@@ -1952,28 +1953,28 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
             </div>
 
             {/* Ingredients + Pre/Post Weights */}
-            <div className="space-y-2 rounded-xl border border-slate-200/80 bg-slate-50/50 p-3.5">
+            <div className="space-y-2 rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] p-4">
               <div className="flex items-center justify-between">
-                <Label className="text-xs font-bold text-slate-900">
+                <Label className="text-xs font-bold text-[#141714]">
                   مكونات الوجبة (الوزن بالجرام قبل وبعد التسوية)
                 </Label>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-[#8A9287]">
                   البروتين المنفرد يأخذ تلقائياً 200g قبل / 125g بعد
                 </span>
               </div>
 
               {mealForm.ingredients.length === 0 ? (
-                <p className="text-xs text-slate-400 py-2">لا توجد مكونات مضافة لهذه الوجبة بعد.</p>
+                <p className="text-xs text-[#8A9287] py-2">لا توجد مكونات مضافة لهذه الوجبة بعد.</p>
               ) : (
                 <div className="space-y-2">
                   {mealForm.ingredients.map((row, idx) => (
                     <div
                       key={`${row.name}-${idx}`}
-                      className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white p-2"
+                      className="flex flex-wrap items-center gap-2 rounded-xl border border-[#E5E7DF] bg-white p-2.5"
                     >
-                      <span className="min-w-24 flex-1 text-xs font-semibold text-slate-800">{row.name}</span>
+                      <span className="min-w-24 flex-1 text-xs font-semibold text-[#141714]">{row.name}</span>
                       <div className="flex items-center gap-1">
-                        <span className="text-[11px] text-slate-500">قبل (g)</span>
+                        <span className="text-[11px] text-[#5C635A]">قبل (g)</span>
                         <Input
                           type="number"
                           className="h-8 w-20 text-xs tabular-nums"
@@ -1983,7 +1984,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                         />
                       </div>
                       <div className="flex items-center gap-1">
-                        <span className="text-[11px] text-slate-500">بعد (g)</span>
+                        <span className="text-[11px] text-[#5C635A]">بعد (g)</span>
                         <Input
                           type="number"
                           className="h-8 w-20 text-xs tabular-nums"
@@ -1996,7 +1997,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                         type="button"
                         size="icon"
                         variant="ghost"
-                        className="h-7 w-7 text-rose-600"
+                        className="h-7 w-7 text-[#B42318]"
                         onClick={() => removeIngredientFromMealDraft(idx)}
                       >
                         <X className="h-3.5 w-3.5" />
@@ -2045,7 +2046,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
               </div>
             </div>
 
-            <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+            <label className="flex items-center gap-2 text-xs font-semibold text-[#141714] cursor-pointer">
               <Checkbox
                 checked={mealForm.is_available}
                 onCheckedChange={(checked) =>
@@ -2059,7 +2060,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
               <Button type="button" variant="outline" onClick={resetMealDialog}>
                 إلغاء
               </Button>
-              <Button type="submit" className="bg-emerald-600 hover:bg-emerald-700 text-white">
+              <Button type="submit">
                 {mealForm.id ? 'حفظ التعديل' : 'إضافة الوجبة'}
               </Button>
             </div>
@@ -2114,8 +2115,8 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
             <div className="grid gap-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-xs font-bold text-slate-900">اختيار الوجبات من المنيو</p>
-                  <p className="text-[11px] text-slate-500">يمكنك البحث واختيار أكثر من وجبة من منيو الشركة.</p>
+                  <p className="text-xs font-bold text-[#141714]">اختيار الوجبات من المنيو</p>
+                  <p className="text-[11px] text-[#5C635A]">يمكنك البحث واختيار أكثر من وجبة من منيو الشركة.</p>
                 </div>
                 <Badge variant="outline" className="tabular-nums">
                   {packageForm.selectedMealIds.length} مختارة
@@ -2126,14 +2127,14 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                   value={packageMealSearch}
                   onChange={(e) => setPackageMealSearch(e.target.value)}
                   placeholder="بحث سريع داخل وجبات المنيو..."
-                  className="h-8 text-xs"
+                  className="h-9 text-xs"
                 />
               )}
-              <div className="grid max-h-56 gap-2 overflow-y-auto rounded-xl border border-slate-200 p-2.5">
+              <div className="grid max-h-56 gap-2 overflow-y-auto rounded-2xl border border-[#E5E7DF] p-2.5">
                 {packagePickerMeals.map((meal) => (
                   <label
                     key={meal.id}
-                    className="flex items-start gap-2.5 rounded-lg border border-slate-200/80 bg-white px-3 py-2.5 cursor-pointer hover:border-emerald-300"
+                    className="flex items-start gap-2.5 rounded-xl border border-[#E5E7DF] bg-white px-3 py-2.5 cursor-pointer hover:border-[#82BD2F]"
                   >
                     <Checkbox
                       checked={packageForm.selectedMealIds.includes(meal.id)}
@@ -2141,7 +2142,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-xs font-semibold text-slate-900">{meal.name}</span>
+                        <span className="text-xs font-semibold text-[#141714]">{meal.name}</span>
                         <Badge variant="secondary" className="text-[10px]">
                           {MENU_CATEGORY_LABELS[meal.category]}
                         </Badge>
@@ -2151,14 +2152,14 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                           </Badge>
                         )}
                       </div>
-                      <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+                      <p className="mt-0.5 text-[11px] text-[#5C635A] tabular-nums">
                         Protein {meal.protein}g | Carbs {meal.carbs}g | Fat {meal.fat}g | Calories {meal.calories}
                       </p>
                     </div>
                   </label>
                 ))}
                 {filteredMeals.length === 0 && (
-                  <div className="rounded-lg border border-dashed p-4 text-center text-xs text-slate-400">
+                  <div className="rounded-xl border border-dashed p-4 text-center text-xs text-[#8A9287]">
                     أضف وجبات لهذا البراند أولًا حتى تظهر هنا.
                   </div>
                 )}
@@ -2168,10 +2169,10 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
             <div className="grid gap-2.5">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-bold text-slate-900">وجبات خارج المنيو</p>
-                  <p className="text-[11px] text-slate-500">أضف أسماء مخصصة يدويًا عند الحاجة.</p>
+                  <p className="text-xs font-bold text-[#141714]">وجبات خارج المنيو</p>
+                  <p className="text-[11px] text-[#5C635A]">أضف أسماء مخصصة يدويًا عند الحاجة.</p>
                 </div>
-                <Button type="button" size="sm" variant="outline" className="h-8 rounded-lg gap-1.5 text-xs" onClick={addCustomMeal}>
+                <Button type="button" size="sm" variant="outline" className="h-8 gap-1.5 text-xs" onClick={addCustomMeal}>
                   <Plus className="h-3.5 w-3.5" /> إضافة اسم يدوي
                 </Button>
               </div>
@@ -2187,8 +2188,8 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                     <Button
                       type="button"
                       size="icon"
-                      variant="outline"
-                      className="h-9 w-9 rounded-lg text-destructive hover:text-destructive"
+                      variant="destructive"
+                      className="h-9 w-9 rounded-full"
                       onClick={() => removeCustomMeal(index)}
                     >
                       <Trash2 className="h-4 w-4" />
@@ -2198,9 +2199,9 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
               </div>
             </div>
 
-            <div className="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 text-xs text-slate-600">
-              <div className="flex items-center gap-2 text-slate-900">
-                <Salad className="h-4 w-4 text-emerald-600" />
+            <div className="rounded-2xl bg-[#FAFAF7] border border-[#E5E7DF] p-4 text-xs text-[#5C635A]">
+              <div className="flex items-center gap-2 text-[#141714]">
+                <Salad className="h-4 w-4 text-[#6FA524]" />
                 <span className="font-bold">ملخص الباقة</span>
               </div>
               <div className="mt-2 flex flex-wrap gap-1.5">
@@ -2222,8 +2223,8 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                     <span>اختر مكونات الباقة قبل الحفظ.</span>
                   )}
               </div>
-              <div className="mt-2.5 flex items-center gap-2 text-slate-900 font-semibold tabular-nums">
-                <Flame className="h-4 w-4 text-amber-500" />
+              <div className="mt-2.5 flex items-center gap-2 text-[#141714] font-bold tabular-nums">
+                <Flame className="h-4 w-4 text-[#D97706]" />
                 <span>
                   سعر الباقة: {packageForm.price ? formatEGPCurrency(Number(packageForm.price)) : 'غير محدد'}
                 </span>
@@ -2234,7 +2235,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
               <Button type="button" variant="outline" onClick={resetPackageDialog}>
                 إلغاء
               </Button>
-              <Button type="submit" className="bg-emerald-600 hover:bg-emerald-700 text-white">
+              <Button type="submit">
                 {packageForm.id ? 'حفظ التعديل' : 'إنشاء الباقة'}
               </Button>
             </div>
@@ -2315,7 +2316,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
             </Button>
             <Button
               onClick={() => void handleSaveCompanyProfile()}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5"
+              className="gap-1.5"
             >
               <Check className="h-4 w-4" />
               <span>حفظ بيانات الشركة</span>

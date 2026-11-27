@@ -5,22 +5,30 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-[14px] font-semibold ring-offset-background transition-all duration-200 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#82BD2F]/20 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        default:
+          "bg-[#82BD2F] text-white font-bold shadow-[0_6px_18px_rgba(130,189,47,0.28)] hover:bg-[#6FA524] active:bg-[#5E8E1D]",
+        dark:
+          "bg-[#141714] text-white font-semibold hover:bg-[#262C26]",
+        destructive:
+          "bg-[#FDF0EF] text-[#B42318] border border-[#F5C2BE] hover:bg-[#B42318] hover:text-white hover:border-[#B42318]",
+        outline:
+          "border border-[#DCE0D5] bg-white text-[#141714] hover:bg-[#F5F6F1] hover:border-[#82BD2F] hover:text-[#141714]",
+        secondary:
+          "bg-[#141714] text-white font-semibold hover:bg-[#262C26]",
+        ghost:
+          "text-[#5C635A] hover:bg-[#EAECE4]/70 hover:text-[#141714] active:scale-100",
+        link:
+          "text-[#6FA524] underline-offset-4 hover:underline active:scale-100",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 rounded-md px-3",
-        lg: "h-11 rounded-md px-8",
-        icon: "h-10 w-10",
+        default: "h-[42px] px-[22px] py-2",
+        sm: "h-9 rounded-full px-4 text-xs",
+        lg: "h-12 rounded-full px-7 text-base",
+        icon: "h-10 w-10 rounded-full p-0",
       },
     },
     defaultVariants: {

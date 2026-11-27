@@ -60,12 +60,12 @@ const STATUS_LABELS: Record<LineStatus, string> = {
 };
 
 const STATUS_STYLES: Record<LineStatus, string> = {
-  unmatched: 'border-destructive/50 bg-destructive/10 text-destructive',
-  opening: 'border-sky-300 bg-sky-50 text-sky-700',
-  auto: 'border-muted bg-muted/40 text-muted-foreground',
-  match: 'border-emerald-300 bg-emerald-50 text-emerald-700',
-  shortage: 'border-amber-300 bg-amber-50 text-amber-700',
-  surplus: 'border-amber-300 bg-amber-50 text-amber-700',
+  unmatched: 'border-[#F5C2BE] bg-[#FDF0EF] text-[#B42318]',
+  opening: 'border-[#C7DBFE] bg-[#EEF4FF] text-[#1D4ED8]',
+  auto: 'border-[#E5E7DF] bg-[#FAFAF7] text-[#5C635A]',
+  match: 'border-[#CBE59E] bg-[#EDF7DC] text-[#3B630E]',
+  shortage: 'border-[#F5D08A] bg-[#FEF7E6] text-[#9A5B04]',
+  surplus: 'border-[#F5D08A] bg-[#FEF7E6] text-[#9A5B04]',
 };
 
 type Props = {
@@ -298,7 +298,7 @@ export default function WithdrawalQuickEntry({
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="font-bold text-base flex items-center gap-2">
-              <FileSpreadsheet className="h-4 w-4 text-emerald-600" />
+              <FileSpreadsheet className="h-4 w-4 text-[#6FA524]" />
               <span>تسجيل وتأكيد مسحوبات المطبخ</span>
             </h3>
             <AiVisionStatusControl />
@@ -315,7 +315,7 @@ export default function WithdrawalQuickEntry({
             onClick={onOpenPrintSheet}
             className="gap-1.5 shrink-0 bg-background hover:bg-muted text-xs"
           >
-            <Printer className="h-3.5 w-3.5 text-slate-600" />
+            <Printer className="h-3.5 w-3.5 text-[#5C635A]" />
             <span>طباعة ورقة مسحوبات</span>
           </Button>
         )}
@@ -398,9 +398,9 @@ export default function WithdrawalQuickEntry({
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="secondary">{lines.length} سطر</Badge>
-            {summary.ready > 0 && <Badge className="border-emerald-300 bg-emerald-50 text-emerald-700">{summary.ready} جاهز</Badge>}
-            {summary.opening > 0 && <Badge className="border-sky-300 bg-sky-50 text-sky-700">{summary.opening} رصيد أول مدة</Badge>}
-            {summary.discrepancy > 0 && <Badge className="border-amber-300 bg-amber-50 text-amber-700">{summary.discrepancy} فرق يحتاج مراجعة</Badge>}
+            {summary.ready > 0 && <Badge variant="success">{summary.ready} جاهز</Badge>}
+            {summary.opening > 0 && <Badge variant="info">{summary.opening} رصيد أول مدة</Badge>}
+            {summary.discrepancy > 0 && <Badge variant="warning">{summary.discrepancy} فرق يحتاج مراجعة</Badge>}
             {summary.unmatched > 0 && <Badge variant="destructive">{summary.unmatched} غير مربوط</Badge>}
           </div>
 
@@ -432,7 +432,7 @@ export default function WithdrawalQuickEntry({
                       ))}
                     </select>
                     {line.itemId && line.matchConfidence < 1 && (
-                      <p className="text-xs font-medium text-amber-600">مطابقة تقريبية — راجع الصنف المختار</p>
+                      <p className="text-xs font-medium text-[#9A5B04]">مطابقة تقريبية — راجع الصنف المختار</p>
                     )}
                   </div>
                   <div className="space-y-1">
@@ -478,7 +478,7 @@ export default function WithdrawalQuickEntry({
                   <div className="flex flex-wrap items-center gap-2 md:col-span-5">
                     <Badge variant="outline" className={STATUS_STYLES[status]}>{STATUS_LABELS[status]}</Badge>
                     {isConvertedUnit && item && (
-                      <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 tabular-nums">
+                      <span className="rounded-full border border-[#CBE59E] bg-[#EDF7DC] px-2.5 py-0.5 text-xs font-semibold text-[#3F6610] tabular-nums">
                         يعادل خصم {usageQty.toLocaleString('en-US', { maximumFractionDigits: 4 })} {getUnitLabel(item.unit)} من الرصيد
                       </span>
                     )}

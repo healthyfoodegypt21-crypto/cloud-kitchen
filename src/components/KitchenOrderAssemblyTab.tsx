@@ -105,30 +105,30 @@ export default function KitchenOrderAssemblyTab({
   return (
     <div className="space-y-5 print:hidden" dir="rtl">
       {/* 1. Top Filters & Controls Bar */}
-      <Card className="p-4 border-slate-200/90 shadow-2xs">
+      <Card className="p-5">
         <div className="grid gap-3.5 md:grid-cols-2 xl:grid-cols-[210px_220px_1fr_auto] xl:items-end">
           {/* Date Picker */}
           <div className="space-y-1.5">
-            <label htmlFor="assembly-date-picker" className="text-xs font-bold text-slate-700 block">
+            <label htmlFor="assembly-date-picker" className="text-xs font-bold text-[#5C635A] block">
               تاريخ التنفيذ
             </label>
             <Input
               id="assembly-date-picker"
               type="date"
-              className="h-9 text-xs tabular-nums font-semibold"
+              className="h-11 text-xs tabular-nums font-semibold"
               value={selectedDate}
               onChange={(e) => onSelectedDateChange(e.target.value)}
             />
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-[#5C635A]">
               {weekdayLabel ? `${weekdayLabel} · ${formattedDate}` : 'اختر تاريخاً صالحاً'}
             </p>
           </div>
 
           {/* Company Filter */}
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-700 block">فلتر الشركة</label>
+            <label className="text-xs font-bold text-[#5C635A] block">فلتر الشركة</label>
             <Select value={selectedCompanyFilter} onValueChange={onSelectedCompanyFilterChange}>
-              <SelectTrigger className="h-9 text-xs font-semibold" aria-label="فلتر الشركة">
+              <SelectTrigger className="h-11 text-xs font-semibold" aria-label="فلتر الشركة">
                 <SelectValue placeholder="كل الشركات" />
               </SelectTrigger>
               <SelectContent>
@@ -143,25 +143,25 @@ export default function KitchenOrderAssemblyTab({
                 )}
               </SelectContent>
             </Select>
-            <p className="text-[11px] text-slate-500">الشركات مرتبة أبجدياً</p>
+            <p className="text-[11px] text-[#5C635A]">الشركات مرتبة أبجدياً</p>
           </div>
 
           {/* Quick Search */}
           <div className="space-y-1.5">
-            <label htmlFor="assembly-quick-search" className="text-xs font-bold text-slate-700 block">
+            <label htmlFor="assembly-quick-search" className="text-xs font-bold text-[#5C635A] block">
               بحث سريع (باسم العميل أو الصنف)
             </label>
             <div className="relative">
-              <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8A9287]" />
               <Input
                 id="assembly-quick-search"
                 value={searchQuery}
                 onChange={(e) => onSearchQueryChange(e.target.value)}
                 placeholder="ابحث باسم العميل أو اسم الوجبة..."
-                className="h-9 pr-9 text-xs"
+                className="h-11 pr-10 text-xs"
               />
             </div>
-            <p className="text-[11px] text-slate-500 tabular-nums">
+            <p className="text-[11px] text-[#5C635A] tabular-nums">
               المعروض: {report.totalCompanies} شركة · {report.totalCustomerOrders} عميل · {report.totalMeals} وجبة
             </p>
           </div>
@@ -173,17 +173,17 @@ export default function KitchenOrderAssemblyTab({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-9 rounded-lg gap-1.5 text-xs"
+                className="gap-1.5 text-xs"
                 onClick={resetAllQcChecks}
               >
-                <RotateCcw className="h-3.5 w-3.5 text-slate-500" />
+                <RotateCcw className="h-3.5 w-3.5 text-[#5C635A]" />
                 <span>تصفير المراجعة ({totalCheckedInView})</span>
               </Button>
             )}
             <Button
               type="button"
               size="sm"
-              className="h-9 rounded-lg gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs"
+              className="gap-1.5 text-xs font-bold"
               disabled={report.companies.length === 0}
               onClick={onPrintAll}
             >
@@ -195,16 +195,16 @@ export default function KitchenOrderAssemblyTab({
 
         {/* Live QC Progress Bar */}
         {report.totalCustomerOrders > 0 && (
-          <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-2 text-slate-700 font-semibold">
-              <ClipboardCheck className="h-4 w-4 text-emerald-600" />
+          <div className="mt-4 pt-3.5 border-t border-[#EFF1EB] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2 text-[#141714] font-semibold">
+              <ClipboardCheck className="h-4 w-4 text-[#6FA524]" />
               <span>
                 تقدم التقفيل والمراجعة النهائية (QC): تمت مراجعة{' '}
-                <strong className="text-emerald-700 tabular-nums">{totalCheckedInView}</strong> من{' '}
+                <strong className="text-[#3F6610] tabular-nums">{totalCheckedInView}</strong> من{' '}
                 <strong className="tabular-nums">{report.totalCustomerOrders}</strong> طلب فعال
               </span>
             </div>
-            <span className="text-[11px] text-slate-500">
+            <span className="text-[11px] text-[#5C635A]">
               يتم استبعاد الطلبات الملغاة تلقائياً · عند الطباعة تبدأ كل شركة في صفحة جديدة مستقلة
             </span>
           </div>
@@ -213,16 +213,16 @@ export default function KitchenOrderAssemblyTab({
 
       {/* 2. Company Assembly Blocks */}
       {loading ? (
-        <Card className="p-10 text-center text-sm text-slate-500">
+        <Card className="p-10 text-center text-sm text-[#5C635A]">
           جارٍ تجهيز كشوفات تجميع ومراجعة الطلبات...
         </Card>
       ) : report.companies.length === 0 ? (
         <Card className="border-dashed p-12 text-center">
-          <PackageCheck className="h-9 w-9 text-slate-300 mx-auto mb-2" />
-          <p className="text-sm font-bold text-slate-900">
+          <PackageCheck className="h-9 w-9 text-[#8A9287] mx-auto mb-2" />
+          <p className="text-sm font-bold text-[#141714]">
             لا توجد طلبات فعالة لتجميعها في هذا اليوم
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#5C635A]">
             جرّب تغيير التاريخ أو اختيار «كل الشركات» أو مسح نص البحث السريع.
           </p>
         </Card>
@@ -266,12 +266,12 @@ function CompanyAssemblyCard({
   return (
     <Card
       className={cn(
-        'overflow-hidden shadow-xs transition-colors',
+        'overflow-hidden transition-colors',
         company.isUnassigned
-          ? 'border-amber-300/90'
+          ? 'border-[#F5D08A] border-r-[3px] border-r-[#D97706]'
           : allChecked
-            ? 'border-emerald-400'
-            : 'border-slate-200/90',
+            ? 'border-[#82BD2F]'
+            : 'border-[#E5E7DF]',
       )}
     >
       {/* أ) رأس الكشف (Company Header) */}
@@ -279,18 +279,18 @@ function CompanyAssemblyCard({
         className={cn(
           'flex flex-col sm:flex-row sm:items-center justify-between gap-4 space-y-0 border-b p-5',
           company.isUnassigned
-            ? 'bg-amber-50/60 border-amber-200/70'
-            : 'bg-gradient-to-l from-slate-50 via-white to-emerald-50/40 border-slate-200/80',
+            ? 'bg-[#FEF7E6] border-[#F5D08A]'
+            : 'bg-[#FAFAF7] border-[#E5E7DF]',
         )}
       >
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2.5">
             <div
               className={cn(
-                'h-9 w-9 rounded-xl flex items-center justify-center border shrink-0',
+                'h-10 w-10 rounded-xl flex items-center justify-center shrink-0',
                 company.isUnassigned
-                  ? 'bg-amber-100 border-amber-300 text-amber-800'
-                  : 'bg-emerald-600 border-emerald-700 text-white',
+                  ? 'bg-white border border-[#F5D08A] text-[#9A5B04]'
+                  : 'bg-[#141714] text-[#96D43B]',
               )}
             >
               {company.isUnassigned ? (
@@ -299,38 +299,38 @@ function CompanyAssemblyCard({
                 <Building2 className="h-4 w-4" />
               )}
             </div>
-            <CardTitle className="text-xl font-extrabold text-slate-900 tracking-tight">
+            <CardTitle className="text-xl font-extrabold text-[#141714] tracking-tight">
               {company.companyName}
             </CardTitle>
             {allChecked && (
-              <Badge className="bg-emerald-600 text-white gap-1 text-xs">
+              <Badge variant="success" className="gap-1 text-xs">
                 <CheckCheck className="h-3.5 w-3.5" />
                 مكتمل المراجعة
               </Badge>
             )}
           </div>
-          <p className="text-xs font-medium text-slate-600">
-            تاريخ اليوم: <strong>{weekdayLabel ? `${weekdayLabel} · ` : ''}{dateLabel}</strong>
+          <p className="text-xs font-medium text-[#5C635A]">
+            تاريخ اليوم: <strong className="text-[#141714]">{weekdayLabel ? `${weekdayLabel} · ` : ''}{dateLabel}</strong>
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="flex items-center gap-2 tabular-nums">
-            <div className="rounded-xl border border-slate-200 bg-white px-3.5 py-1.5 text-center shadow-2xs">
-              <div className="text-[10px] font-bold text-slate-500">إجمالي العملاء</div>
-              <div className="text-base font-extrabold text-slate-900">
+            <div className="rounded-xl border border-[#E5E7DF] bg-white px-3.5 py-1.5 text-center">
+              <div className="text-[10px] font-bold text-[#5C635A]">إجمالي العملاء</div>
+              <div className="text-base font-extrabold text-[#141714]">
                 {company.customerCount.toLocaleString('en-US')}
               </div>
             </div>
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-1.5 text-center shadow-2xs">
-              <div className="text-[10px] font-bold text-emerald-800">إجمالي الوجبات</div>
-              <div className="text-base font-extrabold text-emerald-800">
+            <div className="rounded-xl border border-[#CBE59E] bg-[#EDF7DC] px-3.5 py-1.5 text-center">
+              <div className="text-[10px] font-bold text-[#3F6610]">إجمالي الوجبات</div>
+              <div className="text-base font-extrabold text-[#3F6610]">
                 {company.totalMealCount.toLocaleString('en-US')}
               </div>
             </div>
-            <div className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-center shadow-2xs">
-              <div className="text-[10px] font-bold text-slate-500">المراجعة (QC)</div>
-              <div className="text-sm font-extrabold text-slate-800">
+            <div className="rounded-xl border border-[#E5E7DF] bg-white px-3 py-1.5 text-center">
+              <div className="text-[10px] font-bold text-[#5C635A]">المراجعة (QC)</div>
+              <div className="text-sm font-extrabold text-[#141714]">
                 {checkedCount}/{company.customerCount}
               </div>
             </div>
@@ -338,12 +338,12 @@ function CompanyAssemblyCard({
 
           <Button
             type="button"
-            variant="outline"
+            variant="dark"
             size="sm"
-            className="h-10 rounded-xl gap-1.5 border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold shadow-2xs"
+            className="gap-1.5 text-xs font-bold"
             onClick={onPrintCompany}
           >
-            <Printer className="h-4 w-4 text-emerald-700" />
+            <Printer className="h-4 w-4 text-[#96D43B]" />
             <span>طباعة كشف هذه الشركة فقط</span>
           </Button>
         </div>
@@ -351,13 +351,13 @@ function CompanyAssemblyCard({
 
       <CardContent className="p-5 space-y-5">
         {/* ب) جدول ملخص الأصناف للشركة (Company Item Summary) */}
-        <div className="rounded-xl border border-slate-200/90 bg-slate-50/50 overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 bg-slate-100/70 px-4 py-2.5">
-            <h3 className="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
-              <PackageCheck className="h-4 w-4 text-emerald-600" />
+        <div className="rounded-[20px] border border-[#E5E7DF] bg-[#FAFAF7] overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7DF] bg-[#F7F8F4] px-4 py-3">
+            <h3 className="text-xs font-extrabold text-[#141714] flex items-center gap-1.5">
+              <PackageCheck className="h-4 w-4 text-[#6FA524]" />
               ملخص أصناف الشركة لعدّ العلب قبل التوزيع على الأكياس ({company.itemSummary.length} صنف)
             </h3>
-            <span className="rounded-full bg-white border border-slate-200 px-2.5 py-0.5 text-[11px] font-bold text-slate-700 tabular-nums">
+            <span className="rounded-full bg-white border border-[#DCE0D5] px-3 py-0.5 text-[11px] font-bold text-[#141714] tabular-nums">
               المجموع: {company.totalMealCount.toLocaleString('en-US')} علبة
             </span>
           </div>
@@ -365,24 +365,24 @@ function CompanyAssemblyCard({
           <div className="max-w-2xl overflow-x-auto bg-white">
             <table className="w-full text-right text-xs border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/60 text-slate-600">
-                  <th className="px-4 py-2 font-bold">الصنف</th>
-                  <th className="px-4 py-2 text-center font-bold w-36">إجمالي العدد</th>
+                <tr className="border-b border-[#E5E7DF] bg-[#F7F8F4] text-[12px] font-bold text-[#5C635A]">
+                  <th className="px-4 py-3">الصنف</th>
+                  <th className="px-4 py-3 text-center w-36">إجمالي العدد</th>
                 </tr>
               </thead>
               <tbody>
                 {company.itemSummary.map((item) => (
                   <tr
                     key={item.key}
-                    className="border-b border-slate-100 last:border-0 hover:bg-slate-50/60"
+                    className="border-b border-[#EFF1EB] last:border-0 hover:bg-[#F7FBF0] transition-colors"
                   >
-                    <td className="px-4 py-2 font-bold text-slate-900">
+                    <td className="px-4 py-3 font-bold text-[#141714]">
                       <div className="flex flex-wrap items-center gap-2">
                         <span>{item.label}</span>
                         {item.isFrozen && (
                           <Badge
-                            variant="outline"
-                            className="border-sky-300 bg-sky-50 text-sky-800 text-[10px] font-bold gap-1"
+                            variant="info"
+                            className="text-[10px] font-bold gap-1"
                           >
                             <Snowflake className="h-2.5 w-2.5" />
                             Frozen / نيء
@@ -390,8 +390,8 @@ function CompanyAssemblyCard({
                         )}
                       </div>
                     </td>
-                    <td className="px-4 py-2 text-center tabular-nums">
-                      <span className="inline-flex min-w-[2.25rem] items-center justify-center rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 font-extrabold text-emerald-800">
+                    <td className="px-4 py-3 text-center tabular-nums">
+                      <span className="inline-flex min-w-[2.25rem] items-center justify-center rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-2.5 py-0.5 font-extrabold text-[#3F6610]">
                         {item.totalQuantity.toLocaleString('en-US')}
                       </span>
                     </td>
@@ -403,12 +403,12 @@ function CompanyAssemblyCard({
         </div>
 
         {/* ج) جدول تفاصيل الطلبات والمراجعة (Customer Orders & QC Table) */}
-        <div className="rounded-xl border border-slate-200/90 overflow-hidden">
-          <div className="border-b border-slate-200/80 bg-slate-100/70 px-4 py-2.5 flex items-center justify-between">
-            <h3 className="text-xs font-extrabold text-slate-800">
+        <div className="rounded-[20px] border border-[#E5E7DF] overflow-hidden">
+          <div className="border-b border-[#E5E7DF] bg-[#F7F8F4] px-4 py-3 flex items-center justify-between">
+            <h3 className="text-xs font-extrabold text-[#141714]">
               جدول تفاصيل طلبات العملاء والمراجعة (مرتب أبجدياً باسم العميل)
             </h3>
-            <span className="text-[11px] text-slate-500">
+            <span className="text-[11px] text-[#5C635A]">
               اضغط على مربع المراجعة (QC) عند الانتهاء من تجهيز ومراجعة كيس العميل
             </span>
           </div>
@@ -416,12 +416,12 @@ function CompanyAssemblyCard({
           <div className="overflow-x-auto bg-white">
             <table className="w-full min-w-[720px] text-right text-sm border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-xs text-slate-600">
-                  <th className="px-3 py-3 text-center font-bold w-14">#</th>
-                  <th className="px-4 py-3 font-bold w-56">اسم العميل</th>
-                  <th className="px-4 py-3 font-bold">الوجبات / الأصناف المطلوبة</th>
-                  <th className="px-4 py-3 font-bold w-72">التعليقات والملاحظات</th>
-                  <th className="px-3 py-3 text-center font-bold w-24">مراجعة (QC)</th>
+                <tr className="border-b border-[#E5E7DF] bg-[#F7F8F4] text-[12px] font-bold text-[#5C635A]">
+                  <th className="px-3 py-3.5 text-center w-14">#</th>
+                  <th className="px-4 py-3.5 w-56">اسم العميل</th>
+                  <th className="px-4 py-3.5">الوجبات / الأصناف المطلوبة</th>
+                  <th className="px-4 py-3.5 w-72">التعليقات والملاحظات</th>
+                  <th className="px-3 py-3.5 text-center w-24">مراجعة (QC)</th>
                 </tr>
               </thead>
               <tbody>
@@ -431,24 +431,24 @@ function CompanyAssemblyCard({
                     <tr
                       key={order.orderId}
                       className={cn(
-                        'border-b border-slate-100 last:border-0 transition-colors',
-                        isChecked ? 'bg-emerald-50/45' : 'hover:bg-slate-50/70',
+                        'border-b border-[#EFF1EB] last:border-0 transition-colors',
+                        isChecked ? 'bg-[#EDF7DC]/55' : 'hover:bg-[#F7FBF0]',
                       )}
                     >
-                      <td className="px-3 py-3.5 text-center font-bold text-slate-500 tabular-nums align-top">
+                      <td className="px-3 py-3.5 text-center font-bold text-[#5C635A] tabular-nums align-top">
                         {idx + 1}
                       </td>
 
                       <td className="px-4 py-3.5 align-top">
                         <div
                           className={cn(
-                            'font-extrabold text-slate-900',
-                            isChecked && 'line-through text-emerald-900/70',
+                            'font-extrabold text-[#141714]',
+                            isChecked && 'line-through text-[#3F6610]/70',
                           )}
                         >
                           {order.customerName}
                         </div>
-                        <div className="mt-0.5 text-[11px] text-slate-400 tabular-nums">
+                        <div className="mt-0.5 text-[11px] text-[#8A9287] tabular-nums">
                           إجمالي: {order.totalMealCount} وجبة
                         </div>
                       </td>
@@ -458,20 +458,20 @@ function CompanyAssemblyCard({
                           {order.mealLines.map((line) => (
                             <div
                               key={line.key}
-                              className="flex items-center justify-between gap-2 rounded-lg border border-slate-200/75 bg-slate-50/60 px-2.5 py-1.5 text-xs"
+                              className="flex items-center justify-between gap-2 rounded-xl border border-[#E5E7DF] bg-[#FAFAF7] px-3 py-1.5 text-xs"
                             >
-                              <div className="flex flex-wrap items-center gap-1.5 font-bold text-slate-800">
+                              <div className="flex flex-wrap items-center gap-1.5 font-bold text-[#141714]">
                                 <span>{line.label}</span>
                                 {line.isFrozen && (
                                   <Badge
-                                    variant="outline"
-                                    className="border-sky-300 bg-sky-50 text-sky-800 text-[10px] font-bold"
+                                    variant="info"
+                                    className="text-[10px] font-bold"
                                   >
                                     Frozen / نيء
                                   </Badge>
                                 )}
                               </div>
-                              <span className="shrink-0 rounded-md bg-slate-900 px-2 py-0.5 text-[11px] font-extrabold text-white tabular-nums">
+                              <span className="shrink-0 rounded-full bg-[#141714] px-2.5 py-0.5 text-[11px] font-extrabold text-[#96D43B] tabular-nums">
                                 × {line.quantity}
                               </span>
                             </div>
@@ -481,18 +481,18 @@ function CompanyAssemblyCard({
 
                       <td className="px-4 py-3.5 align-top">
                         {order.notes.length === 0 ? (
-                          <span className="text-slate-300 text-xs">—</span>
+                          <span className="text-[#8A9287] text-xs">—</span>
                         ) : (
                           <div className="space-y-1.5">
                             {order.notes.map((note) => (
                               <div
                                 key={note.key}
-                                className="flex items-start gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs font-bold text-amber-950 shadow-2xs"
+                                className="flex items-start gap-1.5 rounded-xl border border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6] px-3 py-2 text-xs font-bold text-[#9A5B04]"
                               >
-                                <AlertTriangle className="h-3.5 w-3.5 text-amber-600 shrink-0 mt-0.5" />
+                                <AlertTriangle className="h-3.5 w-3.5 text-[#D97706] shrink-0 mt-0.5" />
                                 <span className="leading-relaxed">
                                   {note.mealLabel ? (
-                                    <strong className="text-rose-800">{note.mealLabel}: </strong>
+                                    <strong className="text-[#B42318]">{note.mealLabel}: </strong>
                                   ) : null}
                                   {note.text}
                                 </span>
@@ -510,7 +510,7 @@ function CompanyAssemblyCard({
                             onCheckedChange={(val) =>
                               onToggleOrderChecked(order.orderId, val === true)
                             }
-                            className="h-5 w-5 border-2 border-slate-400 data-[state=checked]:bg-emerald-600 data-[state=checked]:border-emerald-600"
+                            className="h-5 w-5 rounded-md border-2 border-[#8A9287] data-[state=checked]:bg-[#82BD2F] data-[state=checked]:border-[#82BD2F]"
                           />
                         </div>
                       </td>

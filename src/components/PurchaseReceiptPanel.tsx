@@ -280,7 +280,7 @@ export default function PurchaseReceiptPanel({ brandId, canManage }: Props) {
       </div>
       {loading ? <div className="grid min-h-24 place-items-center"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div> : null}
       {requests.map((request) => (
-        <Card key={request.id} className="border-sky-300/90">
+        <Card key={request.id} className="border-[#C7DBFE]">
           <CardHeader className="pb-3">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
@@ -294,9 +294,9 @@ export default function PurchaseReceiptPanel({ brandId, canManage }: Props) {
                 </CardDescription>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <Badge className="bg-emerald-600 text-white text-xs font-bold tabular-nums">
+                <span className="inline-flex items-center rounded-full bg-[#141714] px-3 py-1 text-xs font-extrabold text-[#96D43B] tabular-nums">
                   إجمالي الفاتورة: {formatEGPCurrency(request.totalAmount)}
-                </Badge>
+                </span>
                 {request.invoiceStoragePath && (
                   <Button
                     type="button"
@@ -320,12 +320,12 @@ export default function PurchaseReceiptPanel({ brandId, canManage }: Props) {
               const usageLbl = getUnitLabel(line.usageUnit);
               const lineTotal = Math.round(line.quantity * line.unitCost * 100) / 100;
               return (
-                <div key={line.id} className="grid gap-3 rounded-xl border bg-slate-50/50 p-3 md:grid-cols-2 xl:grid-cols-5">
-                  <div className="md:col-span-2 xl:col-span-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 pb-2">
+                <div key={line.id} className="grid gap-3 rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] p-3.5 md:grid-cols-2 xl:grid-cols-5">
+                  <div className="md:col-span-2 xl:col-span-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7DF] pb-2.5">
                     <div>
-                      <strong className="text-sm">{line.itemName}</strong>
-                      <p className="text-xs text-muted-foreground tabular-nums mt-0.5">
-                        الكمية المشتراة: <strong>{line.quantity} {unitLbl}</strong>
+                      <strong className="text-sm text-[#141714]">{line.itemName}</strong>
+                      <p className="text-xs text-[#5C635A] tabular-nums mt-0.5">
+                        الكمية المشتراة: <strong className="text-[#141714]">{line.quantity} {unitLbl}</strong>
                         {line.conversionFactor !== 1 && line.usageUnit !== line.unit
                           ? ` (= ${Math.round(line.quantity * line.conversionFactor * 1000) / 1000} ${usageLbl} بالمخزن)`
                           : ''}
@@ -333,10 +333,10 @@ export default function PurchaseReceiptPanel({ brandId, canManage }: Props) {
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2 text-xs tabular-nums">
-                      <span className="rounded-md border bg-white px-2.5 py-1 font-semibold text-slate-700">
+                      <span className="rounded-full border border-[#DCE0D5] bg-white px-3 py-1 font-semibold text-[#5C635A]">
                         سعر الـ {unitLbl}: {formatEGPCurrency(line.unitCost)}
                       </span>
-                      <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-bold text-emerald-900">
+                      <span className="rounded-full border border-[#CBE59E] bg-[#EDF7DC] px-3 py-1 font-bold text-[#3F6610]">
                         إجمالي الصنف: {formatEGPCurrency(lineTotal)}
                       </span>
                     </div>
