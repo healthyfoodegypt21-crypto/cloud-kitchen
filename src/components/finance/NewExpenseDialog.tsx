@@ -302,9 +302,9 @@ export default function NewExpenseDialog({
                 className="tabular-nums"
               />
             </div>
-            <div className="rounded-2xl border border-[#4E7D1E] bg-[#1B2E16] px-4 py-2 flex flex-col justify-center text-white">
-              <span className="text-[11px] text-[#A7B0A4] font-medium">الإجمالي شامل الضريبة</span>
-              <span className="text-base font-extrabold text-[#96D43B] tabular-nums tracking-tight">
+            <div className="rounded-xl border border-[#CBE59E] bg-[#EDF7DC] px-4 py-2 flex flex-col justify-center">
+              <span className="text-[11px] text-[#3F6610] font-medium">الإجمالي شامل الضريبة</span>
+              <span className="text-base font-extrabold text-[#141714] tabular-nums tracking-tight">
                 {formatEGPCurrency(totalPreview)}
               </span>
             </div>

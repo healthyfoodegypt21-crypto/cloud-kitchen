@@ -173,7 +173,7 @@ export default function CustomerProfileDrawer({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="left"
-        className="w-full sm:max-w-2xl p-0 flex flex-col h-full overflow-hidden bg-[#F5F6F1]"
+        className="w-full sm:max-w-2xl p-0 flex flex-col h-full overflow-hidden bg-[#F6F7F2]"
       >
         {/* Sticky Profile Header */}
         <div className="shrink-0 bg-white border-b border-[#E5E7DF] px-5 py-4 pl-12">
@@ -236,47 +236,47 @@ export default function CustomerProfileDrawer({
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
           {/* 1. Executive LTV & Behavior Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-2xl bg-[#1B2E16] border border-[#4E7D1E] p-4 flex flex-col justify-between text-white">
-              <div className="flex items-center justify-between text-[11px] font-semibold text-[#A7B0A4]">
+            <div className="rounded-2xl bg-[#141714] border border-[#262C26] p-4 flex flex-col justify-between text-white">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-[#9EA79B]">
                 <span>القيمة الدائمة (LTV)</span>
                 <Wallet className="h-3.5 w-3.5 text-[#96D43B]" />
               </div>
               <div className="mt-1.5 text-base font-extrabold text-[#96D43B] tabular-nums tracking-tight">
                 {formatEGPCurrency(insights.lifetimeValue)}
               </div>
-              <div className="mt-0.5 text-[10px] text-[#A7B0A4]">إجمالي الإنفاق الفعلي</div>
+              <div className="mt-0.5 text-[10px] text-[#9EA79B]">إجمالي الإنفاق الفعلي</div>
             </div>
 
-            <div className="rounded-2xl bg-white border border-[#E5E7DF] p-4 flex flex-col justify-between shadow-[0_2px_12px_rgba(20,23,20,0.03)]">
-              <div className="flex items-center justify-between text-[11px] font-semibold text-[#5C635A]">
+            <div className="rounded-2xl bg-white border border-[#E5E7DF] p-4 flex flex-col justify-between shadow-[0_1px_2px_rgba(20,23,20,0.03)]">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-[#5E655C]">
                 <span>إجمالي الطلبات</span>
-                <History className="h-3.5 w-3.5 text-[#5C635A]" />
+                <History className="h-3.5 w-3.5 text-[#4C5449]" />
               </div>
               <div className="mt-1.5 text-base font-extrabold text-[#141714] tabular-nums tracking-tight">
                 {(insights.validOrdersCount || customer.order_count).toLocaleString('en-US')} طلب
               </div>
-              <div className="mt-0.5 text-[10px] text-[#8A9287] tabular-nums">
+              <div className="mt-0.5 text-[10px] text-[#7F877C] tabular-nums">
                 {insights.cancelledOrdersCount > 0
                   ? `${insights.cancelledOrdersCount} ملغي (${insights.cancellationRate.toFixed(0)}%)`
                   : `${insights.deliveredOrdersCount} تم تسليمه`}
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white border border-[#E5E7DF] p-4 flex flex-col justify-between shadow-[0_2px_12px_rgba(20,23,20,0.03)]">
-              <div className="flex items-center justify-between text-[11px] font-semibold text-[#5C635A]">
+            <div className="rounded-2xl bg-white border border-[#E5E7DF] p-4 flex flex-col justify-between shadow-[0_1px_2px_rgba(20,23,20,0.03)]">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-[#5E655C]">
                 <span>متوسط قيمة الطلب</span>
-                <TrendingUp className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                <TrendingUp className="h-3.5 w-3.5 text-[#4C5449]" />
               </div>
               <div className="mt-1.5 text-base font-extrabold text-[#141714] tabular-nums tracking-tight">
                 {formatEGPCurrency(insights.averageOrderValue)}
               </div>
-              <div className="mt-0.5 text-[10px] text-[#8A9287]">لكل طلب مؤكد</div>
+              <div className="mt-0.5 text-[10px] text-[#7F877C]">لكل طلب مؤكد</div>
             </div>
 
-            <div className="rounded-2xl bg-white border border-[#E5E7DF] p-4 flex flex-col justify-between shadow-[0_2px_12px_rgba(20,23,20,0.03)]">
-              <div className="flex items-center justify-between text-[11px] font-semibold text-[#5C635A]">
+            <div className="rounded-2xl bg-white border border-[#E5E7DF] p-4 flex flex-col justify-between shadow-[0_1px_2px_rgba(20,23,20,0.03)]">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-[#5E655C]">
                 <span>إيقاع الشراء</span>
-                <Clock className="h-3.5 w-3.5 text-[#D97706]" />
+                <Clock className="h-3.5 w-3.5 text-[#4C5449]" />
               </div>
               <div className="mt-1.5 text-base font-extrabold text-[#141714] tabular-nums tracking-tight">
                 {insights.daysSinceLastOrder === null
@@ -285,7 +285,7 @@ export default function CustomerProfileDrawer({
                     ? 'اليوم'
                     : `منذ ${insights.daysSinceLastOrder.toLocaleString('en-US')} يوم`}
               </div>
-              <div className="mt-0.5 text-[10px] text-[#8A9287] tabular-nums">
+              <div className="mt-0.5 text-[10px] text-[#7F877C] tabular-nums">
                 {insights.averageCadenceDays
                   ? `يطلب كل ~${insights.averageCadenceDays.toLocaleString('en-US')} يوم`
                   : 'أول دورة طلب'}
@@ -294,7 +294,7 @@ export default function CustomerProfileDrawer({
           </div>
 
           {/* 2. Smart WhatsApp CRM Composer */}
-          <div className="rounded-[20px] bg-white border border-[#CBE59E] p-5 space-y-3 shadow-[0_2px_12px_rgba(20,23,20,0.03)]">
+          <div className="rounded-2xl bg-white border border-[#E5E7DF] p-5 space-y-3 shadow-[0_1px_2px_rgba(20,23,20,0.03)]">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-[#EDF7DC] border border-[#CBE59E] flex items-center justify-center text-[#3F6610]">
@@ -321,10 +321,10 @@ export default function CustomerProfileDrawer({
                     type="button"
                     onClick={() => handleSelectTemplate(tpl.id)}
                     className={cn(
-                      'inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-bold transition-all cursor-pointer border',
+                      'inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-bold transition-colors cursor-pointer border',
                       active
-                        ? 'bg-[#141714] text-white border-[#141714] shadow-xs'
-                        : 'bg-[#FAFAF7] text-[#5C635A] border-[#DCE0D5] hover:bg-[#F5F6F1] hover:border-[#82BD2F] hover:text-[#141714]',
+                        ? 'bg-[#141714] text-white border-[#141714]'
+                        : 'bg-[#FAFAF7] text-[#5C635A] border-[#DCE0D5] hover:bg-[#F6F7F2] hover:border-[#82BD2F] hover:text-[#141714]',
                     )}
                   >
                     <span>{tpl.shortLabel}</span>
@@ -361,7 +361,7 @@ export default function CustomerProfileDrawer({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#82BD2F] hover:bg-[#6FA524] active:bg-[#5E8E1D] px-5 py-2.5 text-xs font-bold text-white shadow-[0_6px_18px_rgba(130,189,47,0.28)] transition-all"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#82BD2F] hover:bg-[#6FA524] active:bg-[#5E8E1D] px-5 py-2.5 text-xs font-bold text-white transition-colors"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   <span>فتح المحادثة في واتساب</span>
@@ -372,7 +372,7 @@ export default function CustomerProfileDrawer({
           </div>
 
           {/* 3. Favorite Meals, Packages & Dietary Notes */}
-          <div className="rounded-[20px] bg-white border border-[#E5E7DF] p-5 space-y-3.5 shadow-[0_2px_12px_rgba(20,23,20,0.03)]">
+          <div className="rounded-2xl bg-white border border-[#E5E7DF] p-5 space-y-3.5 shadow-[0_1px_2px_rgba(20,23,20,0.03)]">
             <div className="flex items-center gap-2">
               <UtensilsCrossed className="h-4 w-4 text-[#6FA524]" />
               <h3 className="text-xs font-bold text-[#141714]">
@@ -466,7 +466,7 @@ export default function CustomerProfileDrawer({
           </div>
 
           {/* 4. Saved Address & Location */}
-          <div className="rounded-[20px] bg-white border border-[#E5E7DF] p-5 flex flex-wrap items-center justify-between gap-3 shadow-[0_2px_12px_rgba(20,23,20,0.03)]">
+          <div className="rounded-2xl bg-white border border-[#E5E7DF] p-5 flex flex-wrap items-center justify-between gap-3 shadow-[0_1px_2px_rgba(20,23,20,0.03)]">
             <div className="flex items-start gap-2.5 min-w-0">
               <MapPin className="h-4 w-4 text-[#8A9287] mt-0.5 shrink-0" />
               <div className="min-w-0">
@@ -481,7 +481,7 @@ export default function CustomerProfileDrawer({
                 href={mapUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE0D5] bg-white hover:bg-[#F5F6F1] hover:border-[#82BD2F] px-3.5 py-1.5 text-xs font-semibold text-[#141714] transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE0D5] bg-white hover:bg-[#F6F7F2] hover:border-[#82BD2F] px-3.5 py-1.5 text-xs font-semibold text-[#141714] transition-colors shrink-0"
               >
                 <span>فتح على الخريطة</span>
                 <ExternalLink className="h-3 w-3" />
@@ -490,7 +490,7 @@ export default function CustomerProfileDrawer({
           </div>
 
           {/* 5. Complete Order Timeline */}
-          <div className="rounded-[20px] bg-white border border-[#E5E7DF] p-5 space-y-3 shadow-[0_2px_12px_rgba(20,23,20,0.03)]">
+          <div className="rounded-2xl bg-white border border-[#E5E7DF] p-5 space-y-3 shadow-[0_1px_2px_rgba(20,23,20,0.03)]">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <CalendarDays className="h-4 w-4 text-[#5C635A]" />

@@ -252,33 +252,42 @@ export default function RecurringExpenses() {
 
       {/* Summary Strip */}
       <div className="grid gap-4 sm:grid-cols-3 items-stretch">
-        <Card className="p-5 sm:p-6 flex flex-col justify-between">
-          <span className="text-[13px] font-semibold text-[#5C635A]">إجمالي الالتزامات النشطة</span>
-          <p className="mt-2 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">
-            {recurringExpenses.filter((i) => i.is_active).length.toLocaleString('en-US')} التزام
+        <Card className="p-5 flex flex-col justify-between gap-3">
+          <span className="text-[13px] font-semibold text-[#5E655C]">إجمالي الالتزامات النشطة</span>
+          <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
+            {recurringExpenses.filter((i) => i.is_active).length.toLocaleString('en-US')}{' '}
+            <span className="text-[15px] font-semibold text-[#6E766B] mr-1">التزام</span>
           </p>
-          <span className="text-[11px] text-[#8A9287]">إيجار، مرافق، رواتب ثابتة، واشتراكات</span>
+          <span className="text-[12px] text-[#7F877C]">إيجار، مرافق، رواتب ثابتة، واشتراكات</span>
         </Card>
 
-        <Card className="p-5 sm:p-6 flex flex-col justify-between bg-[#1B2E16] border-[#4E7D1E] text-white">
-          <span className="text-[13px] font-semibold text-[#A7B0A4]">التكلفة الشهرية التقديرية الثابتة</span>
-          <p className="mt-2 text-[28px] leading-tight font-extrabold text-[#96D43B] tabular-nums tracking-tight">
+        <Card className="p-5 flex flex-col justify-between gap-3 bg-[#141714] border-[#262C26] text-white">
+          <span className="text-[13px] font-semibold text-[#9EA79B]">التكلفة الشهرية التقديرية الثابتة</span>
+          <p className="text-[28px] leading-none font-extrabold text-[#96D43B] tabular-nums tracking-tight">
             {formatEGPCurrency(monthlyObligationsSum)}
           </p>
-          <span className="text-[11px] text-[#A7B0A4]">يتم تعديل القيمة الفعلية عند تسجيل كل فاتورة</span>
+          <span className="text-[12px] text-[#9EA79B]">يتم تعديل القيمة الفعلية عند تسجيل كل فاتورة</span>
         </Card>
 
-        <Card className="p-5 sm:p-6 flex flex-col justify-between">
-          <span className="text-[13px] font-semibold text-[#5C635A]">فواتير مستحقة حالياً</span>
+        <Card
+          className={cn(
+            'p-5 flex flex-col justify-between gap-3',
+            urgentItems.length > 0 && 'bg-[#FFFDF5] border-[#F2D388] border-r-[3px] border-r-[#D97706]',
+          )}
+        >
+          <span className={cn('text-[13px] font-semibold', urgentItems.length > 0 ? 'text-[#9A5B04]' : 'text-[#5E655C]')}>
+            فواتير مستحقة حالياً
+          </span>
           <p
             className={cn(
-              'mt-2 text-[28px] leading-tight font-extrabold tabular-nums tracking-tight',
-              urgentItems.length > 0 ? 'text-[#9A5B04]' : 'text-[#3B630E]',
+              'text-[28px] leading-none font-extrabold tabular-nums tracking-tight',
+              urgentItems.length > 0 ? 'text-[#9A5B04]' : 'text-[#141714]',
             )}
           >
-            {urgentItems.length.toLocaleString('en-US')} فاتورة
+            {urgentItems.length.toLocaleString('en-US')}{' '}
+            <span className="text-[15px] font-semibold text-[#6E766B] mr-1">فاتورة</span>
           </p>
-          <span className="text-[11px] text-[#8A9287]">تذكير استباقي قبل موعد الاستحقاق</span>
+          <span className="text-[12px] text-[#7F877C]">تذكير استباقي قبل موعد الاستحقاق</span>
         </Card>
       </div>
 
@@ -635,7 +644,7 @@ export default function RecurringExpenses() {
 
             <div className="space-y-1.5">
               <Label className="text-xs font-semibold">إرفاق صورة الفاتورة (اختياري)</Label>
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DCE0D5] bg-[#FAFAF7] px-4 py-2 text-xs font-semibold text-[#141714] hover:bg-[#F5F6F1] hover:border-[#82BD2F]">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#DCE0D5] bg-[#FAFAF7] px-4 py-2 text-xs font-semibold text-[#141714] hover:bg-[#F6F7F2] hover:border-[#82BD2F]">
                 <Upload className="h-3.5 w-3.5 text-[#6FA524]" />
                 <span>
                   {uploading

@@ -567,7 +567,7 @@ export default function CompaniesMenus() {
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 items-stretch">
           {filteredCompanies.map(company => (
-            <Card key={company.id} className="p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:border-[#CBE59E] transition-all duration-200">
+            <Card key={company.id} className="p-5 flex flex-col justify-between hover:border-[#82BD2F]/60 transition-colors">
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2"><Building2 className="h-4 w-4 text-[#6FA524]" /><h3 className="font-bold text-sm text-[#141714]">{company.name}</h3></div>

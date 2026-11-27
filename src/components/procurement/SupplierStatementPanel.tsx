@@ -224,33 +224,37 @@ export default function SupplierStatementPanel({
 
       {/* Account Statement Summary Strip */}
       <div className="grid gap-3.5 sm:grid-cols-3">
-        <Card className="p-5">
-          <div className="flex items-center justify-between text-[13px] text-[#5C635A] font-semibold">
+        <Card className="p-5 flex flex-col justify-between gap-3">
+          <div className="flex items-center justify-between text-[13px] text-[#5E655C] font-semibold">
             <span>إجمالي التعاملات والفواتير</span>
-            <FileText className="h-4 w-4 text-[#5C635A]" />
+            <div className="w-9 h-9 rounded-xl bg-[#F3F5EE] text-[#4C5449] flex items-center justify-center">
+              <FileText className="h-4 w-4" />
+            </div>
           </div>
-          <p className="mt-2 text-2xl font-extrabold text-[#141714] tabular-nums">
+          <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums">
             {formatEGPCurrency(statementTotals.totalPurchased)}
           </p>
-          <p className="text-[11px] text-[#8A9287] tabular-nums mt-0.5">
+          <p className="text-[12px] text-[#7F877C] tabular-nums">
             عدد الفواتير: {filteredInvoices.length}
           </p>
         </Card>
 
-        <Card className="p-5 bg-[#1B2E16] border-[#4E7D1E] text-white">
-          <div className="flex items-center justify-between text-[13px] text-[#A7B0A4] font-semibold">
+        <Card className="p-5 flex flex-col justify-between gap-3">
+          <div className="flex items-center justify-between text-[13px] text-[#5E655C] font-semibold">
             <span>إجمالي المسدد للموردين</span>
-            <CheckCircle2 className="h-4 w-4 text-[#96D43B]" />
+            <div className="w-9 h-9 rounded-xl bg-[#F3F5EE] text-[#4C5449] flex items-center justify-center">
+              <CheckCircle2 className="h-4 w-4" />
+            </div>
           </div>
-          <p className="mt-2 text-2xl font-extrabold text-[#96D43B] tabular-nums">
+          <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums">
             {formatEGPCurrency(statementTotals.totalPaid)}
           </p>
-          <p className="text-[11px] text-[#A7B0A4] mt-0.5">نقداً وتحويلات ودفعات مسجلة</p>
+          <p className="text-[12px] text-[#7F877C]">نقداً وتحويلات ودفعات مسجلة</p>
         </Card>
 
         <Card
           className={cn(
-            'p-5',
+            'p-5 flex flex-col justify-between gap-3',
             statementTotals.totalRemaining > 0
               ? 'border-[#F5C2BE] bg-[#FDF0EF]'
               : '',
@@ -258,12 +262,14 @@ export default function SupplierStatementPanel({
         >
           <div className="flex items-center justify-between text-[13px] font-semibold text-[#B42318]">
             <span>الرصيد المتبقي المستحق (مديونية)</span>
-            <CreditCard className="h-4 w-4 text-[#B42318]" />
+            <div className="w-9 h-9 rounded-xl bg-white/80 text-[#B42318] flex items-center justify-center">
+              <CreditCard className="h-4 w-4" />
+            </div>
           </div>
-          <p className="mt-2 text-2xl font-extrabold text-[#B42318] tabular-nums">
+          <p className="text-[28px] leading-none font-extrabold text-[#B42318] tabular-nums">
             {formatEGPCurrency(statementTotals.totalRemaining)}
           </p>
-          <p className="text-[11px] text-[#5C635A] mt-0.5">يُحدث فورياً عند تسجيل أي دفعة</p>
+          <p className="text-[12px] text-[#7F877C]">يُحدث فورياً عند تسجيل أي دفعة</p>
         </Card>
       </div>
 

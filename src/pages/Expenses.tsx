@@ -449,32 +449,32 @@ export default function Expenses() {
         <TabsContent value="pnl" className="space-y-5">
           {/* 4 Executive KPI Cards */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 items-stretch">
-            <Card className="p-5 sm:p-6 flex flex-col justify-between">
+            <Card className="p-5 flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-semibold text-[#5C635A]">إجمالي الإيرادات الفعلية</span>
-                <div className="w-10 h-10 rounded-xl bg-[#F3F5EE] flex items-center justify-center text-[#6FA524]">
-                  <TrendingUp className="h-5 w-5" />
+                <span className="text-[13px] font-semibold text-[#5E655C]">إجمالي الإيرادات الفعلية</span>
+                <div className="w-9 h-9 rounded-xl bg-[#F3F5EE] flex items-center justify-center text-[#4C5449]">
+                  <TrendingUp className="h-4 w-4" />
                 </div>
               </div>
-              <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">
+              <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
                 {formatEGPCurrency(pnl.totalRevenue)}
               </p>
-              <span className="text-[11px] text-[#5C635A] tabular-nums mt-1">
+              <span className="text-[12px] text-[#7F877C] tabular-nums">
                 من {pnl.totalOrdersCount.toLocaleString('en-US')} طلب غير ملغي
               </span>
             </Card>
 
-            <Card className="p-5 sm:p-6 flex flex-col justify-between">
+            <Card className="p-5 flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-semibold text-[#5C635A]">إجمالي المصروفات التشغيلية (OpEx)</span>
-                <div className="w-10 h-10 rounded-xl bg-[#FDF0EF] border border-[#F5C2BE] flex items-center justify-center text-[#B42318]">
-                  <TrendingDown className="h-5 w-5" />
+                <span className="text-[13px] font-semibold text-[#5E655C]">إجمالي المصروفات التشغيلية (OpEx)</span>
+                <div className="w-9 h-9 rounded-xl bg-[#F3F5EE] flex items-center justify-center text-[#4C5449]">
+                  <TrendingDown className="h-4 w-4" />
                 </div>
               </div>
-              <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">
+              <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
                 {formatEGPCurrency(pnl.totalOpex)}
               </p>
-              <span className="text-[11px] text-[#5C635A] tabular-nums mt-1">
+              <span className="text-[12px] text-[#7F877C] tabular-nums">
                 {pnl.totalCapex > 0
                   ? `+ أصول رأسمالية مستقلة (CapEx): ${formatEGPCurrency(pnl.totalCapex)}`
                   : 'شامل الخامات، الرواتب، المرافق، والإعلانات'}
@@ -483,35 +483,35 @@ export default function Expenses() {
 
             <Card
               className={cn(
-                'p-5 sm:p-6 flex flex-col justify-between',
+                'p-5 flex flex-col justify-between gap-3',
                 pnl.netOperatingProfit >= 0
-                  ? 'bg-[#1B2E16] border-[#4E7D1E] text-white shadow-[0_10px_28px_rgba(27,46,22,0.16)]'
+                  ? 'bg-[#141714] border-[#262C26] text-white'
                   : 'bg-[#FDF0EF] border-[#F5C2BE]',
               )}
             >
               <div className="flex items-center justify-between">
-                <span className={cn('text-[13px] font-semibold', pnl.netOperatingProfit >= 0 ? 'text-[#A7B0A4]' : 'text-[#B42318]')}>
+                <span className={cn('text-[13px] font-semibold', pnl.netOperatingProfit >= 0 ? 'text-[#9EA79B]' : 'text-[#B42318]')}>
                   صافي الربح التشغيلي والهامش
                 </span>
-                <div className={cn('w-10 h-10 rounded-xl flex items-center justify-center', pnl.netOperatingProfit >= 0 ? 'bg-[#141714]/60 border border-[#4E7D1E] text-[#96D43B]' : 'bg-white border border-[#F5C2BE] text-[#B42318]')}>
-                  <Wallet className="h-5 w-5" />
+                <div className={cn('w-9 h-9 rounded-xl flex items-center justify-center', pnl.netOperatingProfit >= 0 ? 'bg-white/[0.06] border border-white/[0.1] text-[#96D43B]' : 'bg-white border border-[#F5C2BE] text-[#B42318]')}>
+                  <Wallet className="h-4 w-4" />
                 </div>
               </div>
               <p
                 className={cn(
-                  'mt-3 text-[28px] leading-tight font-extrabold tabular-nums tracking-tight',
+                  'text-[28px] leading-none font-extrabold tabular-nums tracking-tight',
                   pnl.netOperatingProfit >= 0 ? 'text-[#96D43B]' : 'text-[#B42318]',
                 )}
               >
                 {formatEGPCurrency(pnl.netOperatingProfit)}
               </p>
-              <div className="flex items-center justify-between text-[11px] mt-1">
-                <span className={pnl.netOperatingProfit >= 0 ? 'text-[#A7B0A4]' : 'text-[#5C635A]'}>هامش الربح الصافي:</span>
+              <div className="flex items-center justify-between text-[11px]">
+                <span className={pnl.netOperatingProfit >= 0 ? 'text-[#9EA79B]' : 'text-[#5C635A]'}>هامش الربح الصافي:</span>
                 <span
                   className={cn(
                     'rounded-full px-2.5 py-0.5 font-bold tabular-nums',
                     pnl.operatingMarginPct >= 15
-                      ? 'bg-[#141714] text-[#96D43B]'
+                      ? 'bg-white/[0.08] text-[#96D43B]'
                       : pnl.operatingMarginPct >= 0
                         ? 'bg-[#FEF7E6] text-[#9A5B04]'
                         : 'bg-white text-[#B42318] border border-[#F5C2BE]',
@@ -522,11 +522,11 @@ export default function Expenses() {
               </div>
             </Card>
 
-            <Card className="p-5 sm:p-6 flex flex-col justify-between">
+            <Card className="p-5 flex flex-col justify-between gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-[13px] font-semibold text-[#5C635A]">نسبة تكلفة الطعام (Food Cost %)</span>
-                <div className="w-10 h-10 rounded-xl bg-[#FEF7E6] border border-[#F5D08A] flex items-center justify-center text-[#D97706]">
-                  <PieChartIcon className="h-5 w-5" />
+                <span className="text-[13px] font-semibold text-[#5E655C]">نسبة تكلفة الطعام (Food Cost %)</span>
+                <div className="w-9 h-9 rounded-xl bg-[#F3F5EE] flex items-center justify-center text-[#4C5449]">
+                  <PieChartIcon className="h-4 w-4" />
                 </div>
               </div>
               <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">
@@ -819,7 +819,7 @@ export default function Expenses() {
                     'px-3 py-0.5 rounded-full text-[11px] font-bold cursor-pointer',
                     subCatFilter === 'all'
                       ? 'bg-[#82BD2F] text-white'
-                      : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F5F6F1]',
+                      : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F6F7F2]',
                   )}
                 >
                   الكل
@@ -835,7 +835,7 @@ export default function Expenses() {
                         'px-3 py-0.5 rounded-full text-[11px] font-bold cursor-pointer',
                         subCatFilter === sub.id
                           ? 'bg-[#82BD2F] text-white'
-                          : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F5F6F1]',
+                          : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F6F7F2]',
                       )}
                     >
                       {sub.name}
@@ -1009,8 +1009,8 @@ export default function Expenses() {
                 يفحص تلقائياً: تضخم أسعار الموردين (&gt;5%)، فجوة تكلفة الطعام (&gt;3%)، كفاءة إعلانات السوشيال ميديا، نزيف الطلبات الملغاة، وقفزات العمالة والمرافق (&gt;15%).
               </p>
             </div>
-            <div className="rounded-2xl bg-[#1B2E16] border border-[#4E7D1E] px-5 py-3 text-center">
-              <span className="block text-[11px] font-medium text-[#A7B0A4]">
+            <div className="rounded-xl bg-white/[0.06] border border-white/[0.1] px-5 py-3 text-center">
+              <span className="block text-[11px] font-medium text-[#9EA79B]">
                 إجمالي التوفير الشهري المقدر
               </span>
               <span className="text-xl font-extrabold text-[#96D43B] tabular-nums tracking-tight">

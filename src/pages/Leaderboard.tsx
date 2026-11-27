@@ -58,7 +58,7 @@ export default function Leaderboard({ orders, profiles }: Props) {
 
   const podiumIcons = [Trophy, Medal, Award];
   const podiumBadges = [
-    'bg-[#1B2E16] text-[#96D43B] border border-[#4E7D1E]',
+    'bg-white/[0.08] text-[#96D43B] border border-white/[0.1]',
     'bg-[#FEF7E6] text-[#9A5B04] border border-[#F5D08A]',
     'bg-[#FAFAF7] text-[#5C635A] border border-[#E5E7DF]',
   ];
@@ -66,7 +66,7 @@ export default function Leaderboard({ orders, profiles }: Props) {
   return (
     <div className="space-y-5">
       <AppLayoutHeaderPortal>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#141714] border border-[#303730] px-3.5 py-1 text-xs font-bold text-[#96D43B] tabular-nums">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#141714] border border-[#262C26] px-3.5 py-1 text-xs font-bold text-[#96D43B] tabular-nums">
           <Trophy className="h-3.5 w-3.5" />
           <span>ترتيب الشهر الحالي ({leaderboard.length.toLocaleString('en-US')})</span>
         </span>
@@ -84,16 +84,16 @@ export default function Leaderboard({ orders, profiles }: Props) {
             const iconBoxClass =
               idx < 3
                 ? podiumBadges[idx]
-                : 'bg-[#F3F5EE] text-[#5C635A]';
+                : 'bg-[#F3F5EE] text-[#4C5449]';
 
             return (
               <Card
                 key={agent.userId}
                 className={cn(
-                  'p-5 sm:p-6 transition-all duration-200',
+                  'p-5 transition-colors',
                   isFirst
-                    ? 'bg-[#141714] border-[#303730] text-white shadow-[0_12px_30px_rgba(20,23,20,0.14)]'
-                    : 'hover:-translate-y-0.5 hover:border-[#CBE59E]',
+                    ? 'bg-[#141714] border-[#262C26] text-white'
+                    : 'hover:border-[#82BD2F]/60',
                 )}
               >
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
@@ -130,7 +130,7 @@ export default function Leaderboard({ orders, profiles }: Props) {
                       <div className={cn('flex items-center justify-center gap-1 font-extrabold text-sm tabular-nums tracking-tight', isFirst ? 'text-white' : 'text-[#141714]')}><Flame className="h-3.5 w-3.5 text-[#D97706]" />{agent.score.toLocaleString('en-US')}</div>
                       <div className={cn('text-[11px] mt-0.5', isFirst ? 'text-[#A7B0A4]' : 'text-[#5C635A]')}>النقاط</div>
                     </div>
-                    <div className={cn('rounded-xl border px-3.5 py-2.5 text-center', isFirst ? 'bg-[#1B2E16] border-[#4E7D1E]' : 'bg-[#FAFAF7] border-[#E5E7DF]')}>
+                    <div className={cn('rounded-xl border px-3.5 py-2.5 text-center', isFirst ? 'bg-white/[0.06] border-white/[0.1]' : 'bg-[#FAFAF7] border-[#E5E7DF]')}>
                       <div className={cn('flex items-center justify-center gap-1 font-extrabold text-sm tabular-nums tracking-tight', isFirst ? 'text-[#96D43B]' : 'text-[#3F6610]')}><CircleDollarSign className="h-3.5 w-3.5 text-[#82BD2F]" />{formatEGPCurrency(agent.sales)}</div>
                       <div className={cn('text-[11px] mt-0.5', isFirst ? 'text-[#A7B0A4]' : 'text-[#5C635A]')}>المبيعات</div>
                     </div>

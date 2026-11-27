@@ -68,11 +68,11 @@ export default function GlobalCommandPalette({
         type="button"
         onClick={() => setOpen(true)}
         aria-label="فتح البحث السريع"
-        className="group hidden md:inline-flex items-center gap-3 h-10 px-4 rounded-full bg-white hover:bg-[#FAFAF7] border border-[#DCE0D5] hover:border-[#82BD2F] text-xs font-medium text-[#5C635A] hover:text-[#141714] focus-visible:outline-none focus-visible:border-[#82BD2F] focus-visible:ring-4 focus-visible:ring-[#82BD2F]/15 transition-all cursor-pointer shadow-xs"
+        className="group hidden md:inline-flex items-center gap-3 h-10 px-4 rounded-full bg-white hover:bg-[#FAFAF7] border border-[#E2E5DC] hover:border-[#82BD2F] text-xs font-medium text-[#5C635A] hover:text-[#141714] focus-visible:outline-none focus-visible:border-[#82BD2F] focus-visible:ring-4 focus-visible:ring-[#82BD2F]/15 transition-colors cursor-pointer"
       >
         <Search className="w-4 h-4 text-[#8A9287] group-hover:text-[#82BD2F] group-focus-visible:text-[#82BD2F] transition-colors" />
         <span>انتقال أو بحث سريع...</span>
-        <kbd className="rounded-full bg-[#F5F6F1] border border-[#E5E7DF] px-2 py-0.5 text-[10px] font-bold text-[#5C635A] tabular-nums">
+        <kbd className="rounded-md bg-[#F3F5EE] px-2 py-0.5 text-[10px] font-bold text-[#5C635A] tabular-nums">
           Ctrl K
         </kbd>
       </button>
@@ -89,7 +89,7 @@ export default function GlobalCommandPalette({
               <button
                 type="button"
                 onClick={() => runCommand(`/orders?preset=all&q=${encodeURIComponent(query.trim())}`)}
-                className="inline-flex items-center gap-2 rounded-full bg-[#82BD2F] px-4 py-2 text-xs font-bold text-white hover:bg-[#6FA524] shadow-[0_6px_18px_rgba(130,189,47,0.28)] transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#82BD2F] px-4 py-2 text-xs font-bold text-white hover:bg-[#6FA524] transition-colors cursor-pointer"
               >
                 <span>البحث في كل الطلبات عن "{query.trim()}"</span>
                 <ArrowLeft className="w-3.5 h-3.5" />

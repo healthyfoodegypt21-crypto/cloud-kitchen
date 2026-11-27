@@ -31,7 +31,7 @@ export default function DeliveryOrders() {
     return (
       <div className="space-y-3">
         {[1, 2, 3].map((i) => (
-          <Skeleton key={i} className="h-36 w-full rounded-[20px]" />
+          <Skeleton key={i} className="h-36 w-full rounded-2xl" />
         ))}
       </div>
     );
@@ -45,12 +45,12 @@ export default function DeliveryOrders() {
         </span>
       </AppLayoutHeaderPortal>
 
-      <div className="rounded-[20px] border border-[#E5E7DF] bg-white px-5 py-4 text-xs text-[#5C635A] shadow-[0_2px_12px_rgba(20,23,20,0.03)]">
+      <div className="rounded-2xl border border-[#E5E7DF] bg-white px-5 py-4 text-xs text-[#5C635A] shadow-[0_1px_2px_rgba(20,23,20,0.03)]">
         الطلبات المسندة إليك فقط. اضغط على <strong className="text-[#141714]">تسجيل الموقع</strong> عند الوصول للعميل لحفظ إحداثيات التوصيل الدقيقة.
       </div>
 
       {myOrders.length === 0 ? (
-        <div className="rounded-[20px] border border-dashed border-[#DCE0D5] bg-white p-10 text-center text-sm text-[#5C635A]">
+        <div className="rounded-2xl border border-dashed border-[#DCE0D5] bg-white p-10 text-center text-sm text-[#5C635A]">
           لا توجد طلبات مسندة إليك حاليًا.
         </div>
       ) : (

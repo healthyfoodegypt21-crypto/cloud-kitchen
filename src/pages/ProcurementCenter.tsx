@@ -1544,23 +1544,21 @@ export default function ProcurementCenter({
             setDatePreset(unifiedKpis.todayCount > 0 ? 'today' : 'yesterday');
             setPage(0);
           }}
-          className="group rounded-[20px] border border-[#4E7D1E] bg-[#1B2E16] p-5 text-right text-white shadow-[0_10px_28px_rgba(27,46,22,0.16)] transition-all hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between"
+          className="group rounded-2xl border border-[#E5E7DF] bg-white p-5 text-right shadow-[0_1px_2px_rgba(20,23,20,0.03)] transition-colors hover:border-[#82BD2F]/60 cursor-pointer flex flex-col justify-between gap-3"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[13px] font-semibold text-[#A7B0A4]">مشتريات اليوم</span>
-            <div className="h-10 w-10 rounded-xl bg-[#141714]/60 border border-[#4E7D1E] text-[#96D43B] flex items-center justify-center">
+            <span className="text-[13px] font-semibold text-[#5E655C]">مشتريات اليوم</span>
+            <div className="h-9 w-9 rounded-xl bg-[#F3F5EE] text-[#4C5449] group-hover:bg-[#EDF7DC] group-hover:text-[#5C8D1A] transition-colors flex items-center justify-center">
               <Calendar className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-3">
-            <p className="text-2xl font-extrabold text-[#96D43B] tabular-nums tracking-tight">
-              {money(unifiedKpis.todaySpend)}
-            </p>
-            <p className="mt-1.5 text-[11px] font-medium text-[#A7B0A4] tabular-nums flex items-center justify-between">
-              <span>إمبارح: {money(unifiedKpis.yesterdaySpend)}</span>
-              <span className="text-[#96D43B] font-bold group-hover:underline">مراجعة ←</span>
-            </p>
-          </div>
+          <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
+            {money(unifiedKpis.todaySpend)}
+          </p>
+          <p className="text-[12px] text-[#7F877C] tabular-nums flex items-center justify-between">
+            <span>إمبارح: {money(unifiedKpis.yesterdaySpend)}</span>
+            <span className="text-[#5C8D1A] font-semibold opacity-0 group-hover:opacity-100 transition-opacity">مراجعة ←</span>
+          </p>
         </button>
 
         <button
@@ -1570,22 +1568,20 @@ export default function ProcurementCenter({
             setDatePreset('this_month');
             setPage(0);
           }}
-          className="group rounded-[20px] border border-[#E5E7DF] bg-white p-5 text-right shadow-[0_2px_12px_rgba(20,23,20,0.03)] transition-all hover:-translate-y-0.5 hover:border-[#CBE59E] cursor-pointer flex flex-col justify-between"
+          className="group rounded-2xl border border-[#E5E7DF] bg-white p-5 text-right shadow-[0_1px_2px_rgba(20,23,20,0.03)] transition-colors hover:border-[#82BD2F]/60 cursor-pointer flex flex-col justify-between gap-3"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[13px] font-semibold text-[#5C635A]">مشتريات الشهر الحالي</span>
-            <div className="h-10 w-10 rounded-xl bg-[#F3F5EE] text-[#141714] flex items-center justify-center">
+            <span className="text-[13px] font-semibold text-[#5E655C]">مشتريات الشهر الحالي</span>
+            <div className="h-9 w-9 rounded-xl bg-[#F3F5EE] text-[#4C5449] group-hover:bg-[#EDF7DC] group-hover:text-[#5C8D1A] transition-colors flex items-center justify-center">
               <Wallet className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-3">
-            <p className="text-2xl font-extrabold text-[#141714] tabular-nums tracking-tight">
-              {money(unifiedKpis.monthSpend)}
-            </p>
-            <p className="mt-1.5 text-[11px] text-[#5C635A] tabular-nums">
-              {unifiedKpis.monthCount} فاتورة منفذة هذا الشهر
-            </p>
-          </div>
+          <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
+            {money(unifiedKpis.monthSpend)}
+          </p>
+          <p className="text-[12px] text-[#7F877C] tabular-nums">
+            {unifiedKpis.monthCount} فاتورة منفذة هذا الشهر
+          </p>
         </button>
 
         <button
@@ -1596,81 +1592,83 @@ export default function ProcurementCenter({
             setStatusFilter('purchased_pending_receipt');
             setPage(0);
           }}
-          className={cn(
-            'group rounded-[20px] border p-5 text-right shadow-[0_2px_12px_rgba(20,23,20,0.03)] transition-all hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between',
-            unifiedKpis.pendingReceiptCount > 0
-              ? 'border-[#C7DBFE] bg-[#EEF4FF]'
-              : 'border-[#E5E7DF] bg-white hover:border-[#CBE59E]',
-          )}
+          className="group rounded-2xl border border-[#E5E7DF] bg-white p-5 text-right shadow-[0_1px_2px_rgba(20,23,20,0.03)] transition-colors hover:border-[#82BD2F]/60 cursor-pointer flex flex-col justify-between gap-3"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[13px] font-semibold text-[#1D4ED8]">بانتظار استلام المخزن</span>
-            <div className="h-10 w-10 rounded-xl bg-white border border-[#C7DBFE] text-[#1D4ED8] flex items-center justify-center">
+            <span className="text-[13px] font-semibold text-[#5E655C]">بانتظار استلام المخزن</span>
+            <div className="h-9 w-9 rounded-xl bg-[#F3F5EE] text-[#4C5449] group-hover:bg-[#EDF7DC] group-hover:text-[#5C8D1A] transition-colors flex items-center justify-center">
               <PackageCheck className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-3">
-            <p className="text-2xl font-extrabold text-[#141714] tabular-nums tracking-tight">
-              {unifiedKpis.pendingReceiptCount} شحنة
-            </p>
-            <p className="mt-1.5 text-[11px] text-[#1D4ED8] tabular-nums">
-              بقيمة {money(unifiedKpis.pendingReceiptValue)}
-            </p>
-          </div>
+          <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
+            {unifiedKpis.pendingReceiptCount}{' '}
+            <span className="text-[15px] font-semibold text-[#6E766B] mr-1">شحنة</span>
+          </p>
+          <p className="text-[12px] text-[#7F877C] tabular-nums">
+            بقيمة {money(unifiedKpis.pendingReceiptValue)}
+          </p>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('invoices')}
-          className={cn(
-            'group rounded-[20px] border p-5 text-right shadow-[0_2px_12px_rgba(20,23,20,0.03)] transition-all hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between',
-            unifiedKpis.unpaidTotal > 0
-              ? 'border-[#F5C2BE] bg-[#FDF0EF]'
-              : 'border-[#E5E7DF] bg-white hover:border-[#CBE59E]',
-          )}
+          className="group rounded-2xl border border-[#E5E7DF] bg-white p-5 text-right shadow-[0_1px_2px_rgba(20,23,20,0.03)] transition-colors hover:border-[#82BD2F]/60 cursor-pointer flex flex-col justify-between gap-3"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[13px] font-semibold text-[#B42318]">مديونيات الموردين (الآجل)</span>
-            <div className="h-10 w-10 rounded-xl bg-white border border-[#F5C2BE] text-[#B42318] flex items-center justify-center">
+            <span className="text-[13px] font-semibold text-[#5E655C]">مديونيات الموردين (الآجل)</span>
+            <div
+              className={cn(
+                'h-9 w-9 rounded-xl flex items-center justify-center transition-colors',
+                unifiedKpis.unpaidTotal > 0
+                  ? 'bg-[#FDF0EF] text-[#B42318]'
+                  : 'bg-[#F3F5EE] text-[#4C5449] group-hover:bg-[#EDF7DC] group-hover:text-[#5C8D1A]',
+              )}
+            >
               <CreditCard className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-3">
-            <p className="text-2xl font-extrabold text-[#141714] tabular-nums tracking-tight">
-              {money(unifiedKpis.unpaidTotal)}
-            </p>
-            <p className="mt-1.5 text-[11px] text-[#5C635A] tabular-nums">
-              {unifiedKpis.dueSoonCount > 0
-                ? `${unifiedKpis.dueSoonCount} فاتورة تستحق خلال 3 أيام`
-                : 'لا توجد متأخرات قريبة'}
-            </p>
-          </div>
+          <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
+            {money(unifiedKpis.unpaidTotal)}
+          </p>
+          <p className="text-[12px] text-[#7F877C] tabular-nums">
+            {unifiedKpis.dueSoonCount > 0
+              ? `${unifiedKpis.dueSoonCount} فاتورة تستحق خلال 3 أيام`
+              : 'لا توجد متأخرات قريبة'}
+          </p>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('shortages')}
           className={cn(
-            'group rounded-[20px] border p-5 text-right shadow-[0_2px_12px_rgba(20,23,20,0.03)] transition-all hover:-translate-y-0.5 cursor-pointer flex flex-col justify-between',
+            'group rounded-2xl border p-5 text-right shadow-[0_1px_2px_rgba(20,23,20,0.03)] transition-colors hover:border-[#82BD2F]/60 cursor-pointer flex flex-col justify-between gap-3',
             unifiedKpis.shortagesCount > 0
-              ? 'border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6]'
-              : 'border-[#E5E7DF] bg-white hover:border-[#CBE59E]',
+              ? 'border-[#F2D388] border-r-[3px] border-r-[#D97706] bg-[#FFFDF5]'
+              : 'border-[#E5E7DF] bg-white',
           )}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[13px] font-semibold text-[#9A5B04]">نواقص المخزن الحرجة</span>
-            <div className="h-10 w-10 rounded-xl bg-white border border-[#F5D08A] text-[#D97706] flex items-center justify-center">
+            <span className={cn('text-[13px] font-semibold', unifiedKpis.shortagesCount > 0 ? 'text-[#9A5B04]' : 'text-[#5E655C]')}>
+              نواقص المخزن الحرجة
+            </span>
+            <div
+              className={cn(
+                'h-9 w-9 rounded-xl flex items-center justify-center transition-colors',
+                unifiedKpis.shortagesCount > 0
+                  ? 'bg-[#FEF7E6] text-[#9A5B04]'
+                  : 'bg-[#F3F5EE] text-[#4C5449] group-hover:bg-[#EDF7DC] group-hover:text-[#5C8D1A]',
+              )}
+            >
               <ShoppingBasket className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-3">
-            <p className="text-2xl font-extrabold text-[#9A5B04] tabular-nums tracking-tight">
-              {unifiedKpis.shortagesCount} صنف
-            </p>
-            <p className="mt-1.5 text-[11px] text-[#9A5B04]/90 tabular-nums">
-              {pending.length > 0 ? `${pending.length} طلب شراء بانتظار التنفيذ` : 'جاهز لإنشاء طلب توريد'}
-            </p>
-          </div>
+          <p className={cn('text-[28px] leading-none font-extrabold tabular-nums tracking-tight', unifiedKpis.shortagesCount > 0 ? 'text-[#9A5B04]' : 'text-[#141714]')}>
+            {unifiedKpis.shortagesCount}{' '}
+            <span className="text-[15px] font-semibold text-[#6E766B] mr-1">صنف</span>
+          </p>
+          <p className={cn('text-[12px] tabular-nums', unifiedKpis.shortagesCount > 0 ? 'text-[#9A5B04]/85' : 'text-[#7F877C]')}>
+            {pending.length > 0 ? `${pending.length} طلب شراء بانتظار التنفيذ` : 'جاهز لإنشاء طلب توريد'}
+          </p>
         </button>
       </div>
 
@@ -1784,10 +1782,10 @@ export default function ProcurementCenter({
                         setPage(0);
                       }}
                       className={cn(
-                        'rounded-full border px-3.5 py-1 text-xs font-bold transition-all cursor-pointer',
+                        'rounded-full border px-3.5 py-1 text-xs font-bold transition-colors cursor-pointer',
                         datePreset === preset
-                          ? 'border-[#82BD2F] bg-[#82BD2F] text-white shadow-xs'
-                          : 'border-[#DCE0D5] bg-[#FAFAF7] text-[#5C635A] hover:bg-[#F5F6F1] hover:border-[#82BD2F] hover:text-[#141714]',
+                          ? 'border-[#82BD2F] bg-[#82BD2F] text-white'
+                          : 'border-[#DCE0D5] bg-[#FAFAF7] text-[#5C635A] hover:bg-[#F6F7F2] hover:border-[#82BD2F] hover:text-[#141714]',
                       )}
                     >
                       {DATE_PRESET_LABELS[preset]}
@@ -3112,7 +3110,7 @@ function SourceBadge({ info }: { info: { label: string; tone: string } }) {
 
 function Empty({ text }: { text: string }) {
   return (
-    <div className="rounded-[20px] border border-dashed border-[#DCE0D5] py-10 text-center text-xs font-medium text-[#5C635A]">
+    <div className="rounded-2xl border border-dashed border-[#DCE0D5] py-10 text-center text-xs font-medium text-[#5C635A]">
       {text}
     </div>
   );
@@ -3134,7 +3132,7 @@ function Status({ status }: { status: string }) {
 
 function DataTable({ headers, rows }: { headers: string[]; rows: string[][] }) {
   return (
-    <div className="overflow-x-auto rounded-[20px] border border-[#E5E7DF]">
+    <div className="overflow-x-auto rounded-2xl border border-[#E5E7DF]">
       <table className="w-full text-right text-sm">
         <thead>
           <tr className="border-b border-[#E5E7DF] bg-[#F7F8F4] text-[12px] font-bold text-[#5C635A]">

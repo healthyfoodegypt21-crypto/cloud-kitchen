@@ -351,7 +351,7 @@ function CompanyAssemblyCard({
 
       <CardContent className="p-5 space-y-5">
         {/* ب) جدول ملخص الأصناف للشركة (Company Item Summary) */}
-        <div className="rounded-[20px] border border-[#E5E7DF] bg-[#FAFAF7] overflow-hidden">
+        <div className="rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7DF] bg-[#F7F8F4] px-4 py-3">
             <h3 className="text-xs font-extrabold text-[#141714] flex items-center gap-1.5">
               <PackageCheck className="h-4 w-4 text-[#6FA524]" />
@@ -403,7 +403,7 @@ function CompanyAssemblyCard({
         </div>
 
         {/* ج) جدول تفاصيل الطلبات والمراجعة (Customer Orders & QC Table) */}
-        <div className="rounded-[20px] border border-[#E5E7DF] overflow-hidden">
+        <div className="rounded-2xl border border-[#E5E7DF] overflow-hidden">
           <div className="border-b border-[#E5E7DF] bg-[#F7F8F4] px-4 py-3 flex items-center justify-between">
             <h3 className="text-xs font-extrabold text-[#141714]">
               جدول تفاصيل طلبات العملاء والمراجعة (مرتب أبجدياً باسم العميل)

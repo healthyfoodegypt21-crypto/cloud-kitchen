@@ -29,7 +29,7 @@ const SheetOverlay = React.forwardRef<
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName;
 
 const sheetVariants = cva(
-  "fixed z-50 gap-4 bg-background p-6 shadow-lg transition ease-in-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:duration-500",
+  "fixed z-50 gap-4 bg-background p-6 shadow-modal transition ease-in-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:duration-500",
   {
     variants: {
       side: {
@@ -57,7 +57,7 @@ const SheetContent = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Con
       <SheetOverlay />
       <SheetPrimitive.Content ref={ref} dir="rtl" className={cn(sheetVariants({ side }), "bg-white border-[#E5E7DF]", className)} {...props}>
         {children}
-        <SheetPrimitive.Close className="absolute left-4 top-4 rounded-full h-8 w-8 inline-flex items-center justify-center bg-[#F5F6F1] text-[#5C635A] transition-colors hover:bg-[#EAECE4] hover:text-[#141714] focus:outline-none focus:ring-2 focus:ring-[#82BD2F] disabled:pointer-events-none cursor-pointer">
+        <SheetPrimitive.Close className="absolute left-4 top-4 rounded-full h-8 w-8 inline-flex items-center justify-center bg-[#F6F7F2] text-[#5C635A] transition-colors hover:bg-[#EAECE4] hover:text-[#141714] focus:outline-none focus:ring-2 focus:ring-[#82BD2F] disabled:pointer-events-none cursor-pointer">
           <X className="h-4 w-4" />
           <span className="sr-only">إغلاق</span>
         </SheetPrimitive.Close>

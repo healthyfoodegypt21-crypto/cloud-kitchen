@@ -11,10 +11,10 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div dir="rtl" className="flex min-h-screen items-center justify-center bg-[#F5F6F1] p-6 text-[#141714] antialiased">
-      <div className="w-full max-w-md rounded-3xl border border-[#E5E7DF] bg-white p-8 text-center shadow-[0_18px_50px_rgba(20,23,20,0.06)]">
-        <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#141714] text-[#96D43B] shadow-xs">
-          <BrandLogo compact iconClassName="w-6 h-6 text-[#82BD2F]" />
+    <div dir="rtl" className="flex min-h-screen items-center justify-center bg-[#F6F7F2] p-6 text-[#141714] antialiased">
+      <div className="w-full max-w-md rounded-2xl border border-[#E5E7DF] bg-white p-8 text-center shadow-[0_1px_2px_rgba(20,23,20,0.03)]">
+        <div className="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#141714] text-[#96D43B]">
+          <BrandLogo compact iconClassName="w-5 h-5 text-[#82BD2F]" />
         </div>
         <span className="inline-flex items-center rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-3 py-0.5 text-xs font-extrabold text-[#3F6610] tabular-nums">
           404
@@ -25,7 +25,7 @@ const NotFound = () => {
         </p>
         <Link
           to="/"
-          className="mt-6 inline-flex h-[42px] items-center justify-center gap-2 rounded-full bg-[#82BD2F] px-6 text-sm font-bold text-white shadow-[0_6px_18px_rgba(130,189,47,0.28)] transition-all hover:bg-[#6FA524] active:scale-[0.98]"
+          className="mt-6 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[#82BD2F] px-5 text-sm font-bold text-white transition-colors hover:bg-[#6FA524]"
         >
           <span>العودة إلى لوحة التحكم</span>
           <ArrowLeft className="h-4 w-4" />

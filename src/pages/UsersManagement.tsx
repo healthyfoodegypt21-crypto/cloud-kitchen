@@ -577,7 +577,7 @@ export default function UsersManagement() {
             </div>
           )}
 
-          <div className="overflow-x-auto rounded-[20px] border border-[#E5E7DF]">
+          <div className="overflow-x-auto rounded-2xl border border-[#E5E7DF]">
             <table className="w-full min-w-[1050px] text-sm">
               <thead className="bg-[#F7F8F4] text-[#5C635A] text-[12px] font-bold">
                 <tr className="border-b border-[#E5E7DF]">

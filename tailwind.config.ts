@@ -18,10 +18,11 @@ export default {
         sans: ["'Cairo'", "'IBM Plex Sans Arabic'", "sans-serif"],
       },
       boxShadow: {
-        xs: "0 1px 2px 0 rgba(20, 23, 20, 0.04)",
-        card: "0 2px 12px rgba(20, 23, 20, 0.03)",
-        "card-hover": "0 8px 24px rgba(20, 23, 20, 0.06)",
-        lime: "0 6px 18px rgba(130, 189, 47, 0.28)",
+        xs: "0 1px 2px rgba(20, 23, 20, 0.03)",
+        card: "0 1px 2px rgba(20, 23, 20, 0.03)",
+        "card-hover": "0 1px 2px rgba(20, 23, 20, 0.04)",
+        dropdown: "0 8px 24px rgba(20, 23, 20, 0.08)",
+        modal: "0 16px 40px rgba(20, 23, 20, 0.12)",
       },
       colors: {
         border: "hsl(var(--border))",

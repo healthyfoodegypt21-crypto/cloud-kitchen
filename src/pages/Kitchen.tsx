@@ -320,37 +320,46 @@ export default function Kitchen({
       </Card>
 
       <div className="grid gap-4 sm:grid-cols-3 print:grid-cols-3 items-stretch">
-        <Card className="p-5 sm:p-6 flex flex-col justify-between print:shadow-none">
+        <Card className="p-5 flex flex-col justify-between gap-3 print:shadow-none">
           <div className="flex items-center justify-between">
-            <span className="text-[13px] font-semibold text-[#5C635A]">طلبات التنفيذ</span>
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#F3F5EE] text-[#141714]">
-              <ClipboardList className="w-5 h-5" />
+            <span className="text-[13px] font-semibold text-[#5E655C]">طلبات التنفيذ</span>
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#F3F5EE] text-[#4C5449]">
+              <ClipboardList className="w-4 h-4" />
             </div>
           </div>
-          <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">{summary.orderCount.toLocaleString('en-US')}</p>
+          <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
+            {summary.orderCount.toLocaleString('en-US')}{' '}
+            <span className="text-[15px] font-semibold text-[#6E766B] mr-1">طلب</span>
+          </p>
         </Card>
-        <Card className="p-5 sm:p-6 flex flex-col justify-between bg-[#1B2E16] border-[#4E7D1E] text-white print:bg-white print:text-[#141714] print:shadow-none">
+        <Card className="p-5 flex flex-col justify-between gap-3 print:shadow-none">
           <div className="flex items-center justify-between">
-            <span className="text-[13px] font-semibold text-[#A7B0A4] print:text-[#5C635A]">إجمالي عدد الوجبات</span>
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#141714]/60 border border-[#4E7D1E] text-[#96D43B]">
-              <CookingPot className="w-5 h-5" />
+            <span className="text-[13px] font-semibold text-[#5E655C]">إجمالي عدد الوجبات</span>
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#F3F5EE] text-[#4C5449]">
+              <CookingPot className="w-4 h-4" />
             </div>
           </div>
-          <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#96D43B] print:text-[#141714] tabular-nums tracking-tight">{summary.totalMealCount.toLocaleString('en-US')}</p>
+          <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
+            {summary.totalMealCount.toLocaleString('en-US')}{' '}
+            <span className="text-[15px] font-semibold text-[#6E766B] mr-1">وجبة</span>
+          </p>
         </Card>
-        <Card className="p-5 sm:p-6 flex flex-col justify-between print:shadow-none">
+        <Card className="p-5 flex flex-col justify-between gap-3 print:shadow-none">
           <div className="flex items-center justify-between">
-            <span className="text-[13px] font-semibold text-[#5C635A]">الأصناف المختلفة</span>
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#F3F5EE] text-[#6FA524]">
-              <Package2 className="w-5 h-5" />
+            <span className="text-[13px] font-semibold text-[#5E655C]">الأصناف المختلفة</span>
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#F3F5EE] text-[#4C5449]">
+              <Package2 className="w-4 h-4" />
             </div>
           </div>
-          <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">{summary.totalDistinctMeals.toLocaleString('en-US')}</p>
+          <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
+            {summary.totalDistinctMeals.toLocaleString('en-US')}{' '}
+            <span className="text-[15px] font-semibold text-[#6E766B] mr-1">صنف</span>
+          </p>
         </Card>
       </div>
 
       {summary.isCombinedView && !loading && summary.brands.length > 0 && (
-        <div className="rounded-[20px] border border-[#E5E7DF] bg-white px-5 py-3.5 text-xs text-[#5C635A] print:border">
+        <div className="rounded-2xl border border-[#E5E7DF] bg-white px-5 py-3.5 text-xs text-[#5C635A] shadow-[0_1px_2px_rgba(20,23,20,0.03)] print:border">
           تم دمج الأصناف المتكررة بين كل الشركات في كشف واحد، كما تم تفكيك الباقات إلى أطباقها الفعلية وتجميعها مع نفس الأصناف لتسهيل التنفيذ على الشيف.
         </div>
       )}
@@ -485,8 +494,8 @@ export default function Kitchen({
 
       {loading ? (
         <div className="grid gap-4 lg:grid-cols-2">
-          <Skeleton className="h-48 w-full rounded-[20px]" />
-          <Skeleton className="h-48 w-full rounded-[20px]" />
+          <Skeleton className="h-48 w-full rounded-2xl" />
+          <Skeleton className="h-48 w-full rounded-2xl" />
         </div>
       ) : groupedCategories.length === 0 ? (
         <Card className="border-dashed">

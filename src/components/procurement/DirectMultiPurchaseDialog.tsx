@@ -494,7 +494,7 @@ export default function DirectMultiPurchaseDialog({
                           'rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition-colors cursor-pointer',
                           row.mode === 'new'
                             ? 'border-[#CBE59E] bg-[#EDF7DC] text-[#3F6610]'
-                            : 'border-[#DCE0D5] bg-[#FAFAF7] text-[#5C635A] hover:bg-[#F5F6F1]',
+                            : 'border-[#DCE0D5] bg-[#FAFAF7] text-[#5C635A] hover:bg-[#F6F7F2]',
                         )}
                       >
                         {row.mode === 'existing' ? '+ تعريف كصنف جديد غير مسجل' : '← اختيار من أصناف المخزن'}
@@ -940,18 +940,18 @@ export default function DirectMultiPurchaseDialog({
         </div>
 
         {/* Summary Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#4E7D1E] bg-[#1B2E16] px-4 py-3.5 text-xs text-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] px-4 py-3.5 text-xs text-[#141714]">
           <div className="flex flex-wrap items-center gap-4 tabular-nums">
-            <span>
-              إجمالي البنود: <strong className="text-[#96D43B]">{formatEGPCurrency(subtotal)}</strong>
+            <span className="text-[#5E655C]">
+              إجمالي البنود: <strong className="text-[#141714]">{formatEGPCurrency(subtotal)}</strong>
             </span>
             {discountNum > 0 && (
-              <span className="text-[#96D43B]">خصم: -{formatEGPCurrency(discountNum)}</span>
+              <span className="text-[#3F6610] font-semibold">خصم: -{formatEGPCurrency(discountNum)}</span>
             )}
-            {taxNum > 0 && <span>ضريبة: +{formatEGPCurrency(taxNum)}</span>}
+            {taxNum > 0 && <span className="text-[#5E655C]">ضريبة: +{formatEGPCurrency(taxNum)}</span>}
           </div>
           <div className="flex flex-wrap items-center gap-3 tabular-nums">
-            <Badge variant="outline" className="bg-white text-[#141714] font-extrabold text-xs px-3 py-1">
+            <Badge variant="success" className="font-extrabold text-xs px-3 py-1">
               الصافي: {formatEGPCurrency(grandTotal)}
             </Badge>
             <Badge variant="success" className="font-bold text-xs px-2.5 py-1">

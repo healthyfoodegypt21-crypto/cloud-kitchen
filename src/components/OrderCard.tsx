@@ -55,7 +55,7 @@ export default function OrderCard({ order, onUpdate, updateStatus, brands, meals
 
   return (
     <Card
-      className="p-5 hover:border-[#CBE59E] hover:shadow-[0_8px_24px_rgba(20,23,20,0.06)] transition-all duration-200 border-r-[3px]"
+      className="p-5 hover:border-[#82BD2F]/60 transition-colors border-r-[3px]"
       style={{ borderRightColor: brand?.color ?? '#82BD2F' }}
     >
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">

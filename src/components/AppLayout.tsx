@@ -158,31 +158,31 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <AppLayoutHeaderActionsContext.Provider value={headerActionsSlot}>
-      <div dir="rtl" className="min-h-screen bg-[#F5F6F1] print:bg-white text-[#141714] antialiased flex print:block">
+      <div dir="rtl" className="min-h-screen bg-[#F6F7F2] print:bg-white text-[#141714] antialiased flex print:block">
         {sidebarOpen && (
           <div
-            className="lg:hidden fixed inset-0 bg-[#141714]/50 backdrop-blur-sm z-40 print:hidden"
+            className="lg:hidden fixed inset-0 bg-[#111411]/50 backdrop-blur-sm z-40 print:hidden"
             onClick={() => setSidebarOpen(false)}
           />
         )}
 
-        {/* Right-Docked Deep Obsidian Luxury Sidebar */}
+        {/* Right-Docked Minimalist Deep Obsidian Sidebar */}
         <aside
           className={cn(
-            'fixed lg:sticky top-0 right-0 z-50 w-64 shrink-0 bg-[#141714] border-l border-[#262C26] flex flex-col justify-between h-screen select-none transition-transform duration-200 print:hidden',
+            'dark-sidebar fixed lg:sticky top-0 right-0 z-50 w-64 shrink-0 bg-[#111411] border-l border-white/[0.08] flex flex-col justify-between h-screen select-none transition-transform duration-200 print:hidden',
             sidebarOpen ? 'translate-x-0' : 'translate-x-full',
             'lg:translate-x-0',
           )}
         >
-          {/* 1. Brand & User Header */}
-          <div className="p-4 border-b border-[#262C26]">
+          {/* 1. Brand & Slim User Header */}
+          <div className="px-4 py-3.5 border-b border-white/[0.08] shrink-0">
             <div className="flex items-center justify-between gap-2">
-              <Link to="/" onClick={() => setSidebarOpen(false)} className="flex items-center gap-3 group">
-                <div className="w-10 h-10 rounded-xl bg-[#82BD2F] text-[#141714] flex items-center justify-center shadow-[0_6px_18px_rgba(130,189,47,0.28)] shrink-0 transition-transform duration-200 group-hover:scale-[1.03]">
-                  <BrandLogo compact iconClassName="w-5 h-5 text-[#141714]" />
+              <Link to="/" onClick={() => setSidebarOpen(false)} className="flex items-center gap-2.5 group">
+                <div className="w-9 h-9 rounded-xl bg-[#82BD2F] text-[#111411] flex items-center justify-center shrink-0 transition-colors group-hover:bg-[#96D43B]">
+                  <BrandLogo compact iconClassName="w-5 h-5 text-[#111411]" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-sm font-extrabold tracking-wider text-white leading-tight">CLOUD KITCHENS</span>
+                  <span className="text-[13px] font-extrabold tracking-wider text-white leading-tight">CLOUD KITCHENS</span>
                   <span className="text-[10px] font-semibold tracking-widest text-[#96D43B] uppercase">Protein Box OS</span>
                 </div>
               </Link>
@@ -190,54 +190,54 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 type="button"
                 aria-label="إغلاق القائمة"
                 onClick={() => setSidebarOpen(false)}
-                className="lg:hidden p-1.5 rounded-full text-[#A7B0A4] hover:bg-[#1F241F] hover:text-white transition-colors"
+                className="lg:hidden p-1.5 rounded-full text-[#9EA79B] hover:bg-white/[0.06] hover:text-white transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="mt-3.5 p-2.5 rounded-xl bg-[#1F241F] border border-[#2F362F] flex items-center justify-between gap-2">
+            <div className="mt-3 py-2 px-3 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="w-7 h-7 rounded-full bg-[#82BD2F]/15 border border-[#4E7D1E] text-[#96D43B] flex items-center justify-center text-xs font-extrabold shrink-0">
+                <div className="w-6 h-6 rounded-full bg-[#82BD2F]/15 border border-[#82BD2F]/30 text-[#96D43B] flex items-center justify-center text-[11px] font-extrabold shrink-0">
                   {(displayName || 'M').trim().charAt(0).toUpperCase()}
                 </div>
-                <span className="text-xs font-bold text-white truncate">
+                <span className="text-xs font-semibold text-white truncate">
                   {displayName || 'Maikel'}
                 </span>
               </div>
               {currentTier ? (
                 <span
                   className={cn(
-                    'px-2.5 py-0.5 text-[11px] font-bold rounded-full shrink-0',
-                    currentTier.badge === 'gold' && 'bg-[#FEF7E6]/15 text-[#F5D08A] border border-[#F5D08A]/40',
-                    currentTier.badge === 'silver' && 'bg-white/10 text-[#E5E7DF] border border-white/20',
-                    currentTier.badge === 'bronze' && 'bg-[#D97706]/20 text-[#F5D08A] border border-[#D97706]/40',
+                    'px-2 py-0.5 text-[10px] font-bold rounded-full shrink-0',
+                    currentTier.badge === 'gold' && 'bg-[#FEF7E6]/15 text-[#F5D08A] border border-[#F5D08A]/35',
+                    currentTier.badge === 'silver' && 'bg-white/10 text-[#E5E7DF] border border-white/15',
+                    currentTier.badge === 'bronze' && 'bg-[#D97706]/20 text-[#F5D08A] border border-[#D97706]/35',
                   )}
                 >
                   {currentTier.label} {currentTier.badge === 'gold' ? '🏅' : currentTier.emoji}
                 </span>
               ) : (
-                <span className="px-2.5 py-0.5 text-[10px] font-bold rounded-full shrink-0 bg-[#FEF7E6]/15 text-[#F5D08A] border border-[#F5D08A]/35">
-                  PRO ✦
+                <span className="px-2 py-0.5 text-[10px] font-bold rounded-full shrink-0 bg-white/[0.06] text-[#96D43B] border border-white/[0.1]">
+                  PRO
                 </span>
               )}
             </div>
 
             {isDemoMode ? (
-              <p className="mt-2.5 px-2.5 py-1.5 rounded-lg bg-[#FEF7E6]/10 border border-[#F5D08A]/30 text-[11px] font-semibold text-[#F5D08A]">
+              <p className="mt-2 px-2.5 py-1.5 rounded-lg bg-[#FEF7E6]/10 border border-[#F5D08A]/25 text-[11px] font-semibold text-[#F5D08A]">
                 وضع تجريبي محلي بصلاحيات غير تشغيلية
               </p>
             ) : null}
           </div>
 
-          {/* 2. Grouped Navigation List */}
-          <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-5">
-            {visibleGroups.map((group) => (
-              <div key={group.category}>
-                <div className="px-3 mb-2 text-[11px] font-bold text-[#6E776B] tracking-wide">
+          {/* 2. Compact Grouped Navigation List */}
+          <nav className="flex-1 overflow-y-auto py-3 px-3">
+            {visibleGroups.map((group, groupIdx) => (
+              <div key={group.category} className={groupIdx === 0 ? '' : 'mt-4'}>
+                <div className="px-3 mb-1.5 text-[10px] font-bold text-[#6E776B] tracking-wide">
                   {group.category}
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   {group.items.map(({ to, label, icon: Icon }) => {
                     const active = pathname === to;
                     return (
@@ -247,14 +247,17 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                         onClick={() => setSidebarOpen(false)}
                         className={
                           active
-                            ? 'flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold bg-[#1E3117] text-white border-r-[3px] border-[#96D43B] shadow-xs transition-all'
-                            : 'flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-[#A7B0A4] hover:bg-[#1F241F] hover:text-white transition-all'
+                            ? 'relative flex items-center gap-2.5 py-2 px-3 rounded-xl text-xs font-semibold bg-white/[0.08] text-white transition-colors'
+                            : 'relative flex items-center gap-2.5 py-2 px-3 rounded-xl text-xs font-medium text-[#9EA79B] hover:bg-white/[0.04] hover:text-white transition-colors'
                         }
                       >
-                        <Icon className={cn('w-4 h-4 shrink-0', active ? 'text-[#96D43B]' : 'text-[#A7B0A4]')} />
+                        {active && (
+                          <span className="absolute right-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-full bg-[#96D43B]" />
+                        )}
+                        <Icon className={cn('w-4 h-4 shrink-0', active ? 'text-[#96D43B]' : 'text-[#8A9287]')} />
                         <span className="truncate">{label}</span>
                         {to === '/orders' && activeOrdersCount > 0 && (
-                          <span className="mr-auto bg-[#82BD2F] text-[#141714] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full tabular-nums tracking-tight">
+                          <span className="mr-auto bg-[#82BD2F] text-[#111411] text-[11px] font-extrabold px-2 py-0.5 rounded-full tabular-nums tracking-tight">
                             {activeOrdersCount.toLocaleString('en-US')}
                           </span>
                         )}
@@ -266,12 +269,12 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
 
-          {/* 3. Sticky Sidebar Footer */}
-          <div className="p-3 border-t border-[#262C26]">
+          {/* 3. Pinned Sidebar Footer */}
+          <div className="p-3 border-t border-white/[0.08] shrink-0">
             <button
               type="button"
               onClick={signOut}
-              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-[#A7B0A4] hover:bg-[#FDF0EF]/10 hover:text-[#F5C2BE] transition-colors cursor-pointer"
+              className="w-full flex items-center gap-2.5 py-2 px-3 rounded-xl text-xs font-semibold text-[#9EA79B] hover:bg-[#FDF0EF]/10 hover:text-[#F5C2BE] transition-colors cursor-pointer"
             >
               <LogOut className="w-4 h-4 shrink-0" />
               <span>تسجيل الخروج</span>
@@ -281,8 +284,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
 
         {/* Main Content Area */}
         <div className="flex-1 flex flex-col min-w-0 print:block">
-          {/* Unified Sticky Top Header Bar */}
-          <header className="sticky top-0 z-20 h-16 bg-[#F5F6F1]/85 backdrop-blur-[12px] border-b border-[#E5E7DF] px-6 flex items-center justify-between gap-4 print:hidden">
+          {/* Flat Crisp Top Header Bar (h-16, zero shadow) */}
+          <header className="sticky top-0 z-20 h-16 bg-[#F6F7F2]/90 backdrop-blur-md border-b border-[#E5E7DF] px-6 flex items-center justify-between gap-4 print:hidden">
             <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
@@ -293,8 +296,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 <Menu className="w-5 h-5" />
               </button>
               <h1 className="text-lg font-extrabold text-[#141714] truncate">{currentPageTitle}</h1>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EDF7DC] border border-[#CBE59E] text-[11px] font-bold text-[#3B630E] shrink-0">
-                <span className="w-2 h-2 rounded-full bg-[#82BD2F] animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EDF7DC] border border-[#CBE59E] text-[11px] font-bold text-[#3B630E] shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#82BD2F] animate-pulse" />
                 <span>متصل الآن</span>
               </span>
             </div>

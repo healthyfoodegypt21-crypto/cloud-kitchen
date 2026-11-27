@@ -616,7 +616,7 @@ export default function Inventory({ brands, brandsLoading, hub }: { brands: Bran
     </Sheet>
 
     {pendingReceipts > 0 && (
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[#C7DBFE] bg-[#EEF4FF] p-4 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#C7DBFE] bg-[#EEF4FF] p-4 text-sm">
         <div className="space-y-0.5">
           <div className="font-bold text-[#1D4ED8]">
             يوجد {pendingReceipts.toLocaleString('en-US')} شحنة مشتريات بانتظار اعتماد الاستلام في المخزن
@@ -705,11 +705,11 @@ export default function Inventory({ brands, brandsLoading, hub }: { brands: Bran
 
     {canManage && countApprovals.length > 0 && <section><div className="mb-3 flex items-center justify-between"><div><h2 className="text-xl font-bold">جرد بانتظار اعتماد مستقل</h2><p className="text-sm text-muted-foreground">لا تتغير الأرصدة إلا بعد اعتماد مستخدم مختلف عن مُعدّ الجرد، ويُطلب إعادة العد إذا تحرك المخزون بعده.</p></div><Badge variant="secondary">{countApprovals.length}</Badge></div><div className="grid gap-3">{countApprovals.map((count) => <Card key={count.id} className="border-primary/20"><CardContent className="space-y-3 p-4"><div className="flex flex-wrap items-start justify-between gap-3"><div><strong>{count.countNo}</strong><p className="text-sm text-muted-foreground">أُعد بواسطة {count.countedBy === user?.id ? 'أنت' : count.countedBy || 'مستخدم غير معروف'} — {new Date(count.countedAt).toLocaleString('en-US')}</p>{count.notes && <p className="text-sm">{count.notes}</p>}</div><div className="flex gap-2"><Button size="sm" onClick={() => void runSubmit(() => reviewCount(count.id, true))} disabled={submitting || count.countedBy === user?.id}><Check className="ml-1 h-4 w-4" />اعتماد</Button><Button size="sm" variant="outline" className="text-destructive" onClick={() => void runSubmit(() => reviewCount(count.id, false))} disabled={submitting || count.countedBy === user?.id}><X className="ml-1 h-4 w-4" />رفض</Button></div></div><div className="overflow-x-auto"><table className="w-full min-w-[36rem] text-sm"><thead><tr className="border-b text-right text-muted-foreground"><th className="p-2">الصنف</th><th className="p-2">الموقع</th><th className="p-2">الرصيد الدفتري</th><th className="p-2">الفعلي</th><th className="p-2">الفرق</th></tr></thead><tbody>{count.lines.map((entry) => <tr key={entry.id} className="border-b last:border-0"><td className="p-2">{entry.itemName}</td><td className="p-2">{entry.locationName}</td><td className="p-2">{entry.bookQuantity}</td><td className="p-2">{entry.physicalQuantity}</td><td className="p-2 font-semibold">{entry.variance > 0 ? '+' : ''}{entry.variance}</td></tr>)}</tbody></table></div></CardContent></Card>)}</div></section>}
 
-    {alerts.length > 0 && <Alert className="rounded-[20px] border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6] text-[#9A5B04] [&>svg]:text-[#D97706]"><AlertTriangle className="h-4 w-4" /><AlertTitle>تنبيهات المخزون</AlertTitle><AlertDescription>{alerts.slice(0, 4).map((alert) => <p key={alert.id}>{alert.title}: {alert.description}</p>)}</AlertDescription></Alert>}
+    {alerts.length > 0 && <Alert className="rounded-2xl border-[#F2D388] border-r-[3px] border-r-[#D97706] bg-[#FFFDF5] text-[#9A5B04] [&>svg]:text-[#D97706]"><AlertTriangle className="h-4 w-4" /><AlertTitle>تنبيهات المخزون</AlertTitle><AlertDescription>{alerts.slice(0, 4).map((alert) => <p key={alert.id}>{alert.title}: {alert.description}</p>)}</AlertDescription></Alert>}
     </TabsContent>
 
     <TabsContent value="items" className="space-y-4">
-    <div className="flex flex-col gap-3 rounded-[20px] border border-[#E5E7DF] bg-white p-4 sm:flex-row sm:items-center sm:justify-between shadow-[0_2px_12px_rgba(20,23,20,0.03)]">
+    <div className="flex flex-col gap-3 rounded-2xl border border-[#E5E7DF] bg-white p-4 sm:flex-row sm:items-center sm:justify-between shadow-[0_1px_2px_rgba(20,23,20,0.03)]">
       <div className="relative w-full sm:max-w-sm"><Search className="absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A9287]" /><Input className="pr-10" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ابحث باسم الصنف أو الكود" aria-label="بحث الأصناف" /></div>
       <BarcodeInput onScan={(code) => setQuery(code)} placeholder="امسح الباركود لاختيار الصنف" />
       <div className="flex flex-wrap gap-2"><select aria-label="تصفية حسب الفئة" className="h-11 rounded-xl border border-[#DCE0D5] bg-white px-3.5 text-sm" value={category} onChange={(event) => setCategory(event.target.value)}><option value="all">كل الفئات</option>{categories.map((entry) => <option key={entry.id} value={entry.code}>{entry.name_ar}</option>)}</select>{canManage && <><Button variant="dark" onClick={() => setSheetDialogOpen(true)}><Printer className="ml-1.5 h-4 w-4 text-[#96D43B]" />ورقة مسحوبات</Button><Button variant="outline" onClick={() => setMode('category')}><Plus className="ml-1.5 h-4 w-4" />فئة جديدة</Button><Button onClick={() => setMode('item')}><PackagePlus className="ml-1.5 h-4 w-4" />إضافة صنف</Button></>}</div>
@@ -938,21 +938,12 @@ export default function Inventory({ brands, brandsLoading, hub }: { brands: Bran
   </div>;
 }
 
-function SummaryCard({ title, value, detail, emphasis = false, featured = false }: { title: string; value: string; detail: string; emphasis?: boolean; featured?: boolean }) {
-  if (featured) {
-    return (
-      <Card className="p-5 sm:p-6 flex flex-col justify-between h-full bg-[#1B2E16] border-[#4E7D1E] text-white">
-        <p className="text-[13px] font-semibold text-[#A7B0A4]">{title}</p>
-        <p className="text-[28px] leading-tight font-extrabold tabular-nums tracking-tight my-2 text-[#96D43B]">{value}</p>
-        <p className="text-[11px] text-[#A7B0A4]">{detail}</p>
-      </Card>
-    );
-  }
+function SummaryCard({ title, value, detail, emphasis = false }: { title: string; value: string; detail: string; emphasis?: boolean; featured?: boolean }) {
   return (
-    <Card className={`p-5 sm:p-6 flex flex-col justify-between h-full ${emphasis ? 'border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6]' : ''}`}>
-      <p className={`text-[13px] font-semibold ${emphasis ? 'text-[#9A5B04]' : 'text-[#5C635A]'}`}>{title}</p>
-      <p className={`text-[28px] leading-tight font-extrabold tabular-nums tracking-tight my-2 ${emphasis ? 'text-[#9A5B04]' : 'text-[#141714]'}`}>{value}</p>
-      <p className={`text-[11px] ${emphasis ? 'text-[#9A5B04]/90' : 'text-[#8A9287]'}`}>{detail}</p>
+    <Card className={`p-5 flex flex-col justify-between gap-3 h-full ${emphasis ? 'border-[#F2D388] border-r-[3px] border-r-[#D97706] bg-[#FFFDF5]' : ''}`}>
+      <p className={`text-[13px] font-semibold ${emphasis ? 'text-[#9A5B04]' : 'text-[#5E655C]'}`}>{title}</p>
+      <p className={`text-[28px] leading-none font-extrabold tabular-nums tracking-tight ${emphasis ? 'text-[#9A5B04]' : 'text-[#141714]'}`}>{value}</p>
+      <p className={`text-[12px] ${emphasis ? 'text-[#9A5B04]/85' : 'text-[#7F877C]'}`}>{detail}</p>
     </Card>
   );
 }

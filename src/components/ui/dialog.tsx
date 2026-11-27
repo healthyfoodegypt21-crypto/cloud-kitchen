@@ -37,13 +37,13 @@ const DialogContent = React.forwardRef<
       ref={ref}
       dir="rtl"
       className={cn(
-        "fixed left-[50%] top-[50%] z-50 grid w-[calc(100vw-1rem)] max-w-lg max-h-[calc(100dvh-1rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-3xl border border-[#E5E7DF] bg-white p-5 shadow-2xl duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:w-full sm:max-h-[calc(100dvh-2rem)] sm:p-6 sm:rounded-3xl",
+        "fixed left-[50%] top-[50%] z-50 grid w-[calc(100vw-1rem)] max-w-lg max-h-[calc(100dvh-1rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-2xl border border-[#E5E7DF] bg-white p-5 shadow-modal duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:w-full sm:max-h-[calc(100dvh-2rem)] sm:p-6 sm:rounded-2xl",
         className,
       )}
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute left-4 top-4 rounded-full h-8 w-8 inline-flex items-center justify-center bg-[#F5F6F1] text-[#5C635A] transition-colors hover:bg-[#EAECE4] hover:text-[#141714] focus:outline-none focus:ring-2 focus:ring-[#82BD2F] disabled:pointer-events-none cursor-pointer">
+      <DialogPrimitive.Close className="absolute left-4 top-4 rounded-full h-8 w-8 inline-flex items-center justify-center bg-[#F6F7F2] text-[#5C635A] transition-colors hover:bg-[#EAECE4] hover:text-[#141714] focus:outline-none focus:ring-2 focus:ring-[#82BD2F] disabled:pointer-events-none cursor-pointer">
         <X className="h-4 w-4" />
         <span className="sr-only">إغلاق</span>
       </DialogPrimitive.Close>

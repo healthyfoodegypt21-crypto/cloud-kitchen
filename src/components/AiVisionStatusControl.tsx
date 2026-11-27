@@ -77,7 +77,7 @@ export default function AiVisionStatusControl({ compact = true }: Props) {
           'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold transition-colors cursor-pointer',
           isActive
             ? 'border-[#CBE59E] bg-[#EDF7DC] text-[#3F6610] hover:bg-[#E2F2C8]'
-            : 'border-[#DCE0D5] bg-[#FAFAF7] text-[#5C635A] hover:bg-[#F5F6F1] hover:border-[#82BD2F]',
+            : 'border-[#DCE0D5] bg-[#FAFAF7] text-[#5C635A] hover:bg-[#F6F7F2] hover:border-[#82BD2F]',
           !compact && 'px-3.5 py-2 text-xs',
         )}
       >

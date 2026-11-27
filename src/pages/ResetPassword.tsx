@@ -36,8 +36,8 @@ export default function ResetPassword() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#F5F6F1] text-[#141714] antialiased p-4" dir="rtl">
-      <Card className="w-full max-w-sm rounded-3xl p-1 shadow-[0_18px_50px_rgba(20,23,20,0.08)]">
+    <main className="min-h-screen flex items-center justify-center bg-[#F6F7F2] text-[#141714] antialiased p-4" dir="rtl">
+      <Card className="w-full max-w-sm rounded-2xl p-1">
         <CardHeader className="pb-3">
           <CardTitle className="text-base font-extrabold text-[#141714]">{updated ? 'تم تغيير كلمة المرور' : 'إنشاء كلمة مرور جديدة'}</CardTitle>
         </CardHeader>

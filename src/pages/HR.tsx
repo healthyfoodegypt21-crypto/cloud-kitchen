@@ -198,15 +198,15 @@ type LogFn = (action: string, entity: string, oldData?: unknown, newData?: unkno
 
 function Metric({ icon: Icon, title, value, hint, danger = false }: { icon: React.ElementType; title: string; value: string; hint?: string; danger?: boolean }) {
   return (
-    <Card className={`p-5 sm:p-6 flex flex-col justify-between h-full ${danger ? 'bg-[#FDF0EF] border-[#F5C2BE] border-r-[3px] border-r-[#B42318]' : ''}`}>
+    <Card className={`p-5 flex flex-col justify-between gap-3 h-full ${danger ? 'bg-[#FDF0EF] border-[#F5C2BE] border-r-[3px] border-r-[#B42318]' : ''}`}>
       <div className="flex items-center justify-between gap-2">
-        <span className={`text-[13px] font-semibold ${danger ? 'text-[#B42318]' : 'text-[#5C635A]'}`}>{title}</span>
-        <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${danger ? 'bg-white text-[#B42318] border border-[#F5C2BE]' : 'bg-[#F3F5EE] text-[#6FA524]'}`}>
+        <span className={`text-[13px] font-semibold ${danger ? 'text-[#B42318]' : 'text-[#5E655C]'}`}>{title}</span>
+        <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${danger ? 'bg-white text-[#B42318]' : 'bg-[#F3F5EE] text-[#4C5449]'}`}>
           <Icon className="h-4 w-4" />
         </div>
       </div>
-      <div className={`text-[28px] leading-tight font-extrabold tabular-nums tracking-tight my-2 ${danger ? 'text-[#B42318]' : 'text-[#141714]'}`}>{value}</div>
-      {hint ? <p className="text-[11px] text-[#5C635A]">{hint}</p> : <span className="h-3" />}
+      <div className={`text-[28px] leading-none font-extrabold tabular-nums tracking-tight ${danger ? 'text-[#B42318]' : 'text-[#141714]'}`}>{value}</div>
+      {hint ? <p className="text-[12px] text-[#7F877C]">{hint}</p> : <span className="h-3" />}
     </Card>
   );
 }
@@ -254,9 +254,9 @@ function DashboardTab({ employees, attendance, deductions, bonuses, advances }: 
         <Metric icon={Gift} title="مكافآت الشهر" value={formatEGPCurrency(monthBonuses)} />
         <Metric icon={WalletCards} title="سلف قائمة" value={formatEGPCurrency(outstandingAdvances)} />
       </div>
-      <Card className="bg-[#1B2E16] border-[#4E7D1E] text-white">
-        <CardHeader className="pb-2"><CardDescription className="text-[#A7B0A4]"><TrendingUp className="ml-1 inline h-4 w-4 text-[#96D43B]" />تكلفة العمالة لهذا الشهر</CardDescription><CardTitle className="text-[28px] font-extrabold text-[#96D43B] tabular-nums">{formatEGPCurrency(laborCost)}</CardTitle></CardHeader>
-        <CardContent className="text-sm text-[#A7B0A4]">الأساسي + المكافآت − الخصومات. يمكن مراجعة الصافي الدقيق لكل موظف من تبويب المرتبات.</CardContent>
+      <Card className="bg-[#141714] border-[#262C26] text-white">
+        <CardHeader className="pb-2"><CardDescription className="text-[#9EA79B]"><TrendingUp className="ml-1 inline h-4 w-4 text-[#96D43B]" />تكلفة العمالة لهذا الشهر</CardDescription><CardTitle className="text-[28px] font-extrabold text-[#96D43B] tabular-nums">{formatEGPCurrency(laborCost)}</CardTitle></CardHeader>
+        <CardContent className="text-sm text-[#9EA79B]">الأساسي + المكافآت − الخصومات. يمكن مراجعة الصافي الدقيق لكل موظف من تبويب المرتبات.</CardContent>
       </Card>
       <div className="grid gap-4 lg:grid-cols-3">
         <RankCard title="الأكثر غياباً" icon={AlarmClockOff} rows={topAbsent.map((row) => ({ name: row.employee.full_name, value: `${row.absents} يوم` }))} />

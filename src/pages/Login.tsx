@@ -100,13 +100,13 @@ export default function Login() {
   };
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#F5F6F1] text-[#141714] antialiased flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-3xl border border-[#E5E7DF] bg-white overflow-hidden shadow-[0_18px_50px_rgba(20,23,20,0.08)]">
-        {/* Luxury Deep Obsidian Brand Header */}
-        <div className="bg-[#141714] px-7 py-7 text-center space-y-3 border-b border-[#262C26]">
+    <div dir="rtl" className="min-h-screen bg-[#F6F7F2] text-[#141714] antialiased flex items-center justify-center p-4">
+      <div className="w-full max-w-md rounded-2xl border border-[#E5E7DF] bg-white overflow-hidden shadow-[0_1px_2px_rgba(20,23,20,0.03)]">
+        {/* Deep Obsidian Brand Header */}
+        <div className="bg-[#111411] px-7 py-6 text-center space-y-2.5 border-b border-white/[0.08]">
           <div className="inline-flex items-center justify-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#82BD2F] text-[#141714] flex items-center justify-center shadow-[0_6px_18px_rgba(130,189,47,0.32)]">
-              <BrandLogo compact iconClassName="w-6 h-6 text-[#141714]" />
+            <div className="w-10 h-10 rounded-xl bg-[#82BD2F] text-[#111411] flex items-center justify-center">
+              <BrandLogo compact iconClassName="w-5 h-5 text-[#111411]" />
             </div>
             <div className="text-right">
               <span className="block text-base font-extrabold tracking-wider text-white">CLOUD KITCHENS</span>

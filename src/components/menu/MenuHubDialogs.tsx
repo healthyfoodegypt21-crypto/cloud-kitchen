@@ -47,26 +47,28 @@ export function MenuEngineeringPanel({
   return (
     <div className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-3 items-stretch">
-        <Card className="p-5 sm:p-6 flex flex-col justify-between">
-          <span className="text-[13px] font-semibold text-[#5C635A]">طلبات {brandName} (آخر 30 يوم)</span>
-          <p className="mt-2 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">
-            {report.totalBrandOrders30d.toLocaleString('en-US')} طلب
+        <Card className="p-5 flex flex-col justify-between gap-3">
+          <span className="text-[13px] font-semibold text-[#5E655C]">طلبات {brandName} (آخر 30 يوم)</span>
+          <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
+            {report.totalBrandOrders30d.toLocaleString('en-US')}{' '}
+            <span className="text-[15px] font-semibold text-[#6E766B] mr-1">طلب</span>
           </p>
-          <span className="text-[11px] text-[#8A9287]">الطلبات غير الملغية</span>
+          <span className="text-[12px] text-[#7F877C]">الطلبات غير الملغية</span>
         </Card>
-        <Card className="p-5 sm:p-6 flex flex-col justify-between bg-[#1B2E16] border-[#4E7D1E] text-white">
-          <span className="text-[13px] font-semibold text-[#A7B0A4]">إيراد آخر 30 يوم</span>
-          <p className="mt-2 text-[28px] leading-tight font-extrabold text-[#96D43B] tabular-nums tracking-tight">
+        <Card className="p-5 flex flex-col justify-between gap-3">
+          <span className="text-[13px] font-semibold text-[#5E655C]">إيراد آخر 30 يوم</span>
+          <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
             {formatEGPCurrency(report.totalBrandRevenue30d)}
           </p>
-          <span className="text-[11px] text-[#A7B0A4]">من الوجبات والباقات</span>
+          <span className="text-[12px] text-[#7F877C]">من الوجبات والباقات</span>
         </Card>
-        <Card className="p-5 sm:p-6 flex flex-col justify-between">
-          <span className="text-[13px] font-semibold text-[#5C635A]">أصناف راكدة (بدون طلب 30 يوم)</span>
-          <p className="mt-2 text-[28px] leading-tight font-extrabold text-[#9A5B04] tabular-nums tracking-tight">
-            {report.dormantMeals.length.toLocaleString('en-US')} وجبة
+        <Card className="p-5 flex flex-col justify-between gap-3 bg-[#FFFDF5] border-[#F2D388] border-r-[3px] border-r-[#D97706]">
+          <span className="text-[13px] font-semibold text-[#9A5B04]">أصناف راكدة (بدون طلب 30 يوم)</span>
+          <p className="text-[28px] leading-none font-extrabold text-[#9A5B04] tabular-nums tracking-tight">
+            {report.dormantMeals.length.toLocaleString('en-US')}{' '}
+            <span className="text-[15px] font-semibold text-[#9A5B04]/80 mr-1">وجبة</span>
           </p>
-          <span className="text-[11px] text-[#8A9287]">مرشحة للترويج أو التبديل</span>
+          <span className="text-[12px] text-[#9A5B04]/80">مرشحة للترويج أو التبديل</span>
         </Card>
       </div>
 

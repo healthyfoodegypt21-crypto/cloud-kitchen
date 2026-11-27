@@ -801,7 +801,7 @@ export default function NewOrderDialog({ onCreated, addOrder, editOrder, updateO
   const triggerButton = isEditMode ? null : (
     <button
       type="button"
-      className="inline-flex items-center justify-center gap-2 bg-[#82BD2F] hover:bg-[#6FA524] active:bg-[#5E8E1D] active:scale-[0.98] text-white text-[14px] font-bold h-[42px] px-[22px] rounded-full shadow-[0_6px_18px_rgba(130,189,47,0.28)] transition-all duration-200 ease-out cursor-pointer"
+      className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-[#82BD2F] hover:bg-[#6FA524] active:bg-[#5E8E1D] text-white text-sm font-bold transition-colors cursor-pointer"
     >
       <Plus className="w-4 h-4 shrink-0" />
       <span>إضافة أوردر جديد</span>
@@ -810,10 +810,10 @@ export default function NewOrderDialog({ onCreated, addOrder, editOrder, updateO
 
   const surfaceContent = (
     <div className={cn(
-      'flex h-full min-h-0 flex-col overflow-hidden bg-[#F5F6F1] text-[#141714]',
+      'flex h-full min-h-0 flex-col overflow-hidden bg-[#F6F7F2] text-[#141714]',
       isMobile
-        ? 'rounded-t-3xl'
-        : 'rounded-3xl border border-[#E5E7DF] shadow-2xl',
+        ? 'rounded-t-2xl'
+        : 'rounded-2xl border border-[#E5E7DF] shadow-modal',
     )}>
           <div className="relative shrink-0 border-b border-[#E5E7DF] bg-white px-4 py-4 sm:px-6 sm:py-4">
             <div className="flex flex-wrap items-start justify-between gap-3 pl-8">
@@ -973,11 +973,11 @@ export default function NewOrderDialog({ onCreated, addOrder, editOrder, updateO
                         setCustomerMode('existing');
                         setStep('customer');
                       }}
-                      className="group rounded-[20px] border border-[#E5E7DF] bg-white p-5 text-right shadow-[0_2px_12px_rgba(20,23,20,0.03)] transition-all hover:-translate-y-0.5 hover:border-[#82BD2F] hover:shadow-[0_8px_24px_rgba(20,23,20,0.06)] cursor-pointer"
+                      className="group rounded-2xl border border-[#E5E7DF] bg-white p-5 text-right shadow-[0_1px_2px_rgba(20,23,20,0.03)] transition-colors hover:border-[#82BD2F]/60 cursor-pointer"
                     >
                       <div className="flex items-center justify-between gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-[#EEF4FF] border border-[#C7DBFE] flex items-center justify-center text-[#1D4ED8]"><History className="h-5 w-5" /></div>
-                        <span className="rounded-full bg-[#EEF4FF] border border-[#C7DBFE] px-2.5 py-0.5 text-[11px] font-semibold text-[#1D4ED8]">أسرع اختيار</span>
+                        <div className="w-9 h-9 rounded-xl bg-[#F3F5EE] flex items-center justify-center text-[#4C5449] group-hover:bg-[#EDF7DC] group-hover:text-[#5C8D1A] transition-colors"><History className="h-4 w-4" /></div>
+                        <span className="rounded-full bg-[#F3F5EE] px-2.5 py-0.5 text-[11px] font-semibold text-[#5E655C]">أسرع اختيار</span>
                       </div>
                       <h3 className="mt-4 text-base font-bold text-[#141714]">عميل قديم</h3>
                       <p className="mt-1 text-xs text-[#5C635A]">ابحث بالاسم أو الهاتف، حمّل البيانات فورًا، وكمّل الأوردر في ثوانٍ.</p>
@@ -994,10 +994,10 @@ export default function NewOrderDialog({ onCreated, addOrder, editOrder, updateO
                         setCustomerMode('new');
                         setStep('customer');
                       }}
-                      className="group rounded-[20px] border border-[#E5E7DF] bg-white p-5 text-right shadow-[0_2px_12px_rgba(20,23,20,0.03)] transition-all hover:-translate-y-0.5 hover:border-[#82BD2F] hover:shadow-[0_8px_24px_rgba(20,23,20,0.06)] cursor-pointer"
+                      className="group rounded-2xl border border-[#E5E7DF] bg-white p-5 text-right shadow-[0_1px_2px_rgba(20,23,20,0.03)] transition-colors hover:border-[#82BD2F]/60 cursor-pointer"
                     >
                       <div className="flex items-center justify-between gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-[#EDF7DC] border border-[#CBE59E] flex items-center justify-center text-[#3F6610]"><UserPlus className="h-5 w-5" /></div>
+                        <div className="w-9 h-9 rounded-xl bg-[#F3F5EE] flex items-center justify-center text-[#4C5449] group-hover:bg-[#EDF7DC] group-hover:text-[#5C8D1A] transition-colors"><UserPlus className="h-4 w-4" /></div>
                         <span className="rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-2.5 py-0.5 text-[11px] font-semibold text-[#3F6610]">إدخال ذكي</span>
                       </div>
                       <h3 className="mt-4 text-base font-bold text-[#141714]">عميل جديد</h3>
@@ -1040,8 +1040,8 @@ export default function NewOrderDialog({ onCreated, addOrder, editOrder, updateO
                                 type="button"
                                 onClick={() => setCustomerFromRecord(customer)}
                                 className={cn(
-                                  'w-full rounded-2xl border bg-background p-4 text-right transition hover:border-primary hover:shadow-md',
-                                  isSelected && 'border-primary bg-primary/5 shadow-md',
+                                  'w-full rounded-2xl border border-[#E5E7DF] bg-white p-4 text-right transition-colors hover:border-[#82BD2F]/60',
+                                  isSelected && 'border-[#82BD2F] bg-[#EDF7DC]/40',
                                 )}
                               >
                                 <div className="flex items-start justify-between gap-3">
@@ -1205,7 +1205,7 @@ export default function NewOrderDialog({ onCreated, addOrder, editOrder, updateO
                                 setCustomerMode('existing');
                                 setCustomerFromRecord(customer);
                               }}
-                              className="w-full rounded-2xl border bg-background p-4 text-right transition hover:border-primary hover:shadow-md"
+                              className="w-full rounded-2xl border border-[#E5E7DF] bg-white p-4 text-right transition-colors hover:border-[#82BD2F]/60"
                             >
                               <div className="flex items-start justify-between gap-3">
                                 <div>

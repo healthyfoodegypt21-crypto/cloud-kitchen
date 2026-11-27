@@ -348,65 +348,68 @@ export default function Orders({
 
         {/* KPI Row */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 items-stretch">
-          <Card className="p-5 sm:p-6 flex flex-col justify-between">
+          <Card className="p-5 flex flex-col justify-between gap-3">
             <div className="flex items-center justify-between">
-              <p className="text-[13px] font-semibold text-[#5C635A]">عدد الطلبات المعروضة</p>
-              <div className="w-10 h-10 rounded-xl bg-[#F3F5EE] flex items-center justify-center text-[#141714]">
-                <ClipboardList className="w-5 h-5" />
+              <p className="text-[13px] font-semibold text-[#5E655C]">عدد الطلبات المعروضة</p>
+              <div className="w-9 h-9 rounded-xl bg-[#F3F5EE] flex items-center justify-center text-[#4C5449]">
+                <ClipboardList className="w-4 h-4" />
               </div>
             </div>
-            <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">
-              {summary.orderCount.toLocaleString('en-US')}
+            <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
+              {summary.orderCount.toLocaleString('en-US')}{' '}
+              <span className="text-[15px] font-semibold text-[#6E766B] mr-1">طلب</span>
             </p>
           </Card>
 
-          <Card className="p-5 sm:p-6 flex flex-col justify-between">
+          <Card className="p-5 flex flex-col justify-between gap-3">
             <div className="flex items-center justify-between">
-              <p className="text-[13px] font-semibold text-[#5C635A]">إجمالي عدد الوجبات</p>
-              <div className="w-10 h-10 rounded-xl bg-[#F3F5EE] flex items-center justify-center text-[#6FA524]">
-                <CookingPot className="w-5 h-5" />
+              <p className="text-[13px] font-semibold text-[#5E655C]">إجمالي عدد الوجبات</p>
+              <div className="w-9 h-9 rounded-xl bg-[#F3F5EE] flex items-center justify-center text-[#4C5449]">
+                <CookingPot className="w-4 h-4" />
               </div>
             </div>
-            <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">
-              {summary.totalMeals.toLocaleString('en-US')}
+            <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
+              {summary.totalMeals.toLocaleString('en-US')}{' '}
+              <span className="text-[15px] font-semibold text-[#6E766B] mr-1">وجبة</span>
             </p>
           </Card>
 
-          <Card className="p-5 sm:p-6 flex flex-col justify-between bg-[#1B2E16] border-[#4E7D1E] text-white shadow-[0_10px_28px_rgba(27,46,22,0.16)]">
+          <Card className="p-5 flex flex-col justify-between gap-3">
             <div className="flex items-center justify-between">
-              <p className="text-[13px] font-semibold text-[#A7B0A4]">إجمالي المبيعات الصافية</p>
-              <div className="w-10 h-10 rounded-xl bg-[#141714]/60 border border-[#4E7D1E] flex items-center justify-center text-[#96D43B]">
-                <DollarSign className="w-5 h-5" />
+              <p className="text-[13px] font-semibold text-[#5E655C]">إجمالي المبيعات الصافية</p>
+              <div className="w-9 h-9 rounded-xl bg-[#F3F5EE] flex items-center justify-center text-[#4C5449]">
+                <DollarSign className="w-4 h-4" />
               </div>
             </div>
-            <p className="mt-3 text-[28px] leading-tight font-extrabold text-[#96D43B] tabular-nums tracking-tight">
-              {formatEGPCurrency(summary.totalSales)}
+            <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
+              {Math.round(summary.totalSales).toLocaleString('en-US')}{' '}
+              <span className="text-[15px] font-semibold text-[#6E766B] mr-1">ج.م.</span>
             </p>
           </Card>
 
           <Card
             className={cn(
-              'p-5 sm:p-6 flex flex-col justify-between',
-              (statusCounts.delayed || 0) > 0 && 'bg-[#FEF7E6] border-[#F5D08A] border-r-[3px] border-r-[#D97706]',
+              'p-5 flex flex-col justify-between gap-3',
+              (statusCounts.delayed || 0) > 0 && 'bg-[#FFFDF5] border-[#F2D388] border-r-[3px] border-r-[#D97706]',
             )}
           >
             <div className="flex items-center justify-between">
-              <p className={cn('text-[13px] font-semibold', (statusCounts.delayed || 0) > 0 ? 'text-[#9A5B04]' : 'text-[#5C635A]')}>
+              <p className={cn('text-[13px] font-semibold', (statusCounts.delayed || 0) > 0 ? 'text-[#9A5B04]' : 'text-[#5E655C]')}>
                 متأخرة أكثر من 6 ساعات
               </p>
               <div
                 className={cn(
-                  'w-10 h-10 rounded-xl flex items-center justify-center',
+                  'w-9 h-9 rounded-xl flex items-center justify-center',
                   (statusCounts.delayed || 0) > 0
-                    ? 'bg-white/70 border border-[#F5D08A] text-[#9A5B04]'
-                    : 'bg-[#F3F5EE] text-[#5C635A]',
+                    ? 'bg-[#FEF7E6] text-[#9A5B04]'
+                    : 'bg-[#F3F5EE] text-[#4C5449]',
                 )}
               >
-                <AlertTriangle className="w-5 h-5" />
+                <AlertTriangle className="w-4 h-4" />
               </div>
             </div>
-            <div className="mt-3 flex items-end justify-between gap-2">
-              <p className={cn('text-[28px] leading-tight font-extrabold tabular-nums tracking-tight', (statusCounts.delayed || 0) > 0 ? 'text-[#9A5B04]' : 'text-[#141714]')}>
+            <div className="flex items-end justify-between gap-2">
+              <p className={cn('text-[28px] leading-none font-extrabold tabular-nums tracking-tight', (statusCounts.delayed || 0) > 0 ? 'text-[#9A5B04]' : 'text-[#141714]')}>
                 {(statusCounts.delayed || 0).toLocaleString('en-US')}
               </p>
               {(statusCounts.delayed || 0) > 0 && (
@@ -571,7 +574,7 @@ export default function Orders({
                   'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer tabular-nums',
                   filters.status === 'all' && !filters.delayedOnly
                     ? 'bg-[#141714] text-white'
-                    : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F5F6F1] hover:border-[#82BD2F]',
+                    : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F6F7F2] hover:border-[#82BD2F]',
                 )}
               >
                 <span>الكل</span>
@@ -588,8 +591,8 @@ export default function Orders({
                     className={cn(
                       'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer tabular-nums',
                       active
-                        ? 'bg-[#82BD2F] text-white font-bold shadow-xs'
-                        : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F5F6F1] hover:border-[#82BD2F]',
+                        ? 'bg-[#82BD2F] text-white font-bold'
+                        : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F6F7F2] hover:border-[#82BD2F]',
                     )}
                   >
                     <span>{label}</span>
@@ -636,7 +639,7 @@ export default function Orders({
         {loading ? (
           <div className="space-y-3">
             {[1, 2, 3, 4].map((i) => (
-              <Skeleton key={i} className="h-32 w-full rounded-[20px]" />
+              <Skeleton key={i} className="h-32 w-full rounded-2xl" />
             ))}
           </div>
         ) : filtered.length === 0 ? (
@@ -712,7 +715,7 @@ export default function Orders({
                               href={buildOrderLocationUrl(order)}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#DCE0D5] bg-white text-[#5C635A] hover:bg-[#F5F6F1] hover:border-[#82BD2F] hover:text-[#141714] transition-colors"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#DCE0D5] bg-white text-[#5C635A] hover:bg-[#F6F7F2] hover:border-[#82BD2F] hover:text-[#141714] transition-colors"
                               title="فتح الخريطة"
                             >
                               <ExternalLink className="h-3.5 w-3.5" />
@@ -733,7 +736,7 @@ export default function Orders({
               const colOrders = filtered.filter((o) => o.status === colStatus);
               const colTotal = colOrders.reduce((s, o) => s + o.price, 0);
               return (
-                <div key={colStatus} className="rounded-[20px] border border-[#E5E7DF] bg-[#FAFAF7] p-3.5 space-y-2.5">
+                <div key={colStatus} className="rounded-2xl border border-[#E5E7DF] bg-[#FAFAF7] p-3.5 space-y-2.5">
                   <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E5E7DF]">
                     <OrderStatusBadge status={colStatus} />
                     <span className="text-[11px] font-bold text-[#5C635A] tabular-nums">
@@ -750,7 +753,7 @@ export default function Orders({
                         return (
                           <div
                             key={order.id}
-                            className="rounded-2xl border border-[#E5E7DF] bg-white p-3.5 shadow-[0_2px_12px_rgba(20,23,20,0.03)] hover:border-[#CBE59E] transition-all space-y-2"
+                            className="rounded-xl border border-[#E5E7DF] bg-white p-3.5 shadow-[0_1px_2px_rgba(20,23,20,0.03)] hover:border-[#82BD2F]/60 transition-colors space-y-2"
                           >
                             <div className="flex items-start justify-between gap-2">
                               <span className="text-xs font-bold text-[#141714] truncate">{order.customer_name}</span>

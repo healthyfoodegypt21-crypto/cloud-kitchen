@@ -487,8 +487,8 @@ export default function KitchenIngredientsPanel({
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-bold transition-all cursor-pointer',
                 activeScope === 'all'
-                  ? 'border-[#82BD2F] bg-[#82BD2F] text-white shadow-[0_6px_18px_rgba(130,189,47,0.25)]'
-                  : 'border-[#DCE0D5] bg-white text-[#141714] hover:bg-[#F5F6F1] hover:border-[#82BD2F]',
+                  ? 'border-[#82BD2F] bg-[#82BD2F] text-white'
+                  : 'border-[#DCE0D5] bg-white text-[#141714] hover:bg-[#F6F7F2] hover:border-[#82BD2F]',
               )}
             >
               <span>مجمع كل الشركات</span>
@@ -510,10 +510,10 @@ export default function KitchenIngredientsPanel({
                   type="button"
                   onClick={() => setActiveScope(brand.id)}
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-bold transition-all cursor-pointer',
+                    'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-bold transition-colors cursor-pointer',
                     active
-                      ? 'border-[#141714] bg-[#141714] text-white shadow-xs'
-                      : 'border-[#DCE0D5] bg-white text-[#141714] hover:bg-[#F5F6F1] hover:border-[#82BD2F]',
+                      ? 'border-[#141714] bg-[#141714] text-white'
+                      : 'border-[#DCE0D5] bg-white text-[#141714] hover:bg-[#F6F7F2] hover:border-[#82BD2F]',
                   )}
                 >
                   <span>{brand.name}</span>
@@ -680,7 +680,7 @@ export default function KitchenIngredientsPanel({
           </div>
 
           {/* Main Ingredients Calculation Table */}
-          <div className="overflow-x-auto rounded-[20px] border border-[#E5E7DF] bg-white">
+          <div className="overflow-x-auto rounded-2xl border border-[#E5E7DF] bg-white">
             <table className="w-full min-w-[700px] border-collapse text-right text-sm">
               <thead>
                 <tr className="border-b border-[#E5E7DF] bg-[#F7F8F4] text-[12px] font-bold text-[#5C635A]">

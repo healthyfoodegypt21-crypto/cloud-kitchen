@@ -986,7 +986,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
   if (brands.length === 0) {
     return (
       <div className="space-y-5">
-        <Alert variant="destructive" className="rounded-[20px] border-[#F5C2BE] bg-[#FDF0EF] text-[#B42318]">
+        <Alert variant="destructive" className="rounded-2xl border-[#F5C2BE] bg-[#FDF0EF] text-[#B42318]">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>لا توجد براندات متاحة</AlertTitle>
           <AlertDescription>
@@ -1081,7 +1081,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
 
       {/* Local / Demo / Unsynced Alerts */}
       {storageMode === 'local' && fallbackReason && (
-        <Alert className="rounded-[20px] border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6] text-[#9A5B04] [&>svg]:text-[#D97706]">
+        <Alert className="rounded-2xl border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6] text-[#9A5B04] [&>svg]:text-[#D97706]">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>القسم يعمل الآن في وضع محلي مؤقت</AlertTitle>
           <AlertDescription className="space-y-2 text-xs">
@@ -1092,7 +1092,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
       )}
 
       {isDemoMode ? (
-        <Alert className="rounded-[20px] border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6] text-[#9A5B04] [&>svg]:text-[#D97706]">
+        <Alert className="rounded-2xl border-[#F5D08A] border-r-[3px] border-r-[#D97706] bg-[#FEF7E6] text-[#9A5B04] [&>svg]:text-[#D97706]">
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>الوضع التجريبي غير إداري</AlertTitle>
           <AlertDescription className="text-xs">
@@ -1139,8 +1139,8 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                     setSelectedCategory('all');
                   }}
                   className={cn(
-                    'rounded-full border px-4 py-1.5 text-xs font-bold transition-all cursor-pointer',
-                    active ? 'shadow-xs' : 'bg-white text-[#141714] hover:bg-[#F5F6F1]',
+                    'rounded-full border px-4 py-1.5 text-xs font-bold transition-colors cursor-pointer',
+                    active ? '' : 'bg-white text-[#141714] hover:bg-[#F6F7F2]',
                   )}
                   style={{
                     borderColor: active ? brand.color : '#DCE0D5',
@@ -1267,7 +1267,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
               const bPkgsCount = packages.filter((p) => p.brand_id === brand.id).length;
 
               return (
-                <Card key={brand.id} className="p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:border-[#CBE59E] transition-all duration-200">
+                <Card key={brand.id} className="p-5 flex flex-col justify-between hover:border-[#82BD2F]/60 transition-colors">
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
@@ -1346,19 +1346,19 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                 </p>
               </Card>
             ))}
-            <Card className="p-4 flex flex-col justify-between text-center bg-[#1B2E16] border-[#4E7D1E] text-white">
-              <p className="text-[12px] font-semibold text-[#A7B0A4]">الباقات</p>
-              <p className="mt-1.5 text-2xl font-extrabold text-[#96D43B] tabular-nums tracking-tight">
+            <Card className="p-4 flex flex-col justify-between text-center bg-[#FAFAF7] border-[#CBE59E]">
+              <p className="text-[12px] font-semibold text-[#3F6610]">الباقات</p>
+              <p className="mt-1.5 text-2xl font-extrabold text-[#141714] tabular-nums tracking-tight">
                 {filteredPackages.length.toLocaleString('en-US')}
               </p>
-              <p className="text-[11px] text-[#A7B0A4] tabular-nums mt-0.5">
+              <p className="text-[11px] text-[#7F877C] tabular-nums mt-0.5">
                 من {DEMO_EXPECTED_COUNTS.totalPackages.toLocaleString('en-US')}
               </p>
             </Card>
           </div>
 
           {loadError && (
-            <Alert variant="destructive" className="rounded-[20px] border-[#F5C2BE] bg-[#FDF0EF] text-[#B42318]">
+            <Alert variant="destructive" className="rounded-2xl border-[#F5C2BE] bg-[#FDF0EF] text-[#B42318]">
               <AlertCircle className="h-4 w-4" />
               <AlertTitle>{loadError.title}</AlertTitle>
               <AlertDescription className="space-y-3 text-xs">
@@ -1421,7 +1421,7 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
                       'px-3 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer',
                       selectedCategory === cName
                         ? 'bg-[#82BD2F] text-white'
-                        : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F5F6F1] hover:border-[#82BD2F]',
+                        : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F6F7F2] hover:border-[#82BD2F]',
                     )}
                   >
                     {cName}
@@ -1433,31 +1433,31 @@ export default function MenuPackages({ brands, brandsLoading = false, orders = [
 
           {/* Summary KPIs */}
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 items-stretch">
-            <Card className="p-5 sm:p-6 flex flex-col justify-between">
-              <p className="text-[13px] font-semibold text-[#5C635A]">الوجبات بعد الفلترة</p>
-              <p className="mt-2 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">
+            <Card className="p-5 flex flex-col justify-between gap-3">
+              <p className="text-[13px] font-semibold text-[#5E655C]">الوجبات بعد الفلترة</p>
+              <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
                 {catalogInsights.mealCount.toLocaleString('en-US')}
               </p>
             </Card>
-            <Card className="p-5 sm:p-6 flex flex-col justify-between">
-              <p className="text-[13px] font-semibold text-[#5C635A]">الباقات بعد الفلترة</p>
-              <p className="mt-2 text-[28px] leading-tight font-extrabold text-[#141714] tabular-nums tracking-tight">
+            <Card className="p-5 flex flex-col justify-between gap-3">
+              <p className="text-[13px] font-semibold text-[#5E655C]">الباقات بعد الفلترة</p>
+              <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
                 {catalogInsights.packageCount.toLocaleString('en-US')}
               </p>
             </Card>
-            <Card className="p-5 sm:p-6 flex flex-col justify-between bg-[#1B2E16] border-[#4E7D1E] text-white">
-              <p className="text-[13px] font-semibold text-[#A7B0A4]">متوسط سعر الباقة</p>
-              <p className="mt-2 text-[28px] leading-tight font-extrabold text-[#96D43B] tabular-nums tracking-tight">
+            <Card className="p-5 flex flex-col justify-between gap-3">
+              <p className="text-[13px] font-semibold text-[#5E655C]">متوسط سعر الباقة</p>
+              <p className="text-[28px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
                 {catalogInsights.packageCount === 0
                   ? 'غير متاح'
                   : formatEGPCurrency(catalogInsights.averagePackagePrice)}
               </p>
             </Card>
-            <Card className="p-5 sm:p-6 flex flex-col justify-between">
-              <div className="flex items-center gap-1.5 text-[13px] font-semibold text-[#5C635A]">
-                <Sparkles className="h-4 w-4 text-[#6FA524]" /> متوسط القيم الغذائية
+            <Card className="p-5 flex flex-col justify-between gap-3">
+              <div className="flex items-center gap-1.5 text-[13px] font-semibold text-[#5E655C]">
+                <Sparkles className="h-4 w-4 text-[#5C8D1A]" /> متوسط القيم الغذائية
               </div>
-              <p className="mt-2 text-base font-extrabold text-[#141714] tabular-nums tracking-tight">
+              <p className="text-base font-extrabold text-[#141714] tabular-nums tracking-tight">
                 {catalogInsights.averageProtein}g Protein · {catalogInsights.averageCalories} kcal
               </p>
             </Card>

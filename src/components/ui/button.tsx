@@ -10,13 +10,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[#82BD2F] text-white font-bold shadow-[0_6px_18px_rgba(130,189,47,0.28)] hover:bg-[#6FA524] active:bg-[#5E8E1D]",
+          "bg-[#82BD2F] text-white font-bold hover:bg-[#6FA524] active:bg-[#5E8E1D]",
         dark:
           "bg-[#141714] text-white font-semibold hover:bg-[#262C26]",
         destructive:
           "bg-[#FDF0EF] text-[#B42318] border border-[#F5C2BE] hover:bg-[#B42318] hover:text-white hover:border-[#B42318]",
         outline:
-          "border border-[#DCE0D5] bg-white text-[#141714] hover:bg-[#F5F6F1] hover:border-[#82BD2F] hover:text-[#141714]",
+          "border border-[#DCE0D5] bg-white text-[#141714] hover:bg-[#F6F7F2] hover:border-[#82BD2F] hover:text-[#141714]",
         secondary:
           "bg-[#141714] text-white font-semibold hover:bg-[#262C26]",
         ghost:
@@ -25,9 +25,9 @@ const buttonVariants = cva(
           "text-[#6FA524] underline-offset-4 hover:underline active:scale-100",
       },
       size: {
-        default: "h-[42px] px-[22px] py-2",
+        default: "h-10 px-5 py-2",
         sm: "h-9 rounded-full px-4 text-xs",
-        lg: "h-12 rounded-full px-7 text-base",
+        lg: "h-11 rounded-full px-6 text-[15px]",
         icon: "h-10 w-10 rounded-full p-0",
       },
     },

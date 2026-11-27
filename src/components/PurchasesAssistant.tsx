@@ -13,16 +13,16 @@ export default function PurchasesAssistant({ displayName, onStartImport }: Props
   return (
     <section
       dir="rtl"
-      className="rounded-[20px] border border-[#303730] bg-[#141714] p-5 text-white shadow-[0_12px_28px_rgba(20,23,20,0.12)]"
+      className="rounded-2xl border border-[#262C26] bg-[#141714] p-5 text-white"
       aria-labelledby="purchases-assistant-title"
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-3 min-w-0">
-          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-[#4E7D1E] bg-[#1B2E16] flex items-center justify-center">
+          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-white/[0.1] bg-white/[0.05] flex items-center justify-center">
             <img
               src="/images/allie-purchases.png"
               alt="Allie"
-              className="h-10 w-10 object-contain"
+              className="h-9 w-9 object-contain"
             />
           </div>
           <div className="min-w-0">
@@ -30,7 +30,7 @@ export default function PurchasesAssistant({ displayName, onStartImport }: Props
               <h2 id="purchases-assistant-title" className="text-sm font-extrabold text-white">
                 {displayName ? `أهلًا ${displayName} — استيراد ذكي عبر Allie` : 'استيراد الفواتير الذكي عبر Allie'}
               </h2>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#1B2E16] border border-[#4E7D1E] px-2.5 py-0.5 text-[11px] font-bold text-[#96D43B]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.06] border border-white/[0.1] px-2.5 py-0.5 text-[11px] font-bold text-[#96D43B]">
                 <Sparkles className="h-3 w-3" />
                 تحليل تلقائي + كشف تغيّر الأسعار
               </span>
