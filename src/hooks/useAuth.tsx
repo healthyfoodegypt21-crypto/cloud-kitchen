@@ -4,6 +4,7 @@ import type { User, Session } from '@supabase/supabase-js';
 import type { Database } from '@/integrations/supabase/types';
 import { isSupabaseNetworkError, isSupabaseUnavailable, markSupabaseAvailable, markSupabaseUnavailable } from '@/integrationssupabase/runtime';
 import { useSupabaseRealtimeRefresh } from '@/hooks/useSupabaseRealtimeRefresh';
+import { resetOrdersSummaryMetrics } from '@/lib/ordersSummaryStore';
 
 type AppRole = string;
 type AuthMode = 'session' | 'demo';
@@ -24,6 +25,7 @@ type CachedSessionAuthState = {
   role: AppRole | null;
   displayName: string;
   pagePermissions: string[];
+  brandIds: string[];
 };
 
 function readLocalDemoAuthState(): LocalDemoAuthState | null {
@@ -56,7 +58,12 @@ function readCachedSessionAuthState(userId: string): CachedSessionAuthState | nu
     }
 
     const parsed = JSON.parse(rawValue) as Partial<CachedSessionAuthState>;
-    if (!parsed || parsed.userId !== userId || typeof parsed.displayName !== 'string' || !Array.isArray(parsed.pagePermissions)) {
+    if (
+      !parsed ||
+      parsed.userId !== userId ||
+      typeof parsed.displayName !== 'string' ||
+      !Array.isArray(parsed.pagePermissions)
+    ) {
       return null;
     }
 
@@ -65,6 +72,9 @@ function readCachedSessionAuthState(userId: string): CachedSessionAuthState | nu
       role: typeof parsed.role === 'string' ? parsed.role : null,
       displayName: parsed.displayName,
       pagePermissions: parsed.pagePermissions.filter((page): page is string => typeof page === 'string'),
+      brandIds: Array.isArray(parsed.brandIds)
+        ? parsed.brandIds.filter((brandId): brandId is string => typeof brandId === 'string')
+        : [],
     };
   } catch {
     return null;
@@ -113,6 +123,7 @@ interface AuthState {
   role: AppRole | null;
   displayName: string;
   pagePermissions: string[];
+  brandIds: string[];
   authMode: AuthMode;
   isDemoMode: boolean;
   loading: boolean;
@@ -123,12 +134,19 @@ interface AuthState {
 
 const AuthContext = createContext<AuthState | undefined>(undefined);
 
+export function isBrandScopedUser(
+  auth: { role?: string | null; isDemoMode?: boolean } | null | undefined,
+): boolean {
+  return Boolean(auth && !auth.isDemoMode && auth.role && auth.role !== 'owner');
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [role, setRole] = useState<AppRole | null>(null);
   const [displayName, setDisplayName] = useState('');
   const [pagePermissions, setPagePermissions] = useState<string[]>([]);
+  const [brandIds, setBrandIds] = useState<string[]>([]);
   const [authMode, setAuthMode] = useState<AuthMode>('session');
   const [loading, setLoading] = useState(true);
 
@@ -144,6 +162,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setRole(demoState.role);
     setDisplayName(demoState.displayName);
     setPagePermissions([]);
+    setBrandIds([]);
     setAuthMode('demo');
     return true;
   };
@@ -152,30 +171,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setRole(cachedState.role);
     setDisplayName(cachedState.displayName);
     setPagePermissions(cachedState.pagePermissions);
+    setBrandIds(cachedState.brandIds);
     setAuthMode('session');
   };
 
   const fetchUserData = useCallback(async (userId: string) => {
     try {
-      const [roleRes, profileRes, pagePermissionsRes] = await withTimeout(
+      const [roleRes, profileRes, pagePermissionsRes, brandAccessRes] = await withTimeout(
         Promise.all([
           supabase.rpc('get_user_role', { _user_id: userId }),
           supabase.from('profiles').select('display_name').eq('id', userId).single(),
           supabase.from('user_page_permissions').select('page').eq('user_id', userId),
+          supabase.from('user_brand_access').select('brand_id').eq('user_id', userId),
         ]),
         AUTH_HYDRATION_TIMEOUT_MS,
         'Auth user data hydration timed out',
       );
 
-      if (isSupabaseNetworkError(roleRes.error) || isSupabaseNetworkError(profileRes.error) || isSupabaseNetworkError(pagePermissionsRes.error)) {
+      if (
+        isSupabaseNetworkError(roleRes.error) ||
+        isSupabaseNetworkError(profileRes.error) ||
+        isSupabaseNetworkError(pagePermissionsRes.error) ||
+        isSupabaseNetworkError(brandAccessRes.error)
+      ) {
         markSupabaseUnavailable();
         setRole(null);
         setDisplayName('');
         setPagePermissions([]);
+        setBrandIds([]);
         return;
       }
 
-      if (!roleRes.error && !profileRes.error && !pagePermissionsRes.error) {
+      if (!roleRes.error && !profileRes.error && !pagePermissionsRes.error && !brandAccessRes.error) {
         markSupabaseAvailable();
         setAuthMode('session');
       }
@@ -183,15 +210,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const nextRole = roleRes.data ?? null;
       const nextDisplayName = profileRes.data?.display_name ?? '';
       const nextPagePermissions = (pagePermissionsRes.data ?? []).map((item) => item.page);
+      const nextBrandIds = (brandAccessRes.data ?? [])
+        .map((item) => item.brand_id)
+        .filter((brandId): brandId is string => typeof brandId === 'string');
 
       setRole(nextRole);
       setDisplayName(nextDisplayName);
       setPagePermissions(nextPagePermissions);
+      setBrandIds(nextBrandIds);
       writeCachedSessionAuthState({
         userId,
         role: nextRole,
         displayName: nextDisplayName,
         pagePermissions: nextPagePermissions,
+        brandIds: nextBrandIds,
       });
     } catch (error) {
       if (isSupabaseNetworkError(error as { message?: string })) {
@@ -230,9 +262,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             }
           } else {
             clearCachedSessionAuthState();
+            resetOrdersSummaryMetrics();
             setRole(null);
             setDisplayName('');
             setPagePermissions([]);
+            setBrandIds([]);
             setAuthMode('session');
           }
         } finally {
@@ -272,6 +306,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setRole(null);
       setDisplayName('');
       setPagePermissions([]);
+      setBrandIds([]);
       clearCachedSessionAuthState();
       setAuthMode('session');
       setLoading(false);
@@ -335,19 +370,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     sessionStorage.removeItem(LOCAL_DEMO_AUTH_KEY);
     clearCachedSessionAuthState();
+    resetOrdersSummaryMetrics();
     setUser(null);
     setSession(null);
     setRole(null);
     setDisplayName('');
     setPagePermissions([]);
+    setBrandIds([]);
     setAuthMode('session');
   };
 
   return (
-    <AuthContext.Provider value={{ user, session, role, displayName, pagePermissions, authMode, isDemoMode: authMode === 'demo', loading, signIn, signInAsLocalDemo, signOut }}>
+    <AuthContext.Provider value={{ user, session, role, displayName, pagePermissions, brandIds, authMode, isDemoMode: authMode === 'demo', loading, signIn, signInAsLocalDemo, signOut }}>
       {children}
     </AuthContext.Provider>
   );
+}
+
+export function useOptionalAuth() {
+  return useContext(AuthContext);
 }
 
 export function useAuth() {

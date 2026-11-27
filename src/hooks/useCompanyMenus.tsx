@@ -5,6 +5,8 @@ import type { Database } from '@/integrationssupabase/types';
 import { isSupabaseNetworkError, isSupabaseUnavailable, markSupabaseAvailable, markSupabaseUnavailable } from '@/integrationssupabase/runtime';
 import { useSupabaseReconnect } from '@/hooks/useSupabaseReconnect';
 import { useSupabaseRealtimeRefresh } from '@/hooks/useSupabaseRealtimeRefresh';
+import { isBrandScopedUser, useOptionalAuthState } from '@/lib/brandScope';
+import { useBrands } from '@/hooks/useBrands';
 import { compactWhitespace } from '@/lib/utils';
 import { asSupabaseLooseClient } from '@/lib/supabaseLoose';
 import {
@@ -92,11 +94,40 @@ function mapMeal(row: MealRow, ingredients: MenuMealIngredientLink[]): MenuCompa
 }
 
 export function useCompanyMenus() {
-  const [companies, setCompanies] = useState<MenuCompany[]>([]);
-  const [categories, setCategories] = useState<MenuCompanyCategory[]>([]);
-  const [ingredients, setIngredients] = useState<MenuIngredient[]>([]);
-  const [meals, setMeals] = useState<MenuCompanyMeal[]>([]);
+  const auth = useOptionalAuthState();
+  const { brands } = useBrands();
+  const [rawCompanies, setCompanies] = useState<MenuCompany[]>([]);
+  const [rawCategories, setCategories] = useState<MenuCompanyCategory[]>([]);
+  const [rawIngredients, setIngredients] = useState<MenuIngredient[]>([]);
+  const [rawMeals, setMeals] = useState<MenuCompanyMeal[]>([]);
   const [loading, setLoading] = useState(true);
+
+  const companies = useMemo(() => {
+    if (!isBrandScopedUser(auth)) return rawCompanies;
+    const allowedIds = new Set(auth?.brandIds ?? []);
+    const allowedNames = new Set(brands.map((b) => compactWhitespace(b.name).toLowerCase()));
+    return rawCompanies.filter((company) => {
+      if (company.brand_id) return allowedIds.has(company.brand_id);
+      return allowedNames.has(compactWhitespace(company.name).toLowerCase());
+    });
+  }, [auth, brands, rawCompanies]);
+
+  const visibleCompanyIds = useMemo(() => new Set(companies.map((c) => c.id)), [companies]);
+
+  const categories = useMemo(
+    () => (isBrandScopedUser(auth) ? rawCategories.filter((c) => visibleCompanyIds.has(c.company_id)) : rawCategories),
+    [auth, rawCategories, visibleCompanyIds],
+  );
+
+  const ingredients = useMemo(
+    () => (isBrandScopedUser(auth) ? rawIngredients.filter((i) => visibleCompanyIds.has(i.company_id)) : rawIngredients),
+    [auth, rawIngredients, visibleCompanyIds],
+  );
+
+  const meals = useMemo(
+    () => (isBrandScopedUser(auth) ? rawMeals.filter((m) => visibleCompanyIds.has(m.company_id)) : rawMeals),
+    [auth, rawMeals, visibleCompanyIds],
+  );
 
   const refresh = useCallback(async () => {
     if (isSupabaseUnavailable()) {

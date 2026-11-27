@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import type { Database } from '@/integrationssupabase/types';
 import { isSupabaseNetworkError, isSupabaseUnavailable, markSupabaseAvailable, markSupabaseUnavailable } from '@/integrationssupabase/runtime';
 import { useSupabaseReconnect } from '@/hooks/useSupabaseReconnect';
 import { useSupabaseRealtimeRefresh } from '@/hooks/useSupabaseRealtimeRefresh';
+import { isBrandScopedUser, useOptionalAuthState } from '@/lib/brandScope';
 import { getLocalDemoOrders } from '@/lib/demoOrders';
 import { Customer, CustomerUpsertInput } from '@/types/customer';
 import { compactWhitespace, extractLegacyOrderMetadata, normalizePhone, parseDetailedAddress } from '@/lib/utils';
@@ -153,9 +154,19 @@ function buildCustomersFromLocalOrders() {
 }
 
 export function useCustomers() {
-  const [customers, setCustomers] = useState<Customer[]>([]);
+  const auth = useOptionalAuthState();
+  const [rawCustomers, setCustomers] = useState<Customer[]>([]);
   const [loading, setLoading] = useState(true);
   const [storageMode, setStorageMode] = useState<CustomerStorageMode>('orders');
+  const brandAccessKey = (auth?.brandIds ?? []).join(',');
+
+  const customers = useMemo(() => {
+    if (!isBrandScopedUser(auth)) {
+      return rawCustomers;
+    }
+    const allowedIds = new Set(auth?.brandIds ?? []);
+    return rawCustomers.filter((customer) => Boolean(customer.brand_id && allowedIds.has(customer.brand_id)));
+  }, [auth, rawCustomers]);
 
   const loadFromOrders = useCallback(async () => {
     if (isSupabaseUnavailable()) {
@@ -246,7 +257,7 @@ export function useCustomers() {
 
   useEffect(() => {
     void refresh();
-  }, [refresh]);
+  }, [refresh, auth?.user?.id, brandAccessKey]);
 
   useSupabaseReconnect(() => {
     void refresh();

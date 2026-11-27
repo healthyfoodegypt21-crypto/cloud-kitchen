@@ -111,18 +111,26 @@ export function AppLayoutHeaderPortal({ children }: { children: React.ReactNode 
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
-  const { user, role, displayName, signOut, isDemoMode, pagePermissions } = useAuth();
+  const { user, role, displayName, signOut, isDemoMode, pagePermissions, brandIds = [] } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [headerActionsSlot, setHeaderActionsSlot] = useState<HTMLDivElement | null>(null);
 
   const { activeOrdersCount, hydrated } = useOrdersSummaryState();
+  const brandAccessKey = brandIds.join(',');
 
   useEffect(() => {
-    if (!user || hydrated) {
+    if (!user) {
       return;
     }
-    void import('@/hooks/useOrders').then((mod) => mod.hydrateOrdersSummaryMetrics());
-  }, [user, hydrated]);
+    void import('@/hooks/useOrders').then((mod) =>
+      mod.hydrateOrdersSummaryMetrics({
+        role,
+        brandIds,
+        isDemoMode,
+        force: !hydrated,
+      }),
+    );
+  }, [user, hydrated, role, brandAccessKey, isDemoMode, brandIds]);
 
   const visibleGroups = useMemo(() => {
     if (role === 'delivery') {

@@ -19,6 +19,15 @@ export function getOrdersSummaryMetrics() {
   return sharedOrdersMetrics;
 }
 
+export function resetOrdersSummaryMetrics() {
+  sharedOrdersMetrics = {
+    activeOrdersCount: 0,
+    monthOrderCount: 0,
+    hydrated: false,
+  };
+  ordersMetricsListeners.forEach((listener) => listener());
+}
+
 export function publishOrdersSummaryMetrics(list: Array<Pick<Order, 'status' | 'created_at'>>) {
   const month = new Date().toISOString().slice(0, 7);
   const activeOrdersCount = list.filter((order) => !['delivered', 'cancelled'].includes(order.status)).length;

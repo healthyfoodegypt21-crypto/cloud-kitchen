@@ -15,6 +15,7 @@ import KitchenReportPrintSheet from '@/components/KitchenReportPrintSheet';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useAuth } from '@/hooks/useAuth';
+import { isBrandScopedUser } from '@/lib/brandScope';
 import { Brand } from '@/hooks/useBrands';
 import { hasCompleteDemoOrders } from '@/lib/demoOrders';
 import {
@@ -59,7 +60,10 @@ export default function Kitchen({
   catalogLoading,
   seedDemoOrders,
 }: Props) {
-  const { role } = useAuth();
+  const auth = useAuth();
+  const { role } = auth;
+  const isScoped = isBrandScopedUser(auth);
+  const singleBrand = isScoped && brands.length === 1 ? brands[0] : null;
   const [activeSubTab, setActiveSubTab] = useState<KitchenSubTab>('prep');
   const [selectedDate, setSelectedDate] = useState(getTodayDateValue());
   const [selectedBrandId, setSelectedBrandId] = useState('all');
@@ -72,6 +76,14 @@ export default function Kitchen({
     () => loadCustomPortionWeights(),
   );
   const hasAttemptedAutoSeedRef = useRef(false);
+  const effectiveBrandId = singleBrand ? singleBrand.id : selectedBrandId;
+  const effectiveAssemblyFilter = singleBrand ? singleBrand.id : assemblyCompanyFilter;
+
+  const scopedOrders = useMemo(() => {
+    if (!isScoped) return orders;
+    const allowedIds = new Set(brands.map((b) => b.id));
+    return orders.filter((order) => Boolean(order.brand_id && allowedIds.has(order.brand_id)));
+  }, [brands, isScoped, orders]);
 
   const handleSaveCustomPortionWeights = (next: CustomPortionWeightsMap) => {
     setCustomPortionWeights(next);
@@ -93,13 +105,13 @@ export default function Kitchen({
   }, [brands, orders, ordersLoading, role, seedDemoOrders]);
 
   const summary = useMemo(() => aggregateKitchenOrders({
-    orders,
+    orders: scopedOrders,
     brands,
     meals,
     packages,
     date: selectedDate,
-    brandId: selectedBrandId,
-  }), [brands, meals, orders, packages, selectedBrandId, selectedDate]);
+    brandId: effectiveBrandId,
+  }), [brands, effectiveBrandId, meals, scopedOrders, packages, selectedDate]);
 
   const groupedCategories = useMemo(() => {
     return summary.brands.map((brandSummary) => {
@@ -127,22 +139,22 @@ export default function Kitchen({
   const weekdayLabel = getArabicWeekday(selectedDate);
   const formattedDate = formatArabicDate(selectedDate);
   const loading = brandsLoading || ordersLoading || catalogLoading;
-  const selectedBrandName = selectedBrandId === 'all'
+  const selectedBrandName = effectiveBrandId === 'all'
     ? 'كل الشركات'
-    : (brands.find(brand => brand.id === selectedBrandId)?.name ?? 'براند');
+    : (brands.find(brand => brand.id === effectiveBrandId)?.name ?? 'براند');
   const stickers = useMemo(() => buildKitchenStickers(summary, meals), [summary, meals]);
-  const dailyMealAggregation = useMemo(() => aggregateDailyMealsByBrand({ orders, brands, meals, packages, date: selectedDate }), [brands, meals, orders, packages, selectedDate]);
+  const dailyMealAggregation = useMemo(() => aggregateDailyMealsByBrand({ orders: scopedOrders, brands, meals, packages, date: selectedDate }), [brands, meals, scopedOrders, packages, selectedDate]);
   const ingredientsReport = useMemo(
     () =>
       aggregateKitchenIngredients({
-        orders,
+        orders: scopedOrders,
         brands,
         meals,
         packages,
         date: selectedDate,
         customPortionWeights,
       }),
-    [brands, customPortionWeights, meals, orders, packages, selectedDate],
+    [brands, customPortionWeights, meals, scopedOrders, packages, selectedDate],
   );
   const cookedDailyRows = useMemo(() => dailyMealAggregation.rows.filter(row => row.category !== 'frozen'), [dailyMealAggregation.rows]);
   const frozenDailyRows = useMemo(() => dailyMealAggregation.rows.filter(row => row.category === 'frozen'), [dailyMealAggregation.rows]);
@@ -152,15 +164,15 @@ export default function Kitchen({
   const assemblyReport = useMemo(
     () =>
       buildKitchenOrderAssemblyReport({
-        orders,
+        orders: scopedOrders,
         brands,
         meals,
         packages,
         date: selectedDate,
-        companyFilter: assemblyCompanyFilter,
+        companyFilter: effectiveAssemblyFilter,
         searchQuery: assemblySearchQuery,
       }),
-    [assemblyCompanyFilter, assemblySearchQuery, brands, meals, orders, packages, selectedDate],
+    [effectiveAssemblyFilter, assemblySearchQuery, brands, meals, scopedOrders, packages, selectedDate],
   );
 
   const companiesToPrintForAssembly = useMemo(() => {
@@ -213,7 +225,7 @@ export default function Kitchen({
                 size="sm"
                 className="gap-1.5 text-xs font-semibold"
                 onClick={() => {
-                  setIngredientsPrintScope(selectedBrandId);
+                  setIngredientsPrintScope(effectiveBrandId);
                   setPrintMode('ingredients');
                 }}
                 disabled={ingredientsReport.combined.items.length === 0}
@@ -300,15 +312,22 @@ export default function Kitchen({
           </div>
           <div className="grid gap-1.5">
             <label className="text-xs font-semibold text-[#5C635A]">البراند</label>
-            <Select value={selectedBrandId} onValueChange={setSelectedBrandId}>
-              <SelectTrigger className="h-11 text-xs"><SelectValue placeholder="كل البراندات" /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">كل البراندات</SelectItem>
-                {brands.map(brand => (
-                  <SelectItem key={brand.id} value={brand.id}>{brand.name}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            {singleBrand ? (
+              <div className="flex h-11 items-center gap-2 rounded-xl border border-[#E5E7DF] bg-[#FAFAF7] px-3.5 text-xs font-bold text-[#141714]">
+                <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: singleBrand.color }} />
+                <span className="truncate">{singleBrand.name}</span>
+              </div>
+            ) : (
+              <Select value={effectiveBrandId} onValueChange={setSelectedBrandId}>
+                <SelectTrigger className="h-11 text-xs"><SelectValue placeholder={isScoped ? 'كل العلامات المصرح بها' : 'كل البراندات'} /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">{isScoped ? 'كل العلامات المصرح بها' : 'كل البراندات'}</SelectItem>
+                  {brands.map(brand => (
+                    <SelectItem key={brand.id} value={brand.id}>{brand.name}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
           </div>
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-3 py-1.5 text-[11px] font-bold text-[#3F6610]">
@@ -367,7 +386,7 @@ export default function Kitchen({
       {!loading && (
         <KitchenIngredientsPanel
           report={ingredientsReport}
-          selectedBrandFilter={selectedBrandId}
+          selectedBrandFilter={effectiveBrandId}
           dateLabel={formattedDate}
           customPortionWeights={customPortionWeights}
           onSaveCustomPortionWeights={handleSaveCustomPortionWeights}
@@ -651,7 +670,7 @@ export default function Kitchen({
           <KitchenOrderAssemblyTab
             selectedDate={selectedDate}
             onSelectedDateChange={setSelectedDate}
-            selectedCompanyFilter={assemblyCompanyFilter}
+            selectedCompanyFilter={effectiveAssemblyFilter}
             onSelectedCompanyFilterChange={setAssemblyCompanyFilter}
             searchQuery={assemblySearchQuery}
             onSearchQueryChange={setAssemblySearchQuery}

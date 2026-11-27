@@ -7,6 +7,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import InvoicePrintSheet from '@/components/InvoicePrintSheet';
 import { AppLayoutHeaderPortal } from '@/components/AppLayout';
 import { useAuth } from '@/hooks/useAuth';
+import { isBrandScopedUser } from '@/lib/brandScope';
 import { hasCompleteDemoOrders } from '@/lib/demoOrders';
 import { getOrderMealCount, getOrdersMealCount } from '@/lib/orderMeals';
 import { Meal, PackagePlan } from '@/types/menu';
@@ -152,7 +153,10 @@ export default function Orders({
   meals,
   packages,
 }: Props) {
-  const { role } = useAuth();
+  const auth = useAuth();
+  const { role } = auth;
+  const isScoped = isBrandScopedUser(auth);
+  const singleBrand = brands.length === 1 && isScoped ? brands[0] : null;
   const [filters, setFilters] = useState<FilterState>(() => createDefaultFilters());
   const [viewMode, setViewMode] = useState<OrdersViewMode>('cards');
   const [visibleLimit, setVisibleLimit] = useState(PAGE_CHUNK);
@@ -161,6 +165,7 @@ export default function Orders({
   const [bulkUpdating, setBulkUpdating] = useState(false);
   const hasAttemptedAutoSeedRef = useRef(false);
   const now = Date.now();
+  const effectiveBrandId = singleBrand ? singleBrand.id : filters.brandId;
 
   const updateFilter = <K extends keyof FilterState>(key: K, value: FilterState[K]) => {
     setVisibleLimit(PAGE_CHUNK);
@@ -218,8 +223,11 @@ export default function Orders({
   const baseScopedOrders = useMemo(() => {
     let list = orders;
 
-    if (filters.brandId !== 'all') {
-      list = list.filter((order) => order.brand_id === filters.brandId);
+    if (isScoped) {
+      list = list.filter((order) => Boolean(order.brand_id && brandById.has(order.brand_id)));
+    }
+    if (effectiveBrandId !== 'all') {
+      list = list.filter((order) => order.brand_id === effectiveBrandId);
     }
     if (filters.startDate) {
       list = list.filter((order) => getOrderFilterDate(order) >= filters.startDate);
@@ -240,7 +248,7 @@ export default function Orders({
     }
 
     return list;
-  }, [orders, filters.brandId, filters.startDate, filters.endDate, filters.search]);
+  }, [orders, isScoped, brandById, effectiveBrandId, filters.startDate, filters.endDate, filters.search]);
 
   const statusCounts = useMemo(() => {
     const counts: Record<string, number> = { all: baseScopedOrders.length };
@@ -535,19 +543,26 @@ export default function Orders({
                 className="pr-9 h-11 text-xs tabular-nums"
               />
             </div>
-            <Select value={filters.brandId} onValueChange={(value) => updateFilter('brandId', value)}>
-              <SelectTrigger className="h-11 text-xs">
-                <SelectValue placeholder="كل العلامات" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">كل العلامات</SelectItem>
-                {brands.map((brand) => (
-                  <SelectItem key={brand.id} value={brand.id}>
-                    {brand.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            {singleBrand ? (
+              <div className="flex h-11 items-center gap-2 rounded-xl border border-[#E5E7DF] bg-[#FAFAF7] px-3.5 text-xs font-bold text-[#141714]">
+                <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: singleBrand.color }} />
+                <span className="truncate">{singleBrand.name}</span>
+              </div>
+            ) : (
+              <Select value={effectiveBrandId} onValueChange={(value) => updateFilter('brandId', value)}>
+                <SelectTrigger className="h-11 text-xs">
+                  <SelectValue placeholder={isScoped ? 'كل العلامات المصرح بها' : 'كل العلامات'} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">{isScoped ? 'كل العلامات المصرح بها' : 'كل العلامات'}</SelectItem>
+                  {brands.map((brand) => (
+                    <SelectItem key={brand.id} value={brand.id}>
+                      {brand.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
             <Select value={filters.status} onValueChange={(value) => updateFilter('status', value)}>
               <SelectTrigger className="h-11 text-xs">
                 <SelectValue placeholder="كل الحالات" />

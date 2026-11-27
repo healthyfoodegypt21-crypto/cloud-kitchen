@@ -1,8 +1,9 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { isSupabaseNetworkError, isSupabaseUnavailable, markSupabaseAvailable, markSupabaseUnavailable } from '@/integrationssupabase/runtime';
 import { useSupabaseReconnect } from '@/hooks/useSupabaseReconnect';
 import { useSupabaseRealtimeRefresh } from '@/hooks/useSupabaseRealtimeRefresh';
+import { isBrandScopedUser, useOptionalAuthState } from '@/lib/brandScope';
 
 export interface Brand {
   id: string;
@@ -28,12 +29,14 @@ function isAbortLockError(error: { message?: string } | null | undefined): boole
 }
 
 export function useBrands() {
-  const [brands, setBrands] = useState<Brand[]>([]);
+  const auth = useOptionalAuthState();
+  const [rawBrands, setRawBrands] = useState<Brand[]>([]);
   const [loading, setLoading] = useState(true);
+  const brandAccessKey = (auth?.brandIds ?? []).join(',');
 
   const fetchBrands = useCallback(async () => {
     if (isSupabaseUnavailable()) {
-      setBrands(LOCAL_DEMO_BRANDS);
+      setRawBrands(LOCAL_DEMO_BRANDS);
       setLoading(false);
       return;
     }
@@ -50,33 +53,46 @@ export function useBrands() {
     if (error) {
       if (isSupabaseNetworkError(error)) {
         markSupabaseUnavailable();
-        setBrands(LOCAL_DEMO_BRANDS);
+        setRawBrands(LOCAL_DEMO_BRANDS);
       } else {
         console.error(error);
-        setBrands((prev) => (prev.length > 0 ? prev : LOCAL_DEMO_BRANDS));
+        setRawBrands((prev) => (prev.length > 0 ? prev : LOCAL_DEMO_BRANDS));
       }
       setLoading(false);
       return;
     }
 
     markSupabaseAvailable();
-    setBrands((data ?? []) as Brand[]);
+    setRawBrands((data ?? []) as Brand[]);
     setLoading(false);
   }, []);
 
   useEffect(() => {
     void fetchBrands();
-  }, [fetchBrands]);
+  }, [fetchBrands, auth?.user?.id, brandAccessKey]);
 
   useSupabaseReconnect(() => {
     void fetchBrands();
   });
 
   useSupabaseRealtimeRefresh({
-    channelName: 'brands-realtime',
-    tables: [{ table: 'brands' }],
+    channelName: `brands-realtime-${auth?.user?.id ?? 'anon'}`,
+    tables: auth?.user?.id
+      ? [
+          { table: 'brands' },
+          { table: 'user_brand_access', filter: `user_id=eq.${auth.user.id}` },
+        ]
+      : [{ table: 'brands' }],
     onRefresh: fetchBrands,
   });
 
-  return { brands, loading, refresh: fetchBrands };
+  const brands = useMemo(() => {
+    if (!isBrandScopedUser(auth)) {
+      return rawBrands;
+    }
+    const allowedIds = new Set(auth?.brandIds ?? []);
+    return rawBrands.filter((brand) => allowedIds.has(brand.id));
+  }, [auth, rawBrands]);
+
+  return { brands, loading: loading || Boolean(auth?.loading), refresh: fetchBrands };
 }

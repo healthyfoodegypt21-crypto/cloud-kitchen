@@ -32,6 +32,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { AppLayoutHeaderPortal } from '@/components/AppLayout';
 import CustomerProfileDrawer from '@/components/customers/CustomerProfileDrawer';
+import { isBrandScopedUser, useOptionalAuthState } from '@/lib/brandScope';
 import type { Brand } from '@/hooks/useBrands';
 import {
   buildSmartWhatsAppMessage,
@@ -83,12 +84,16 @@ export default function Customers({
   packages = [],
   onUpdateCustomer,
 }: Props) {
+  const auth = useOptionalAuthState();
+  const isScoped = isBrandScopedUser(auth);
+  const singleBrand = isScoped && brands.length === 1 ? brands[0] : null;
   const [search, setSearch] = useState('');
   const [brandFilter, setBrandFilter] = useState<string>('all');
   const [sortBy, setSortBy] = useState<SortOption>('order_count_desc');
   const [segmentFilter, setSegmentFilter] = useState<SegmentFilter>('all');
   const [viewMode, setViewMode] = useState<CustomersViewMode>('cards');
   const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(null);
+  const effectiveBrandFilter = singleBrand ? singleBrand.id : brandFilter;
 
   const now = Date.now();
   const sevenDaysAgo = now - 7 * 24 * 60 * 60 * 1000;
@@ -177,7 +182,10 @@ export default function Customers({
     const phoneQuery = normalizePhone(search);
 
     return customers.filter((customer) => {
-      if (brandFilter !== 'all' && customer.brand_id !== brandFilter) {
+      if (isScoped && (!customer.brand_id || !brandsById.has(customer.brand_id))) {
+        return false;
+      }
+      if (effectiveBrandFilter !== 'all' && customer.brand_id !== effectiveBrandFilter) {
         return false;
       }
 
@@ -192,7 +200,7 @@ export default function Customers({
         customer.address.toLowerCase().includes(rawQuery)
       );
     });
-  }, [brandFilter, customers, search]);
+  }, [brandsById, customers, effectiveBrandFilter, isScoped, search]);
 
   const segmentCounts = useMemo(() => {
     const counts: Record<SegmentFilter, number> = {
@@ -626,18 +634,20 @@ export default function Customers({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          <button
-            type="button"
-            onClick={() => setBrandFilter('all')}
-            className={cn(
-              'px-3 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer',
-              brandFilter === 'all'
-                ? 'bg-[#141714] text-white'
-                : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F6F7F2] hover:border-[#82BD2F]',
-            )}
-          >
-            كل العلامات
-          </button>
+          {!singleBrand && (
+            <button
+              type="button"
+              onClick={() => setBrandFilter('all')}
+              className={cn(
+                'px-3 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer',
+                effectiveBrandFilter === 'all'
+                  ? 'bg-[#141714] text-white'
+                  : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F6F7F2] hover:border-[#82BD2F]',
+              )}
+            >
+              {isScoped ? 'كل العلامات المصرح بها' : 'كل العلامات'}
+            </button>
+          )}
           {brands.map((brand) => (
             <button
               key={brand.id}
@@ -645,7 +655,7 @@ export default function Customers({
               onClick={() => setBrandFilter(brand.id)}
               className={cn(
                 'px-3 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer',
-                brandFilter === brand.id
+                effectiveBrandFilter === brand.id
                   ? 'bg-[#141714] text-white'
                   : 'bg-[#FAFAF7] border border-[#DCE0D5] text-[#5C635A] hover:bg-[#F6F7F2] hover:border-[#82BD2F]',
               )}
@@ -665,19 +675,26 @@ export default function Customers({
               className="pr-10 h-11 text-xs"
             />
           </div>
-          <Select value={brandFilter} onValueChange={setBrandFilter}>
-            <SelectTrigger className="h-11 text-xs">
-              <SelectValue placeholder="كل العلامات" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">كل العلامات</SelectItem>
-              {brands.map((brand) => (
-                <SelectItem key={brand.id} value={brand.id}>
-                  {brand.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          {singleBrand ? (
+            <div className="flex h-11 items-center gap-2 rounded-xl border border-[#E5E7DF] bg-[#FAFAF7] px-3.5 text-xs font-bold text-[#141714]">
+              <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: singleBrand.color }} />
+              <span className="truncate">{singleBrand.name}</span>
+            </div>
+          ) : (
+            <Select value={effectiveBrandFilter} onValueChange={setBrandFilter}>
+              <SelectTrigger className="h-11 text-xs">
+                <SelectValue placeholder={isScoped ? 'كل العلامات المصرح بها' : 'كل العلامات'} />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">{isScoped ? 'كل العلامات المصرح بها' : 'كل العلامات'}</SelectItem>
+                {brands.map((brand) => (
+                  <SelectItem key={brand.id} value={brand.id}>
+                    {brand.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
           <Select value={sortBy} onValueChange={(value) => setSortBy(value as SortOption)}>
             <SelectTrigger className="h-11 text-xs">
               <SelectValue placeholder="ترتيب العملاء" />

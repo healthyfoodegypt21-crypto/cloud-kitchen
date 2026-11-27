@@ -748,19 +748,26 @@ export default function Expenses() {
                 />
               </div>
 
-              <Select value={companyFilter} onValueChange={setCompanyFilter}>
-                <SelectTrigger className="h-11 text-xs">
-                  <SelectValue placeholder="كل الشركات" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">كل الشركات</SelectItem>
-                  {brands.map((b) => (
-                    <SelectItem key={b.id} value={b.id}>
-                      {b.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              {brands.length === 1 && !isDemoMode ? (
+                <div className="flex h-11 items-center gap-2 rounded-xl border border-[#E5E7DF] bg-[#FAFAF7] px-3.5 text-xs font-bold text-[#141714]">
+                  <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: brands[0].color }} />
+                  <span className="truncate">{brands[0].name}</span>
+                </div>
+              ) : (
+                <Select value={companyFilter} onValueChange={setCompanyFilter}>
+                  <SelectTrigger className="h-11 text-xs">
+                    <SelectValue placeholder="كل الشركات" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">كل الشركات</SelectItem>
+                    {brands.map((b) => (
+                      <SelectItem key={b.id} value={b.id}>
+                        {b.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
 
               <Select
                 value={parentCatFilter}

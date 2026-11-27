@@ -481,6 +481,7 @@ export default function KitchenIngredientsPanel({
               <Building2 className="h-3.5 w-3.5 text-[#5C635A]" />
               نطاق الحسبة:
             </span>
+          {report.brands.length > 1 && (
             <button
               type="button"
               onClick={() => setActiveScope('all')}
@@ -501,6 +502,7 @@ export default function KitchenIngredientsPanel({
                 {report.combined.cookedMealCount} وجبة
               </span>
             </button>
+          )}
 
             {report.brands.map((brand) => {
               const active = activeScope === brand.id;

@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import type { Database } from '@/integrationssupabase/types';
 import { getSupabaseOfflineReason, isSupabaseNetworkError, isSupabaseUnavailable, markSupabaseAvailable, markSupabaseUnavailable } from '@/integrationssupabase/runtime';
 import { useSupabaseReconnect } from '@/hooks/useSupabaseReconnect';
 import { useSupabaseRealtimeRefresh } from '@/hooks/useSupabaseRealtimeRefresh';
+import { isBrandScopedUser, useOptionalAuthState } from '@/lib/brandScope';
 import { compactWhitespace } from '@/lib/utils';
 import { asSupabaseLooseClient } from '@/lib/supabaseLoose';
 import { buildDemoMealsForBrand, buildDemoPackagesForBrand, deleteLocalMeal, deleteLocalPackage, getLocalMenuCatalog, seedLocalDemoCatalog, upsertLocalMeal, upsertLocalPackage } from '@/store/menuCatalog';
@@ -195,12 +196,26 @@ function buildPackages(packageRows: PackagePlanRow[], packageItemRows: PackagePl
 }
 
 export function useMenuCatalog() {
-  const [meals, setMeals] = useState<Meal[]>([]);
-  const [packages, setPackages] = useState<PackagePlan[]>([]);
+  const auth = useOptionalAuthState();
+  const [rawMeals, setMeals] = useState<Meal[]>([]);
+  const [rawPackages, setPackages] = useState<PackagePlan[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<CatalogLoadError | null>(null);
   const [storageMode, setStorageMode] = useState<MenuCatalogStorageMode>('database');
   const [fallbackReason, setFallbackReason] = useState('');
+  const brandAccessKey = (auth?.brandIds ?? []).join(',');
+
+  const meals = useMemo(() => {
+    if (!isBrandScopedUser(auth)) return rawMeals;
+    const allowedIds = new Set(auth?.brandIds ?? []);
+    return rawMeals.filter((meal) => allowedIds.has(meal.brand_id));
+  }, [auth, rawMeals]);
+
+  const packages = useMemo(() => {
+    if (!isBrandScopedUser(auth)) return rawPackages;
+    const allowedIds = new Set(auth?.brandIds ?? []);
+    return rawPackages.filter((pkg) => allowedIds.has(pkg.brand_id));
+  }, [auth, rawPackages]);
 
   const activateLocalMode = useCallback((reason: string) => {
     let localCatalog = getLocalMenuCatalog();
@@ -284,7 +299,7 @@ export function useMenuCatalog() {
 
   useEffect(() => {
     void refresh();
-  }, [refresh]);
+  }, [refresh, auth?.user?.id, brandAccessKey]);
 
   useSupabaseReconnect(() => {
     void refresh();

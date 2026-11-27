@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -381,13 +381,19 @@ export default function OrderSheetImportDialog({ saveImportedOrder, onImported, 
 
   const rows = useMemo(() => workbook?.rowsBySheet[sheetName] ?? [], [sheetName, workbook]);
 
+  useEffect(() => {
+    if (brands.length === 1 && !selectedBrandId) {
+      setSelectedBrandId(brands[0].id);
+    }
+  }, [brands, selectedBrandId]);
+
   const reset = () => {
     setMethod('excel');
     setPastedText('');
     setReadingImage(false);
     setWorkbook(null);
     setSheetName('');
-    setSelectedBrandId('');
+    setSelectedBrandId(brands.length === 1 ? brands[0].id : '');
     setExecutionDate('');
     setFileName('');
     setResult(null);
@@ -398,7 +404,7 @@ export default function OrderSheetImportDialog({ saveImportedOrder, onImported, 
     setMethod(nextMethod);
     setWorkbook(null);
     setSheetName('');
-    setSelectedBrandId('');
+    setSelectedBrandId(brands.length === 1 ? brands[0].id : '');
     setExecutionDate('');
     setFileName('');
     setResult(null);
@@ -719,10 +725,17 @@ export default function OrderSheetImportDialog({ saveImportedOrder, onImported, 
         {workbook && <div className="grid gap-4">
           <div className="grid gap-3">
             <Label htmlFor="import-brand">العلامة التجارية للملف بالكامل</Label>
-            <Select value={selectedBrandId} onValueChange={setSelectedBrandId}>
-              <SelectTrigger id="import-brand"><SelectValue placeholder="اختر العلامة التجارية مرة واحدة" /></SelectTrigger>
-              <SelectContent>{brands.map(brand => <SelectItem key={brand.id} value={brand.id}>{brand.name}</SelectItem>)}</SelectContent>
-            </Select>
+            {brands.length === 1 ? (
+              <div className="flex h-11 items-center gap-2 rounded-xl border border-[#E5E7DF] bg-[#FAFAF7] px-3.5 text-xs font-bold text-[#141714]">
+                <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: brands[0].color }} />
+                <span>{brands[0].name}</span>
+              </div>
+            ) : (
+              <Select value={selectedBrandId} onValueChange={setSelectedBrandId}>
+                <SelectTrigger id="import-brand"><SelectValue placeholder="اختر العلامة التجارية مرة واحدة" /></SelectTrigger>
+                <SelectContent>{brands.map(brand => <SelectItem key={brand.id} value={brand.id}>{brand.name}</SelectItem>)}</SelectContent>
+              </Select>
+            )}
             <p className="text-xs text-muted-foreground">سيتم استيراد كل الشيتات التي تحتوي على بيانات عملاء لهذه العلامة، وتجاهل الشيتات الأخرى تلقائيًا.</p>
           </div>
           <div className="grid gap-2 sm:grid-cols-[1fr_auto] sm:items-end">

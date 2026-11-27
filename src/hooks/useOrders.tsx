@@ -1,8 +1,9 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { Database } from '@/integrationssupabase/types';
 import { getSupabaseOfflineReason, isSupabaseNetworkError, isSupabaseUnavailable, markSupabaseAvailable, markSupabaseUnavailable } from '@/integrationssupabase/runtime';
 import { useSupabaseReconnect } from '@/hooks/useSupabaseReconnect';
+import { isBrandScopedUser, useOptionalAuthState } from '@/lib/brandScope';
 import { Brand } from '@/hooks/useBrands';
 import { buildDemoOrders, clearLocalDemoOrders, DEMO_ORDER_NUMBER_PREFIX, getLocalDemoOrders, markDemoOrdersInitialized, materializeDemoOrders, saveLocalDemoOrders } from '@/lib/demoOrders';
 import { getRecoveredSheetMealsForPhone } from '@/lib/orderMeals';
@@ -98,13 +99,25 @@ function buildOrderPersistencePayload(order: Omit<Order, 'id' | 'created_at'>) {
   };
 }
 
-export async function hydrateOrdersSummaryMetrics() {
-  if (getOrdersSummaryMetrics().hydrated) {
+export async function hydrateOrdersSummaryMetrics(options?: {
+  role?: string | null;
+  brandIds?: string[];
+  isDemoMode?: boolean;
+  force?: boolean;
+}) {
+  if (getOrdersSummaryMetrics().hydrated && !options?.force) {
     return;
   }
 
+  const scoped = isBrandScopedUser(options);
+  const allowedBrands = new Set(options?.brandIds ?? []);
+  const filterByScope = <T extends { brand_id?: string | null }>(rows: T[]) => {
+    if (!scoped || options?.role === 'delivery') return rows;
+    return rows.filter((row) => Boolean(row.brand_id && allowedBrands.has(row.brand_id)));
+  };
+
   if (isSupabaseUnavailable()) {
-    publishOrdersSummaryMetrics(getLocalDemoOrders());
+    publishOrdersSummaryMetrics(filterByScope(getLocalDemoOrders()));
     return;
   }
 
@@ -113,7 +126,7 @@ export async function hydrateOrdersSummaryMetrics() {
     .select('id, order_number, customer_name, phone, status, created_at, execution_date, brand_id, notes')
     .order('created_at', { ascending: false });
 
-  if (getOrdersSummaryMetrics().hydrated) {
+  if (getOrdersSummaryMetrics().hydrated && !options?.force) {
     return;
   }
 
@@ -121,13 +134,15 @@ export async function hydrateOrdersSummaryMetrics() {
     if (isSupabaseNetworkError(error)) {
       markSupabaseUnavailable();
     }
-    publishOrdersSummaryMetrics(getLocalDemoOrders());
+    publishOrdersSummaryMetrics(filterByScope(getLocalDemoOrders()));
     return;
   }
 
   markSupabaseAvailable();
   const seenImportedOrderKeys = new Set<string>();
-  const filtered = ((data ?? []) as Array<Pick<OrderRow, 'id' | 'order_number' | 'customer_name' | 'phone' | 'status' | 'created_at' | 'execution_date' | 'brand_id' | 'notes'>>)
+  const filtered = filterByScope(
+    (data ?? []) as Array<Pick<OrderRow, 'id' | 'order_number' | 'customer_name' | 'phone' | 'status' | 'created_at' | 'execution_date' | 'brand_id' | 'notes'>>,
+  )
     .filter((order) => {
       if (/^(?:الاسم|اسم)\s*\d+$/u.test(order.customer_name.trim())) {
         return false;
@@ -147,19 +162,37 @@ export async function hydrateOrdersSummaryMetrics() {
       order_number: order.order_number,
       status: order.status as OrderStatus,
       created_at: order.created_at,
+      brand_id: order.brand_id,
     }));
 
   const dbOrderNumbers = new Set(filtered.map((o) => o.order_number));
-  const combined = [
-    ...filtered,
-    ...getLocalDemoOrders().filter((o) => !dbOrderNumbers.has(o.order_number)),
-  ];
+  const combined = scoped
+    ? filtered
+    : [
+        ...filtered,
+        ...getLocalDemoOrders().filter((o) => !dbOrderNumbers.has(o.order_number)),
+      ];
   publishOrdersSummaryMetrics(combined);
 }
 
 export function useOrders() {
-  const [orders, setOrders] = useState<Order[]>([]);
+  const auth = useOptionalAuthState();
+  const [rawOrders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
+  const brandAccessKey = (auth?.brandIds ?? []).join(',');
+
+  const orders = useMemo(() => {
+    if (!isBrandScopedUser(auth)) {
+      return rawOrders;
+    }
+    const allowedIds = new Set(auth?.brandIds ?? []);
+    return rawOrders.filter((order) => {
+      if (auth?.role === 'delivery' && auth?.user?.id && order.assigned_to === auth.user.id) {
+        return true;
+      }
+      return Boolean(order.brand_id && allowedIds.has(order.brand_id));
+    });
+  }, [auth, rawOrders]);
 
   useEffect(() => {
     if (!loading) {
@@ -266,11 +299,15 @@ export function useOrders() {
         void supabase.from('orders').delete().in('id', redundantOrderIds);
       }
 
-      setOrders(mergeOrdersWithLocalDemoOrders(nextOrders, getLocalDemoOrders()));
+      setOrders(
+        isBrandScopedUser(auth)
+          ? sortOrders(nextOrders)
+          : mergeOrdersWithLocalDemoOrders(nextOrders, getLocalDemoOrders()),
+      );
     }
     setLoading(false);
     return !error;
-  }, []);
+  }, [auth]);
 
   useEffect(() => {
     let isActive = true;
@@ -282,7 +319,7 @@ export function useOrders() {
       }
 
       channel = supabase
-        .channel('orders-realtime')
+        .channel(`orders-realtime-${auth?.user?.id ?? 'anon'}`)
         .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => {
           void fetchOrders();
         })
@@ -295,7 +332,7 @@ export function useOrders() {
         void supabase.removeChannel(channel);
       }
     };
-  }, [fetchOrders]);
+  }, [fetchOrders, auth?.user?.id, brandAccessKey]);
 
   useSupabaseReconnect(() => {
     void fetchOrders();

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import {
@@ -7,6 +7,7 @@ import {
   markSupabaseAvailable,
   markSupabaseUnavailable,
 } from '@/integrationssupabase/runtime';
+import { isBrandScopedUser, useOptionalAuthState } from '@/lib/brandScope';
 import type { Brand } from '@/hooks/useBrands';
 import { isUuidBrandId } from '@/hooks/useBrands';
 import { useSupabaseRealtimeRefresh } from '@/hooks/useSupabaseRealtimeRefresh';
@@ -948,10 +949,27 @@ export function useFinance(brands: Brand[], orders: Order[]) {
     return true;
   };
 
+  const auth = useOptionalAuthState();
+  const visibleExpenses = useMemo(() => {
+    if (!isBrandScopedUser(auth)) return expenses;
+    const allowedIds = new Set(brands.map((b) => b.id));
+    return expenses.filter(
+      (exp) =>
+        (exp.brand_id && allowedIds.has(exp.brand_id)) ||
+        exp.allocations.some((alloc) => allowedIds.has(alloc.company_id)),
+    );
+  }, [auth, brands, expenses]);
+
+  const visibleRecurring = useMemo(() => {
+    if (!isBrandScopedUser(auth)) return recurring;
+    const allowedIds = new Set(brands.map((b) => b.id));
+    return recurring.filter((item) => Boolean(item.company_id && allowedIds.has(item.company_id)));
+  }, [auth, brands, recurring]);
+
   return {
     categories,
-    expenses,
-    recurring,
+    expenses: visibleExpenses,
+    recurring: visibleRecurring,
     purchaseHistory,
     inventoryItems,
     actualFoodUsageCost,

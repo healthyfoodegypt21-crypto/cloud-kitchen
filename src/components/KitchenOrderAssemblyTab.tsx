@@ -127,22 +127,29 @@ export default function KitchenOrderAssemblyTab({
           {/* Company Filter */}
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-[#5C635A] block">فلتر الشركة</label>
-            <Select value={selectedCompanyFilter} onValueChange={onSelectedCompanyFilterChange}>
-              <SelectTrigger className="h-11 text-xs font-semibold" aria-label="فلتر الشركة">
-                <SelectValue placeholder="كل الشركات" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">كل الشركات</SelectItem>
-                {sortedBrands.map((brand) => (
-                  <SelectItem key={brand.id} value={brand.id}>
-                    {brand.name}
-                  </SelectItem>
-                ))}
-                {report.hasUnassignedOrders && (
-                  <SelectItem value={UNASSIGNED_COMPANY_KEY}>{UNASSIGNED_COMPANY_LABEL}</SelectItem>
-                )}
-              </SelectContent>
-            </Select>
+            {sortedBrands.length === 1 && !report.hasUnassignedOrders ? (
+              <div className="flex h-11 items-center gap-2 rounded-xl border border-[#E5E7DF] bg-[#FAFAF7] px-3.5 text-xs font-bold text-[#141714]">
+                <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: sortedBrands[0].color }} />
+                <span className="truncate">{sortedBrands[0].name}</span>
+              </div>
+            ) : (
+              <Select value={selectedCompanyFilter} onValueChange={onSelectedCompanyFilterChange}>
+                <SelectTrigger className="h-11 text-xs font-semibold" aria-label="فلتر الشركة">
+                  <SelectValue placeholder="كل الشركات" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">كل الشركات</SelectItem>
+                  {sortedBrands.map((brand) => (
+                    <SelectItem key={brand.id} value={brand.id}>
+                      {brand.name}
+                    </SelectItem>
+                  ))}
+                  {report.hasUnassignedOrders && (
+                    <SelectItem value={UNASSIGNED_COMPANY_KEY}>{UNASSIGNED_COMPANY_LABEL}</SelectItem>
+                  )}
+                </SelectContent>
+              </Select>
+            )}
             <p className="text-[11px] text-[#5C635A]">الشركات مرتبة أبجدياً</p>
           </div>
 
