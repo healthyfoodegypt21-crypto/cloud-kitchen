@@ -175,10 +175,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 <div className="w-9 h-9 rounded-xl bg-[#82BD2F] text-[#111411] flex items-center justify-center shrink-0 transition-colors group-hover:bg-[#96D43B]">
                   <BrandLogo compact iconClassName="w-5 h-5 text-[#111411]" />
                 </div>
-                <div className="flex flex-col">
-                  <span className="text-[13px] font-extrabold tracking-wider text-white leading-tight">CLOUD KITCHENS</span>
-                  <span className="text-[10px] font-semibold tracking-widest text-[#96D43B] uppercase">Protein Box OS</span>
-                </div>
+                <span className="text-[14px] font-extrabold tracking-wider text-white leading-tight">CLOUD KITCHENS</span>
               </Link>
               <button
                 type="button"

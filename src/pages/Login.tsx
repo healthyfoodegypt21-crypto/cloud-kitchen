@@ -108,10 +108,7 @@ export default function Login() {
             <div className="w-10 h-10 rounded-xl bg-[#82BD2F] text-[#111411] flex items-center justify-center">
               <BrandLogo compact iconClassName="w-5 h-5 text-[#111411]" />
             </div>
-            <div className="text-right">
-              <span className="block text-base font-extrabold tracking-wider text-white">CLOUD KITCHENS</span>
-              <span className="block text-[10px] font-bold tracking-widest text-[#96D43B] uppercase">Protein Box OS</span>
-            </div>
+            <span className="text-base font-extrabold tracking-wider text-white">CLOUD KITCHENS</span>
           </div>
           <p className="text-xs text-[#A7B0A4]">
             {mode === 'login' ? 'سجّل الدخول لإدارة العلامات والطلبات والمطبخ' : 'أنشئ حساب المالك للبدء'}
