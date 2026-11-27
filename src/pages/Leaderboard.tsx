@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Card } from '@/components/ui/card';
-import { Order, ACHIEVEMENT_TIERS } from '@/types/order';
+import { Order } from '@/types/order';
 import { Trophy, Medal, Award, TrendingUp, Flame, ShieldCheck, CircleDollarSign } from 'lucide-react';
 import { Progress } from '@/components/ui/progress';
 import { AppLayoutHeaderPortal } from '@/components/AppLayout';
@@ -39,7 +39,6 @@ export default function Leaderboard({ orders, profiles }: Props) {
     return Array.from(agentMap.entries())
       .map(([userId, stats]) => {
         const profile = profiles.find(p => p.id === userId);
-        const tier = [...ACHIEVEMENT_TIERS].reverse().find(t => stats.orders >= t.threshold);
         const conversionRate = stats.orders > 0 ? (stats.delivered / stats.orders) * 100 : 0;
         const reliabilityRate = (stats.orders + stats.cancelled) > 0 ? (stats.delivered / (stats.orders + stats.cancelled)) * 100 : 0;
         const score = Math.max(0, Math.round((stats.delivered * 8) + (stats.orders * 3) + (stats.sales / 250) - (stats.cancelled * 6)));
@@ -50,7 +49,6 @@ export default function Leaderboard({ orders, profiles }: Props) {
           conversionRate,
           reliabilityRate,
           score,
-          tier,
         };
       })
       .sort((a, b) => b.score - a.score || b.sales - a.sales || b.delivered - a.delivered);
@@ -104,18 +102,6 @@ export default function Leaderboard({ orders, profiles }: Props) {
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className={cn('font-extrabold text-sm tabular-nums', isFirst ? 'text-[#96D43B]' : 'text-[#141714]')}>#{idx + 1}</span>
                       <span className={cn('font-extrabold text-sm', isFirst ? 'text-white' : 'text-[#141714]')}>{agent.name}</span>
-                      {agent.tier && (
-                        <span
-                          className={cn(
-                            'text-[11px] px-2.5 py-0.5 rounded-full font-bold border',
-                            agent.tier.badge === 'gold' && 'bg-[#FEF7E6] text-[#9A5B04] border-[#F5D08A]',
-                            agent.tier.badge === 'silver' && 'bg-[#FAFAF7] text-[#5C635A] border-[#E5E7DF]',
-                            agent.tier.badge === 'bronze' && 'bg-[#FEF7E6] text-[#D97706] border-[#F5D08A]',
-                          )}
-                        >
-                          {agent.tier.emoji} {agent.tier.label}
-                        </span>
-                      )}
                     </div>
                     <div className="mt-3 space-y-1.5">
                       <div className={cn('flex items-center justify-between text-xs', isFirst ? 'text-[#A7B0A4]' : 'text-[#5C635A]')}>

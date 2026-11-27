@@ -96,9 +96,3 @@ export const NEXT_STATUS: Partial<Record<OrderStatus, OrderStatus>> = {
   in_preparation: 'out_for_delivery',
   out_for_delivery: 'delivered',
 };
-
-export const ACHIEVEMENT_TIERS = [
-  { badge: 'bronze', label: 'برونزي', threshold: 10, color: '#CD7F32', emoji: '🥉' },
-  { badge: 'silver', label: 'فضي', threshold: 30, color: '#C0C0C0', emoji: '🥈' },
-  { badge: 'gold', label: 'ذهبي', threshold: 50, color: '#FFD700', emoji: '🥇' },
-];

@@ -128,39 +128,28 @@
 }
 
 /* Custom Thin Scrollbars (Page + Dark Sidebar) */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(20, 23, 20, 0.14) transparent;
-}
-
-*::-webkit-scrollbar {
+::-webkit-scrollbar {
   width: 5px;
   height: 5px;
 }
 
-*::-webkit-scrollbar-button {
+::-webkit-scrollbar-button {
   display: none;
   width: 0;
   height: 0;
 }
 
-*::-webkit-scrollbar-track {
+::-webkit-scrollbar-track {
   background: transparent;
 }
 
-*::-webkit-scrollbar-thumb {
+::-webkit-scrollbar-thumb {
   background: rgba(20, 23, 20, 0.14);
   border-radius: 9999px;
 }
 
-*::-webkit-scrollbar-thumb:hover {
+::-webkit-scrollbar-thumb:hover {
   background: rgba(20, 23, 20, 0.28);
-}
-
-.dark-sidebar,
-.dark-sidebar * {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
 }
 
 .dark-sidebar::-webkit-scrollbar-thumb,
@@ -172,6 +161,19 @@
 .dark-sidebar::-webkit-scrollbar-thumb:hover,
 .dark-sidebar *::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.28);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(20, 23, 20, 0.14) transparent;
+  }
+
+  .dark-sidebar,
+  .dark-sidebar * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

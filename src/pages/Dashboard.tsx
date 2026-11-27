@@ -1,13 +1,12 @@
 import { useMemo, useRef, useState } from 'react';
 import { useInRouterContext, useNavigate } from 'react-router-dom';
-import { Order, STATUS_LABELS, OrderStatus, ACHIEVEMENT_TIERS, SOURCE_LABELS, OrderSource } from '@/types/order';
+import { Order, STATUS_LABELS, OrderStatus, SOURCE_LABELS, OrderSource } from '@/types/order';
 import {
   ClipboardList,
   DollarSign,
   TrendingUp,
   Clock,
   Target,
-  Award,
   Sparkles,
   AlertTriangle,
   Repeat,
@@ -238,16 +237,6 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
       return { ...b, orders: brandOrders.length, sales };
     });
   }, [orders, brands, month]);
-
-  const currentTier = useMemo(() => {
-    const monthCount = stats.monthOrderCount;
-    return [...ACHIEVEMENT_TIERS].reverse().find((t) => monthCount >= t.threshold);
-  }, [stats.monthOrderCount]);
-
-  const nextTier = useMemo(() => {
-    const monthCount = stats.monthOrderCount;
-    return ACHIEVEMENT_TIERS.find((t) => monthCount < t.threshold);
-  }, [stats.monthOrderCount]);
 
   const dailyOrdersPct = pct(stats.todayOrderCount, targets.dailyOrders);
   const dailySalesPct = pct(stats.todaySales, targets.dailySales);
@@ -514,7 +503,7 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
   const activeTrendPoint = hoveredDayIdx !== null ? trend14Days[hoveredDayIdx] : trend14Days[trend14Days.length - 1];
 
   return (
-    <div className="space-y-6" data-tier={currentTier?.badge ?? 'none'}>
+    <div className="space-y-6">
       {inRouter && <RouterBridge navRef={navRef} />}
 
       {/* SINGLE COMPACT DARK HERO BANNER (#141714) */}
@@ -768,42 +757,6 @@ export default function Dashboard({ orders, brands, getTarget }: Props) {
             </div>
           </div>
         </div>
-
-        {/* Achievement progress */}
-        {nextTier && (
-          <div className={SURFACE_CARD}>
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#F3F5EE] text-[#4C5449] shrink-0">
-                  <Award className="w-4 h-4" />
-                </div>
-                <h2 className="text-sm font-bold text-[#141714]">
-                  الإنجاز التالي: {nextTier.emoji} {nextTier.label}
-                </h2>
-              </div>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F3F5EE] text-[#4C5449] tabular-nums">
-                {pct(stats.monthOrderCount, nextTier.threshold).toFixed(0)}%
-              </span>
-            </div>
-
-            <div className="mt-3.5">
-              <div className="flex justify-between text-xs mb-1.5">
-                <span className="text-[#5E655C] tabular-nums">
-                  {stats.monthOrderCount.toLocaleString('en-US')} / {nextTier.threshold.toLocaleString('en-US')} طلب هذا الشهر
-                </span>
-                <span className="font-bold text-[#141714] tabular-nums">
-                  {pct(stats.monthOrderCount, nextTier.threshold).toFixed(0)}%
-                </span>
-              </div>
-              <div className="w-full h-2 bg-[#EAECE4] rounded-full overflow-hidden">
-                <div
-                  className="bg-[#82BD2F] h-full rounded-full transition-all"
-                  style={{ width: `${pct(stats.monthOrderCount, nextTier.threshold)}%` }}
-                />
-              </div>
-            </div>
-          </div>
-        )}
       </section>
 
       {/* SECTION 5: العلامات التجارية وتوزيع المصادر والحالات */}

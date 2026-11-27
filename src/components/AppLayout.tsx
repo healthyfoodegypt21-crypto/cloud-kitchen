@@ -24,7 +24,6 @@ import BrandLogo from '@/components/BrandLogo';
 import GlobalCommandPalette from '@/components/GlobalCommandPalette';
 import { useOrdersSummaryState } from '@/lib/ordersSummaryStore';
 import { hasPageAccess, type AppPageId } from '@/lib/permissions';
-import { ACHIEVEMENT_TIERS } from '@/types/order';
 import { cn } from '@/lib/utils';
 
 type NavItem = {
@@ -116,7 +115,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [headerActionsSlot, setHeaderActionsSlot] = useState<HTMLDivElement | null>(null);
 
-  const { activeOrdersCount, monthOrderCount, hydrated } = useOrdersSummaryState();
+  const { activeOrdersCount, hydrated } = useOrdersSummaryState();
 
   useEffect(() => {
     if (!user || hydrated) {
@@ -124,11 +123,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     }
     void import('@/hooks/useOrders').then((mod) => mod.hydrateOrdersSummaryMetrics());
   }, [user, hydrated]);
-
-  const currentTier = useMemo(
-    () => [...ACHIEVEMENT_TIERS].reverse().find((tier) => monthOrderCount >= tier.threshold),
-    [monthOrderCount],
-  );
 
   const visibleGroups = useMemo(() => {
     if (role === 'delivery') {
@@ -196,31 +190,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               </button>
             </div>
 
-            <div className="mt-3 py-2 px-3 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <div className="w-6 h-6 rounded-full bg-[#82BD2F]/15 border border-[#82BD2F]/30 text-[#96D43B] flex items-center justify-center text-[11px] font-extrabold shrink-0">
-                  {(displayName || 'M').trim().charAt(0).toUpperCase()}
-                </div>
-                <span className="text-xs font-semibold text-white truncate">
-                  {displayName || 'Maikel'}
-                </span>
+            <div className="mt-3 py-2 px-3 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center gap-2.5">
+              <div className="w-6 h-6 rounded-full bg-[#82BD2F]/15 border border-[#82BD2F]/30 text-[#96D43B] flex items-center justify-center text-[11px] font-extrabold shrink-0">
+                {(displayName || 'M').trim().charAt(0).toUpperCase()}
               </div>
-              {currentTier ? (
-                <span
-                  className={cn(
-                    'px-2 py-0.5 text-[10px] font-bold rounded-full shrink-0',
-                    currentTier.badge === 'gold' && 'bg-[#FEF7E6]/15 text-[#F5D08A] border border-[#F5D08A]/35',
-                    currentTier.badge === 'silver' && 'bg-white/10 text-[#E5E7DF] border border-white/15',
-                    currentTier.badge === 'bronze' && 'bg-[#D97706]/20 text-[#F5D08A] border border-[#D97706]/35',
-                  )}
-                >
-                  {currentTier.label} {currentTier.badge === 'gold' ? '🏅' : currentTier.emoji}
-                </span>
-              ) : (
-                <span className="px-2 py-0.5 text-[10px] font-bold rounded-full shrink-0 bg-white/[0.06] text-[#96D43B] border border-white/[0.1]">
-                  PRO
-                </span>
-              )}
+              <span className="text-xs font-semibold text-white truncate">
+                {displayName || 'Maikel'}
+              </span>
             </div>
 
             {isDemoMode ? (
