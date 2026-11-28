@@ -138,7 +138,10 @@ BEGIN
 
       UPDATE public.inventory_batches
       SET quantity_on_hand = GREATEST(0, quantity_on_hand - _old_usage_qty),
-          status = CASE WHEN quantity_on_hand - _old_usage_qty <= 0 THEN 'depleted' ELSE status END,
+          status = CASE
+            WHEN quantity_on_hand - _old_usage_qty <= 0 THEN 'consumed'::public.inventory_batch_status
+            ELSE status
+          END,
           updated_by = _actor_id
       WHERE brand_id = _req.brand_id
         AND item_id = _old_line.item_id
@@ -275,8 +278,8 @@ BEGIN
       SET quantity_on_hand = GREATEST(0, quantity_on_hand + _delta_usage_qty),
           unit_cost = _new_usage_cost,
           status = CASE
-            WHEN GREATEST(0, quantity_on_hand + _delta_usage_qty) <= 0 THEN 'depleted'
-            WHEN status = 'depleted' AND GREATEST(0, quantity_on_hand + _delta_usage_qty) > 0 THEN 'available'
+            WHEN GREATEST(0, quantity_on_hand + _delta_usage_qty) <= 0 THEN 'consumed'::public.inventory_batch_status
+            WHEN status = 'consumed'::public.inventory_batch_status AND GREATEST(0, quantity_on_hand + _delta_usage_qty) > 0 THEN 'available'::public.inventory_batch_status
             ELSE status
           END,
           updated_by = _actor_id
