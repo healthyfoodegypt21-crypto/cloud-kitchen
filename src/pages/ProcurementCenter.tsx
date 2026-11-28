@@ -15,6 +15,7 @@ import {
   Loader2,
   MessageCircle,
   PackageCheck,
+  Pencil,
   Plus,
   Printer,
   RotateCcw,
@@ -48,6 +49,7 @@ import AutoReorderDialog from '@/components/procurement/AutoReorderDialog';
 import DirectMultiPurchaseDialog, {
   type DirectMultiPurchaseSubmission,
 } from '@/components/procurement/DirectMultiPurchaseDialog';
+import OwnerPurchaseEditDialog from '@/components/procurement/OwnerPurchaseEditDialog';
 import PriceHistoryPanel from '@/components/procurement/PriceHistoryPanel';
 import PurchaseOrderPrintDialog from '@/components/procurement/PurchaseOrderPrintDialog';
 import SupplierDirectory from '@/components/procurement/SupplierDirectory';
@@ -249,7 +251,8 @@ export default function ProcurementCenter({
   const [receiptDate, setReceiptDate] = useState(today);
   const [receivingSaving, setReceivingSaving] = useState(false);
 
-  // Owner Return / Cancel Dialog
+  // Owner Edit / Cancel Dialogs
+  const [editTarget, setEditTarget] = useState<PurchaseRequest | null>(null);
   const [cancelTarget, setCancelTarget] = useState<PurchaseRequest | null>(null);
   const [cancelReason, setCancelReason] = useState('');
   const [cancellingSaving, setCancellingSaving] = useState(false);
@@ -2097,6 +2100,19 @@ export default function ProcurementCenter({
                                       <FileText className="h-3 w-3" />
                                     </Button>
                                   )}
+                                  {isOwner && request.status !== 'rejected' && (
+                                    <Button
+                                      type="button"
+                                      size="sm"
+                                      variant="outline"
+                                      className="h-8 px-2.5 text-[11px] rounded-xl gap-1"
+                                      title="تعديل وتصحيح الفاتورة"
+                                      onClick={() => setEditTarget(request)}
+                                    >
+                                      <Pencil className="h-3 w-3 text-[#5C8D1A]" />
+                                      <span>تعديل</span>
+                                    </Button>
+                                  )}
                                   <Button
                                     type="button"
                                     size="sm"
@@ -2162,19 +2178,31 @@ export default function ProcurementCenter({
                                         </Button>
                                       )}
                                       {isOwner && request.status !== 'rejected' && (
-                                        <Button
-                                          type="button"
-                                          size="sm"
-                                          variant="destructive"
-                                          className="h-8 gap-1.5 text-xs"
-                                          onClick={() => {
-                                            setCancelTarget(request);
-                                            setCancelReason('');
-                                          }}
-                                        >
-                                          <RotateCcw className="h-3.5 w-3.5" />
-                                          مرتجع للمورد / إلغاء العملية
-                                        </Button>
+                                        <>
+                                          <Button
+                                            type="button"
+                                            size="sm"
+                                            variant="dark"
+                                            className="h-8 gap-1.5 text-xs"
+                                            onClick={() => setEditTarget(request)}
+                                          >
+                                            <Pencil className="h-3.5 w-3.5 text-[#96D43B]" />
+                                            تعديل / تصحيح الفاتورة
+                                          </Button>
+                                          <Button
+                                            type="button"
+                                            size="sm"
+                                            variant="destructive"
+                                            className="h-8 gap-1.5 text-xs"
+                                            onClick={() => {
+                                              setCancelTarget(request);
+                                              setCancelReason('');
+                                            }}
+                                          >
+                                            <RotateCcw className="h-3.5 w-3.5" />
+                                            مرتجع للمورد / إلغاء العملية
+                                          </Button>
+                                        </>
                                       )}
                                     </div>
                                   </div>
@@ -2190,6 +2218,9 @@ export default function ProcurementCenter({
                                           <th className="px-3.5 py-2.5 text-center">مؤشر السعر</th>
                                           <th className="px-3.5 py-2.5 text-center">إجمالي البند</th>
                                           <th className="px-3.5 py-2.5 text-center">المستلم بالمخزن</th>
+                                          {isOwner && request.status !== 'rejected' && (
+                                            <th className="px-3.5 py-2.5 text-center print:hidden">تصحيح</th>
+                                          )}
                                         </tr>
                                       </thead>
                                       <tbody>
@@ -2257,6 +2288,18 @@ export default function ProcurementCenter({
                                                   <span className="text-[#8A9287]">لم يُستلم بعد</span>
                                                 )}
                                               </td>
+                                              {isOwner && request.status !== 'rejected' && (
+                                                <td className="px-3.5 py-2.5 text-center print:hidden">
+                                                  <button
+                                                    type="button"
+                                                    onClick={() => setEditTarget(request)}
+                                                    className="inline-flex items-center gap-1 rounded-full border border-[#DCE0D5] bg-white hover:bg-[#EDF7DC] hover:border-[#82BD2F] px-2.5 py-1 text-[11px] font-bold text-[#141714] transition-colors cursor-pointer"
+                                                  >
+                                                    <Pencil className="h-3 w-3 text-[#5C8D1A]" />
+                                                    <span>تصحيح</span>
+                                                  </button>
+                                                </td>
+                                              )}
                                             </tr>
                                           );
                                         })}
@@ -2980,6 +3023,13 @@ export default function ProcurementCenter({
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* Owner-Only Edit / Correct Purchase Dialog */}
+      <OwnerPurchaseEditDialog
+        target={editTarget}
+        onClose={() => setEditTarget(null)}
+        onSaved={() => load()}
+      />
 
       {/* Owner-Only Cancel / Supplier Return Dialog */}
       <Dialog open={Boolean(cancelTarget)} onOpenChange={(o) => !o && setCancelTarget(null)}>
