@@ -51,6 +51,7 @@ import DirectMultiPurchaseDialog, {
 } from '@/components/procurement/DirectMultiPurchaseDialog';
 import OwnerPurchaseEditDialog from '@/components/procurement/OwnerPurchaseEditDialog';
 import PriceHistoryPanel from '@/components/procurement/PriceHistoryPanel';
+import ProcurementCustodyPanel from '@/components/procurement/ProcurementCustodyPanel';
 import PurchaseOrderPrintDialog from '@/components/procurement/PurchaseOrderPrintDialog';
 import SupplierDirectory from '@/components/procurement/SupplierDirectory';
 import SupplierStatementPanel, {
@@ -60,6 +61,13 @@ import SupplierStatementPanel, {
 import { useAuth } from '@/hooks/useAuth';
 import { useSupabaseRealtimeRefresh } from '@/hooks/useSupabaseRealtimeRefresh';
 import { supabase } from '@/integrations/supabase/client';
+import {
+  computeCustodyOverview,
+  type CustodyEntryRow,
+  type CustodyEntryType,
+  type CustodyPaymentMethod,
+  type CustodyStaffMember,
+} from '@/lib/procurementCustodyEngine';
 import {
   buildSupplierWhatsAppPurchaseOrderUrl,
   classifyPurchaseSource,
@@ -150,6 +158,8 @@ type PurchaseRequest = {
   totalAmount: number;
   paidAmount: number;
   paymentMethod: string;
+  custodyHolderId: string;
+  deductFromCustody: boolean;
   lines: PurchaseLine[];
 };
 
@@ -207,6 +217,8 @@ export default function ProcurementCenter({
   const [allRequests, setAllRequests] = useState<PurchaseRequest[]>([]);
   const [invoices, setInvoices] = useState<LedgerInvoiceRow[]>([]);
   const [payments, setPayments] = useState<SupplierPaymentRow[]>([]);
+  const [custodyEntries, setCustodyEntries] = useState<CustodyEntryRow[]>([]);
+  const [custodyStaff, setCustodyStaff] = useState<CustodyStaffMember[]>([]);
   const [userDirectory, setUserDirectory] = useState<Map<string, UserIdentityDirectoryEntry>>(
     () => new Map(),
   );
@@ -382,9 +394,7 @@ export default function ProcurementCenter({
     // Fetch up to 500 recent purchase requests so Cairo local date filtering ("مشتريات إمبارح / اليوم") & item search are instant and accurate
     const { data: requestData, error: requestError } = await client
       .from('inventory_purchase_requests')
-      .select(
-        'id,request_no,supplier_id,supplier_name,purchaser_name,requested_by,reviewed_by,reviewed_at,execution_source,status,notes,created_at,purchased_at,invoice_date,due_date,invoice_number,invoice_storage_path,subtotal,tax_amount,discount_amount,total_amount,paid_amount,payment_method',
-      )
+      .select('*')
       .eq('brand_id', brandId)
       .order('created_at', { ascending: false })
       .limit(500);
@@ -488,6 +498,8 @@ export default function ProcurementCenter({
         totalAmount: totalVal,
         paidAmount: number(row.paid_amount),
         paymentMethod: String(row.payment_method ?? 'cash'),
+        custodyHolderId: String(row.custody_holder_id ?? row.requested_by ?? ''),
+        deductFromCustody: Boolean(row.deduct_from_custody ?? false),
         lines: reqLines,
       };
     });
@@ -521,7 +533,7 @@ export default function ProcurementCenter({
       ),
     );
 
-    const [invoiceRes, paymentRes, approvalRes] = await Promise.all([
+    const [invoiceRes, paymentRes, approvalRes, custodyEntriesRes, custodyStaffRes] = await Promise.all([
       client
         .from('supplier_invoices')
         .select(
@@ -543,6 +555,13 @@ export default function ProcurementCenter({
         .eq('status', 'pending')
         .order('created_at', { ascending: true })
         .limit(50),
+      client
+        .from('procurement_custody_entries')
+        .select('*')
+        .eq('brand_id', brandId)
+        .order('created_at', { ascending: false })
+        .limit(500),
+      client.rpc('procurement_list_custody_staff', { _brand_id: brandId }),
     ]);
 
     if (isStale()) return;
@@ -629,6 +648,51 @@ export default function ProcurementCenter({
       );
     }
 
+    if (!custodyEntriesRes.error) {
+      setCustodyEntries(
+        records(custodyEntriesRes.data).map((row) => ({
+          id: String(row.id),
+          holderUserId: String(row.holder_user_id ?? ''),
+          holderName: String(row.holder_name ?? ''),
+          entryType: (['handover', 'reimbursement', 'return_to_treasury'].includes(
+            String(row.entry_type ?? ''),
+          )
+            ? String(row.entry_type)
+            : 'handover') as CustodyEntryType,
+          amount: number(row.amount),
+          paymentMethod: (['cash', 'bank_transfer', 'wallet'].includes(
+            String(row.payment_method ?? ''),
+          )
+            ? String(row.payment_method)
+            : 'cash') as CustodyPaymentMethod,
+          entryDate: String(row.entry_date ?? ''),
+          notes: String(row.notes ?? ''),
+          recordedBy: String(row.recorded_by ?? ''),
+          recordedByName: String(row.recorded_by_name ?? ''),
+          createdAt: String(row.created_at ?? ''),
+        })),
+      );
+    } else {
+      setCustodyEntries([]);
+    }
+
+    if (!custodyStaffRes.error && Array.isArray(custodyStaffRes.data) && custodyStaffRes.data.length > 0) {
+      setCustodyStaff(
+        records(custodyStaffRes.data).map((row) => ({
+          userId: String(row.user_id ?? ''),
+          displayName: String(row.display_name ?? 'مسؤول المشتريات'),
+          role: String(row.role ?? 'purchasing'),
+        })),
+      );
+    } else {
+      const fallbackStaff: CustodyStaffMember[] = Array.from(dir.values()).map((entry) => ({
+        userId: entry.id,
+        displayName: entry.displayName,
+        role: entry.role ?? 'purchasing',
+      }));
+      setCustodyStaff(fallbackStaff);
+    }
+
     setLoading(false);
   }, [authenticatedName, brandId, role, user?.id]);
 
@@ -644,6 +708,7 @@ export default function ProcurementCenter({
       { table: 'inventory_purchase_request_lines' },
       { table: 'supplier_invoices', filter: `brand_id=eq.${brandId}` },
       { table: 'supplier_payments', filter: `brand_id=eq.${brandId}` },
+      { table: 'procurement_custody_entries', filter: `brand_id=eq.${brandId}` },
     ],
     onRefresh: load,
   });
@@ -673,6 +738,40 @@ export default function ProcurementCenter({
         shortagesCount: shortages.length,
       }),
     [allRequests, invoices, shortages.length],
+  );
+
+  const custodyOverview = useMemo(
+    () =>
+      computeCustodyOverview({
+        staff: custodyStaff,
+        entries: custodyEntries,
+        purchases: allRequests.map((req) => ({
+          id: req.id,
+          requestNo: req.requestNo,
+          supplierName: req.supplierName,
+          purchaserName: req.purchaserName,
+          requestedBy: req.requestedBy,
+          custodyHolderId: req.custodyHolderId,
+          deductFromCustody: req.deductFromCustody,
+          status: req.status,
+          totalAmount: req.totalAmount,
+          paidAmount: req.paidAmount,
+          paymentMethod: req.paymentMethod,
+          effectiveDate: req.effectiveDate,
+          createdAt: req.createdAt,
+          purchasedAt: req.purchasedAt,
+          itemsSummary: req.lines
+            .slice(0, 3)
+            .map((l) => l.itemName)
+            .join('، '),
+        })),
+      }),
+    [allRequests, custodyEntries, custodyStaff],
+  );
+
+  const currentUserCustodyWallet = useMemo(
+    () => custodyOverview.wallets.find((w) => w.userId === (user?.id ?? '')) ?? null,
+    [custodyOverview.wallets, user?.id],
   );
 
   const recordedByOptions = useMemo(() => {
@@ -1008,7 +1107,7 @@ export default function ProcurementCenter({
       }
 
       storagePath = await uploadInvoice(submission.invoiceFile, brandId);
-      const { error } = await asSupabaseLooseClient(supabase).rpc(
+      const { data: createdRequestId, error } = await asSupabaseLooseClient(supabase).rpc(
         'inventory_record_procurement_direct_purchase_v2',
         {
           _brand_id: brandId,
@@ -1029,6 +1128,15 @@ export default function ProcurementCenter({
         },
       );
       if (error) throw new Error(error.message);
+
+      if (typeof submission.deductFromCustody === 'boolean' && createdRequestId) {
+        await asSupabaseLooseClient(supabase).rpc('procurement_set_purchase_custody_link', {
+          _request_id: String(createdRequestId),
+          _deduct: submission.deductFromCustody,
+          _holder_user_id: user?.id ?? null,
+        });
+      }
+
       toast.success(
         submission.autoReceive !== false
           ? 'تم حفظ فاتورة الشراء المباشر وإضافة الكميات إلى رصيد المخزون المتاح فوراً'
@@ -1499,6 +1607,31 @@ export default function ProcurementCenter({
   const pages = Math.max(1, Math.ceil(filteredRequests.length / PAGE_SIZE));
   const activeSuppliers = suppliers.filter((supplier) => supplier.status === 'active');
 
+  const toggleInvoiceCustodyDeduction = async (request: PurchaseRequest) => {
+    const nextDeduct = !request.deductFromCustody;
+    try {
+      const targetHolder =
+        request.custodyHolderId || request.requestedBy || user?.id || null;
+      const { error } = await asSupabaseLooseClient(supabase).rpc(
+        'procurement_set_purchase_custody_link',
+        {
+          _request_id: request.id,
+          _deduct: nextDeduct,
+          _holder_user_id: targetHolder,
+        },
+      );
+      if (error) throw new Error(error.message);
+      toast.success(
+        nextDeduct
+          ? `تم احتساب الفاتورة (${request.requestNo}) وخصمها من العهدة`
+          : `تم استبعاد الفاتورة (${request.requestNo}) من خصم العهدة`,
+      );
+      await load();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'تعذر تحديث ربط الفاتورة بالعهدة');
+    }
+  };
+
   const toggleExpandRequest = (id: string) => {
     setExpandedRequestIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
@@ -1507,6 +1640,15 @@ export default function ProcurementCenter({
     <div className="space-y-5" dir="rtl">
       <AppLayoutHeaderPortal>
         <div className="flex flex-wrap gap-2 print:hidden">
+          <Button
+            size="sm"
+            variant="outline"
+            className="text-xs font-bold gap-1.5 border-[#CBE59E] bg-[#EDF7DC] text-[#3F6610] hover:bg-[#E2F2C8]"
+            onClick={() => setActiveTab('custody')}
+          >
+            <Wallet className="h-3.5 w-3.5" />
+            <span>العهدة النقدية</span>
+          </Button>
           <Button
             size="sm"
             variant="dark"
@@ -1538,8 +1680,47 @@ export default function ProcurementCenter({
         </div>
       </AppLayoutHeaderPortal>
 
-      {/* Unified Clean 5-Card Interactive Bento KPI Strip */}
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5 items-stretch">
+      {/* Unified Clean 6-Card Interactive Bento KPI Strip */}
+      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 items-stretch">
+        <button
+          type="button"
+          onClick={() => setActiveTab('custody')}
+          className={cn(
+            'group rounded-2xl border p-5 text-right shadow-[0_1px_2px_rgba(20,23,20,0.03)] transition-colors hover:border-[#82BD2F]/60 cursor-pointer flex flex-col justify-between gap-3',
+            (isOwner ? custodyOverview.totalDeficitOwedToStaff > 0 : (currentUserCustodyWallet?.currentBalance ?? 0) < 0)
+              ? 'border-[#F2D388] border-r-[3px] border-r-[#D97706] bg-[#FFFDF5]'
+              : 'border-[#CBE59E] bg-[#EDF7DC]/45',
+          )}
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-[13px] font-semibold text-[#3F6610]">
+              {isOwner ? 'رصيد عهد المشتريات' : 'رصيد عهدتك النقدية'}
+            </span>
+            <div className="h-9 w-9 rounded-xl bg-white border border-[#CBE59E] text-[#3F6610] flex items-center justify-center">
+              <Wallet className="h-4 w-4" />
+            </div>
+          </div>
+          <p className="text-[26px] leading-none font-extrabold text-[#141714] tabular-nums tracking-tight">
+            {money(
+              isOwner
+                ? custodyOverview.netBalanceAll
+                : (currentUserCustodyWallet?.currentBalance ?? 0),
+            )}
+          </p>
+          <p className="text-[12px] text-[#5E655C] tabular-nums flex items-center justify-between">
+            <span>
+              {isOwner
+                ? custodyOverview.activeWalletsCount > 0
+                  ? `${custodyOverview.activeWalletsCount} موظف نشط`
+                  : 'اضغط لتسجيل أول عهدة'
+                : currentUserCustodyWallet?.hasActiveCustody
+                  ? `مخصوم: ${money(currentUserCustodyWallet.totalSpentOnPurchases)}`
+                  : 'اضغط لتسجيل استلام عهدة'}
+            </span>
+            <span className="text-[#3F6610] font-bold">إدارة ←</span>
+          </p>
+        </button>
+
         <button
           type="button"
           onClick={() => {
@@ -1735,6 +1916,10 @@ export default function ProcurementCenter({
             <span className="rounded-full bg-white/80 text-[#141714] text-[10px] font-bold px-2 py-0.2 tabular-nums">
               {allRequests.length}
             </span>
+          </TabsTrigger>
+          <TabsTrigger value="custody" className="rounded-lg px-3.5 py-2 text-xs font-bold gap-1.5">
+            <Wallet className="h-3.5 w-3.5 text-[#5C8D1A]" />
+            <span>العهدة النقدية</span>
           </TabsTrigger>
           <TabsTrigger value="shortages" className="rounded-lg px-3.5 py-2 text-xs font-bold gap-1.5">
             <span>النواقص وطلبات الشراء</span>
@@ -2066,6 +2251,12 @@ export default function ProcurementCenter({
                                       )}
                                     </div>
                                   )}
+                                  {request.deductFromCustody && request.paidAmount > 0 && (
+                                    <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#EDF7DC] border border-[#CBE59E] px-2 py-0.2 text-[10px] font-bold text-[#3F6610]">
+                                      <Wallet className="h-2.5 w-2.5" />
+                                      مخصوم من العهدة
+                                    </div>
+                                  )}
                               </td>
 
                               <td className="px-4 py-3.5 text-center whitespace-nowrap">
@@ -2177,6 +2368,25 @@ export default function ProcurementCenter({
                                           فتح صورة / ملف الفاتورة
                                         </Button>
                                       )}
+                                      {request.status !== 'rejected' &&
+                                        request.status !== 'pending_procurement' &&
+                                        request.paidAmount > 0 &&
+                                        (isOwner ||
+                                          request.requestedBy === user?.id ||
+                                          request.custodyHolderId === user?.id) && (
+                                          <Button
+                                            type="button"
+                                            size="sm"
+                                            variant="outline"
+                                            className="h-8 gap-1.5 text-xs"
+                                            onClick={() => void toggleInvoiceCustodyDeduction(request)}
+                                          >
+                                            <Wallet className="h-3.5 w-3.5 text-[#5C8D1A]" />
+                                            {request.deductFromCustody
+                                              ? 'إلغاء الخصم من العهدة'
+                                              : 'خصم من العهدة'}
+                                          </Button>
+                                        )}
                                       {isOwner && request.status !== 'rejected' && (
                                         <>
                                           <Button
@@ -2881,6 +3091,27 @@ export default function ProcurementCenter({
           </div>
           <SupplierDirectory brandId={brandId} suppliers={suppliers} onRefresh={() => void load()} />
         </TabsContent>
+
+        {/* ================================================================ */}
+        {/* TAB 7: PETTY CASH / PROCUREMENT CUSTODY SYSTEM                   */}
+        {/* ================================================================ */}
+        <TabsContent value="custody" className="space-y-4">
+          <ProcurementCustodyPanel
+            brandId={brandId}
+            currentUserId={user?.id ?? ''}
+            currentUserName={authenticatedName}
+            isOwner={isOwner}
+            staff={custodyStaff}
+            overview={custodyOverview}
+            onRefresh={() => load()}
+            onInspectPurchase={(reqId) => {
+              setActiveTab('history');
+              setDatePreset('all');
+              setStatusFilter('all');
+              setExpandedRequestIds((prev) => ({ ...prev, [reqId]: true }));
+            }}
+          />
+        </TabsContent>
       </Tabs>
 
       {/* Multi-Item Direct Purchase Dialog */}
@@ -2891,6 +3122,15 @@ export default function ProcurementCenter({
         suppliers={activeSuppliers}
         categories={categories}
         authenticatedAccountName={authenticatedName}
+        activeCustodySummary={
+          currentUserCustodyWallet
+            ? {
+                hasActiveCustody: currentUserCustodyWallet.hasActiveCustody,
+                currentBalance: currentUserCustodyWallet.currentBalance,
+                holderName: currentUserCustodyWallet.displayName,
+              }
+            : null
+        }
         onSubmit={handleDirectMultiPurchase}
       />
 

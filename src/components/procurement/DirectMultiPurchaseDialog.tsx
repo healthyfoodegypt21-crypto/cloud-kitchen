@@ -86,6 +86,7 @@ export interface DirectMultiPurchaseSubmission {
   notes: string;
   invoiceFile: File | null;
   autoReceive?: boolean;
+  deductFromCustody?: boolean;
   lines: DirectPurchaseLinePayload[];
 }
 
@@ -116,6 +117,11 @@ interface Props {
   suppliers: Array<{ id: string; name: string }>;
   categories?: Array<{ code: string; name: string }>;
   authenticatedAccountName: string;
+  activeCustodySummary?: {
+    hasActiveCustody: boolean;
+    currentBalance: number;
+    holderName: string;
+  } | null;
   onSubmit: (submission: DirectMultiPurchaseSubmission) => Promise<boolean>;
 }
 
@@ -147,6 +153,7 @@ export default function DirectMultiPurchaseDialog({
   suppliers,
   categories = [],
   authenticatedAccountName,
+  activeCustodySummary = null,
   onSubmit,
 }: Props) {
   const [supplierId, setSupplierId] = useState('');
@@ -162,14 +169,16 @@ export default function DirectMultiPurchaseDialog({
   const [notes, setNotes] = useState('');
   const [invoiceFile, setInvoiceFile] = useState<File | null>(null);
   const [autoReceive, setAutoReceive] = useState(true);
+  const [deductFromCustody, setDeductFromCustody] = useState(true);
   const [lines, setLines] = useState<LineDraft[]>(() => [makeRow()]);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (open) {
       setPurchaserName(authenticatedAccountName);
+      setDeductFromCustody(Boolean(activeCustodySummary?.hasActiveCustody));
     }
-  }, [authenticatedAccountName, open]);
+  }, [activeCustodySummary?.hasActiveCustody, authenticatedAccountName, open]);
 
   const itemMap = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
 
@@ -304,6 +313,7 @@ export default function DirectMultiPurchaseDialog({
         notes: notes.trim(),
         invoiceFile,
         autoReceive,
+        ...(activeCustodySummary?.hasActiveCustody ? { deductFromCustody } : {}),
         lines: lines.map((row) => {
           if (row.mode === 'existing') {
             const item = itemMap.get(row.itemId);
@@ -964,6 +974,41 @@ export default function DirectMultiPurchaseDialog({
             )}
           </div>
         </div>
+
+        {activeCustodySummary?.hasActiveCustody && effectivePaidAmount > 0 && (
+          <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-[#E5E7DF] bg-white p-3.5 text-right">
+            <div className="flex items-start gap-3">
+              <input
+                type="checkbox"
+                className="mt-1 h-4 w-4 accent-[#82BD2F]"
+                checked={deductFromCustody}
+                onChange={(e) => setDeductFromCustody(e.target.checked)}
+              />
+              <div className="space-y-0.5 text-xs">
+                <div className="font-bold text-[#141714]">
+                  خصم المبلغ المدفوع ({formatEGPCurrency(effectivePaidAmount)}) من عهدة {activeCustodySummary.holderName}
+                </div>
+                <p className="text-[#5C635A] tabular-nums">
+                  رصيد العهدة الحالي: <strong>{formatEGPCurrency(activeCustodySummary.currentBalance)}</strong>
+                  {deductFromCustody && (
+                    <>
+                      {' · '}المتبقي بعد الفاتورة:{' '}
+                      <strong
+                        className={
+                          activeCustodySummary.currentBalance - effectivePaidAmount < 0
+                            ? 'text-[#9A5B04]'
+                            : 'text-[#3F6610]'
+                        }
+                      >
+                        {formatEGPCurrency(activeCustodySummary.currentBalance - effectivePaidAmount)}
+                      </strong>
+                    </>
+                  )}
+                </p>
+              </div>
+            </div>
+          </label>
+        )}
 
         <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#CBE59E] bg-[#EDF7DC]/60 p-3.5 text-right">
           <input
